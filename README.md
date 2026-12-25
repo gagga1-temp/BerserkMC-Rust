@@ -49,8 +49,8 @@ javac --release 8 -encoding UTF-8 -d $classes.FullName (Get-ChildItem legacy -Re
 jar cf assets/NewLaunch.jar -C $classes.FullName .
 ~~~
 
-## Mises à jour privées
+## Mises à jour automatiques
 
-À chaque ouverture, le lanceur vérifie la dernière publication stable de gagga1-temp/BerserkMC-Rust en arrière-plan. Connectez GitHub CLI avec `gh auth login` ou utilisez Git avec un gestionnaire d’identifiants connecté au compte autorisé. Une machine sans accès peut toujours jouer. Le bouton des réglages permet de relancer la vérification.
+À chaque ouverture, le lanceur consulte la dernière version stable sur GitHub en arrière-plan, sans connexion à un compte. Seule une version plus récente est téléchargée. Le bouton des réglages relance cette vérification.
 
-Après confirmation, le lanceur télécharge le paquet, contrôle sa taille et son SHA-256, puis lance l’installation. Relancez ensuite BerserkMC. Linux demande une autorisation via pkexec. Sous Windows et macOS, le dossier doit être accessible en écriture. Si les bibliothèques Windows changent, réinstallez le ZIP complet. Les versions antérieures à 0.1.1 nécessitent une première installation manuelle.
+Au démarrage suivant, le lanceur contrôle de nouveau la taille et le SHA-256 du paquet en cache, installe la version préparée et ouvre le launcher. Une coupure réseau ne bloque pas le jeu. Linux demande une autorisation via pkexec. Sous Windows et macOS, le dossier doit être accessible en écriture. Si les bibliothèques Windows changent, réinstallez le ZIP complet. Ce fonctionnement est disponible à partir de la version 0.1.2.

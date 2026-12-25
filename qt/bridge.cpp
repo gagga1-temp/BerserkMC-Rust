@@ -265,46 +265,30 @@ public:
     }
     bool updating=false;
     Q_INVOKABLE void checkForUpdates(){updateLauncher(true);}
-    void updateLauncher(bool manual, QString tag={}) {
+    void updateLauncher(bool manual) {
         if(updating) return;
         updating=true;
         auto p=new QProcess(this);
-        QStringList args{"--update"};
-        if(!tag.isEmpty()) args<<tag;
         connect(p,&QProcess::errorOccurred,this,[this,p,manual](QProcess::ProcessError e){
             if(e!=QProcess::FailedToStart) return;
             updating=false;
             p->deleteLater();
-            if(manual) emit notification("error",tr("Impossible de démarrer la mise à jour."));
+            if(manual) emit notification("error",tr("Impossible de vérifier les mises à jour."));
         });
         connect(p,qOverload<int,QProcess::ExitStatus>(&QProcess::finished),this,
-          [this,p,manual,tag](int code,QProcess::ExitStatus status){
+          [this,p,manual](int code,QProcess::ExitStatus status){
             updating=false;
             p->deleteLater();
             if(code || status!=QProcess::NormalExit){
-                if(manual && QMessageBox::question(nullptr,tr("Mise à jour"),
-                    tr("Échec de la vérification ou de l’installation. Vérifiez votre connexion GitHub (Git ou gh) et les permissions du dossier. Ouvrir les publications privées ?"))==QMessageBox::Yes)
-                    openUrl("https://github.com/gagga1-temp/BerserkMC-Rust/releases/latest");
+                if(manual) emit notification("error",tr("Impossible de vérifier ou télécharger la mise à jour."));
                 return;
             }
-            if(!tag.isEmpty()){
-                QMessageBox::information(nullptr,"BerserkMC",tr("Version %1 installée. Redémarrez le launcher.").arg(tag));
-                return;
-            }
-            auto next=QString::fromUtf8(p->readAllStandardOutput()).trimmed();
-            if(next.isEmpty()){
-                if(manual) emit notification("info",tr("BerserkMC est à jour."));
-                return;
-            }
-            if(QMessageBox::question(nullptr,"BerserkMC",tr("Télécharger et installer BerserkMC %1 ?").arg(next))==QMessageBox::Yes){
-                emit notification("info",tr("Téléchargement de la mise à jour…"));
-                updateLauncher(true,next);
-            }
+            const auto next=QString::fromUtf8(p->readAllStandardOutput()).trimmed();
+            if(!next.isEmpty()) emit notification("info",tr("BerserkMC %1 sera installé au prochain démarrage.").arg(next));
+            else if(manual) emit notification("info",tr("BerserkMC est à jour."));
         });
-        if(tag.isEmpty()) QTimer::singleShot(30000,p,[p]{if(p->state()!=QProcess::NotRunning)p->kill();});
-        p->start(QCoreApplication::applicationFilePath(),args);
+        p->start(QCoreApplication::applicationFilePath(),QStringList{"--update"});
     }
-
     Q_INVOKABLE bool minecraftVersionsLoading(){return loading;}
     Q_INVOKABLE QVariantList minecraftVersions(){
         if(!requested){requested=true;loading=call({"catalogue",false}).toBool();}

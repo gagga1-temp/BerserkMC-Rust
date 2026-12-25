@@ -4,19 +4,18 @@ use serde::Deserialize;
 use sha2::{Digest, Sha256};
 use std::{
     env, fs,
-    io::Write,
-    path::Path,
-    process::{Command, Stdio},
+    path::{Path, PathBuf},
+    process::Command,
     time::Duration,
 };
 
 const API: &str = "https://api.github.com/repos/gagga1-temp/BerserkMC-Rust/releases";
-#[derive(Deserialize)]
+#[derive(Deserialize, serde::Serialize)]
 struct Release {
     tag_name: String,
     assets: Vec<Asset>,
 }
-#[derive(Deserialize)]
+#[derive(Deserialize, serde::Serialize)]
 struct Asset {
     name: String,
     id: u64,
@@ -34,39 +33,6 @@ fn version(tag: &str) -> Result<[u32; 3]> {
     Ok(v)
 }
 
-fn credential() -> Option<String> {
-    if let Ok(t) = env::var("BERSERK_GITHUB_TOKEN") {
-        return Some(t);
-    }
-    if let Ok(out) = Command::new("gh")
-        .args(["auth", "token", "--hostname", "github.com"])
-        .output()
-    {
-        if out.status.success() {
-            return Some(String::from_utf8(out.stdout).ok()?.trim().into());
-        }
-    }
-    let mut git = Command::new("git")
-        .args(["credential", "fill"])
-        .current_dir(env::temp_dir())
-        .env("GIT_TERMINAL_PROMPT", "0")
-        .env("GCM_INTERACTIVE", "Never")
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::null())
-        .spawn()
-        .ok()?;
-    git.stdin
-        .take()?
-        .write_all(b"protocol=https\nhost=github.com\npath=gagga1-temp/BerserkMC-Rust.git\n\n")
-        .ok()?;
-    let output = git.wait_with_output().ok()?;
-    String::from_utf8(output.stdout)
-        .ok()?
-        .lines()
-        .find_map(|s| s.strip_prefix("password=").map(String::from))
-}
-
 fn package(tag: &str) -> String {
     if cfg!(windows) {
         "BerserkMC-Windows-x64.zip".into()
@@ -82,16 +48,81 @@ fn package(tag: &str) -> String {
     }
 }
 
-pub fn run(expected: Option<&str>) -> Result<()> {
-    let token =
-        credential().context("Connectez GitHub via Git ou gh pour les mises à jour privées.")?;
+fn cache() -> Result<PathBuf> {
+    let home = env::var_os(if cfg!(windows) {
+        "LOCALAPPDATA"
+    } else {
+        "HOME"
+    })
+    .context("Dossier utilisateur absent")?;
+    let dir = PathBuf::from(home);
+    ensure!(dir.is_absolute(), "Chemin de cache invalide");
+    let base = if cfg!(windows) {
+        dir
+    } else if cfg!(target_os = "macos") {
+        dir.join("Library/Caches")
+    } else {
+        dir.join(".cache")
+    };
+    let id = Sha256::digest(env::current_exe()?.as_os_str().as_encoded_bytes());
+    Ok(base.join("BerserkMC").join(format!("{id:x}")))
+}
+
+fn valid(path: &Path, asset: &Asset) -> Result<bool> {
+    if !path.is_file() || path.metadata()?.len() != asset.size {
+        return Ok(false);
+    }
+    let mut hash = Sha256::new();
+    std::io::copy(&mut fs::File::open(path)?, &mut hash)?;
+    Ok(asset.digest.as_deref() == Some(&format!("sha256:{:x}", hash.finalize())))
+}
+
+fn pending(dir: &Path) -> Result<Option<PathBuf>> {
+    let marker = dir.join("pending.json");
+    if !marker.is_file() {
+        return Ok(None);
+    }
+    let release: Release = serde_json::from_slice(&fs::read(&marker)?)?;
+    if version(&release.tag_name)? <= version(env!("CARGO_PKG_VERSION"))? {
+        fs::remove_file(marker)?;
+        return Ok(None);
+    }
+    let name = package(&release.tag_name);
+    let asset = release
+        .assets
+        .iter()
+        .find(|a| a.name == name)
+        .context("Paquet absent")?;
+    let path = dir.join(name);
+    ensure!(valid(&path, asset)?, "Mise à jour incomplète");
+    Ok(Some(path))
+}
+
+pub fn apply() -> Result<bool> {
+    let dir = cache()?;
+    let Some(path) = pending(&dir)? else {
+        return Ok(false);
+    };
+    let exe = env::current_exe()?;
+    #[cfg(target_os = "linux")]
+    ensure!(
+        exe == Path::new("/usr/bin/berserkmc"),
+        "Installation hors du gestionnaire de paquets"
+    );
+    install(&path)?;
+    let _ = fs::remove_file(dir.join("pending.json"));
+    let _ = fs::remove_file(path);
+    Command::new(exe).args(env::args_os().skip(1)).spawn()?;
+    Ok(true)
+}
+
+pub fn run() -> Result<()> {
     let client = Client::builder()
         .user_agent("BerserkMC-Rust")
         .connect_timeout(Duration::from_secs(8))
         .build()?;
     let resp = client
         .get(format!("{API}/latest"))
-        .bearer_auth(&token)
         .timeout(Duration::from_secs(15))
         .send()?
         .error_for_status()?;
@@ -106,41 +137,37 @@ pub fn run(expected: Option<&str>) -> Result<()> {
         .iter()
         .find(|a| a.name == name)
         .context("Paquet manquant")?;
-    if expected.is_none() {
-        println!("{tag}");
-        return Ok(());
-    }
-    ensure!(expected == Some(tag.as_str()), "Publication modifiée");
     ensure!(
         asset.size > 0 && asset.size < 512 * 1024 * 1024,
         "Taille incorrecte"
     );
-    let digest = asset.digest.as_deref().context("Empreinte manquante")?;
-    let mut response = client
-        .get(format!("{API}/assets/{}", asset.id))
-        .bearer_auth(token)
-        .header("Accept", "application/octet-stream")
-        .timeout(Duration::from_secs(300))
-        .send()?
-        .error_for_status()?;
-    let tmp = tempfile::tempdir()?;
-    let path = tmp.path().join(name);
-    let mut file = fs::File::create(&path)?;
-    let size = std::io::copy(
-        &mut std::io::Read::take(&mut response, asset.size + 1),
-        &mut file,
-    )?;
-    drop(file);
-    ensure!(size == asset.size, "Téléchargement incomplet");
-    let mut hash = Sha256::new();
-    std::io::copy(&mut fs::File::open(&path)?, &mut hash)?;
-    ensure!(
-        format!("sha256:{:x}", hash.finalize()) == digest,
-        "Empreinte SHA-256 incorrecte"
-    );
-    install(&path)
+    let dir = cache()?;
+    fs::create_dir_all(&dir)?;
+    let path = dir.join(&name);
+    if !valid(&path, asset)? {
+        let mut response = client
+            .get(format!("{API}/assets/{}", asset.id))
+            .header("Accept", "application/octet-stream")
+            .timeout(Duration::from_secs(300))
+            .send()?
+            .error_for_status()?;
+        let mut tmp = tempfile::NamedTempFile::new_in(&dir)?;
+        let size = std::io::copy(
+            &mut std::io::Read::take(&mut response, asset.size + 1),
+            &mut tmp,
+        )?;
+        ensure!(
+            size == asset.size && valid(tmp.path(), asset)?,
+            "Paquet non conforme"
+        );
+        tmp.persist(&path)?;
+    }
+    let marker = tempfile::NamedTempFile::new_in(&dir)?;
+    serde_json::to_writer(marker.as_file(), &release)?;
+    marker.persist(dir.join("pending.json"))?;
+    println!("{tag}");
+    Ok(())
 }
-
 #[cfg(target_os = "linux")]
 fn install(path: &Path) -> Result<()> {
     let mut cmd = Command::new("/usr/bin/pkexec");
@@ -210,4 +237,37 @@ fn compare_versions() {
     assert!(version("v0.10.0").unwrap() > version("0.9.9").unwrap());
     assert!(version("v0.2.0-beta").is_err());
     assert!(version("1.2.3.4").is_err());
+}
+
+#[test]
+fn only_complete_newer_packages_are_pending() -> Result<()> {
+    let cache = tempfile::tempdir()?;
+    let dir = cache.path();
+    assert!(pending(dir)?.is_none());
+    for tag in [env!("CARGO_PKG_VERSION"), "v99.0.0"] {
+        let name = package(tag);
+        let path = dir.join(&name);
+        let asset = Asset {
+            name,
+            id: 1,
+            size: 3,
+            digest: Some(format!("sha256:{:x}", Sha256::digest(b"abc"))),
+        };
+        let release = Release {
+            tag_name: tag.into(),
+            assets: vec![asset],
+        };
+        fs::write(dir.join("pending.json"), serde_json::to_vec(&release)?)?;
+        if tag == env!("CARGO_PKG_VERSION") {
+            assert!(pending(dir)?.is_none());
+            continue;
+        }
+        fs::write(&path, b"ab")?;
+        assert!(pending(dir).is_err());
+        fs::write(&path, b"bad")?;
+        assert!(pending(dir).is_err());
+        fs::write(&path, b"abc")?;
+        assert_eq!(pending(dir)?, Some(path));
+    }
+    Ok(())
 }
