@@ -5,6 +5,7 @@ use std::{collections::HashSet,env,fs::{self,File},path::{Path,PathBuf},process:
 
 pub fn command(program: impl AsRef<std::ffi::OsStr>)->Command{
     let mut cmd=Command::new(program);
+    cmd.env_remove("BERSERK_GITHUB_TOKEN");
     #[cfg(windows)] {
         use std::os::windows::process::CommandExt;
         cmd.creation_flags(0x08000000);

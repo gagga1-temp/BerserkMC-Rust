@@ -1,4 +1,5 @@
 #![cfg_attr(all(windows,not(debug_assertions)), windows_subsystem="windows")]
+mod update;
 mod account;
 mod catalog;
 mod files;
@@ -26,6 +27,7 @@ fn start()->Result<()>{
     }else{None};
     let args:Vec<_>=args.map(|v|v.to_string_lossy().into_owned()).collect();
     let action=args.first().map(String::as_str).unwrap_or("");
+    if action=="--update" {return update::run(args.get(1).map(String::as_str))}
     if action=="--help" {
         println!("BerserkMC [--dir DOSSIER] [--list | --versions | --create NOM VERSION [Vanilla|Fabric|Quilt|Forge|NeoForge] [VERSION_CHARGEUR] | --prepare ID | --verify ID | --launch ID [PSEUDO] | --java VERSION]");
         return Ok(())

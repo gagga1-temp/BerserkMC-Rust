@@ -48,3 +48,9 @@ $classes = New-Item -ItemType Directory -Force target/legacy-classes
 javac --release 8 -encoding UTF-8 -d $classes.FullName (Get-ChildItem legacy -Recurse -Filter *.java).FullName
 jar cf assets/NewLaunch.jar -C $classes.FullName .
 ~~~
+
+## Mises à jour privées
+
+À chaque ouverture, le lanceur vérifie la dernière publication stable de gagga1-temp/BerserkMC-Rust en arrière-plan. Connectez GitHub CLI avec `gh auth login` ou utilisez Git avec un gestionnaire d’identifiants connecté au compte autorisé. Une machine sans accès peut toujours jouer. Le bouton des réglages permet de relancer la vérification.
+
+Après confirmation, le lanceur télécharge le paquet, contrôle sa taille et son SHA-256, puis lance l’installation. Relancez ensuite BerserkMC. Linux demande une autorisation via pkexec. Sous Windows et macOS, le dossier doit être accessible en écriture. Si les bibliothèques Windows changent, réinstallez le ZIP complet. Les versions antérieures à 0.1.1 nécessitent une première installation manuelle.

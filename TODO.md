@@ -1,6 +1,6 @@
 # Port Rust de BerserkMC
 
-- [ ] **AutoUpdater** — Installer la version Rust depuis les publications GitHub de `gagga1-temp/BerserkMC-Rust`. À chaque démarrage, rechercher une mise à jour sur GitHub, vérifier le paquet adapté au système et préserver les données de jeu.
+- [x] **AutoUpdater** — Installer la version Rust depuis les publications GitHub de `gagga1-temp/BerserkMC-Rust`. À chaque démarrage, rechercher une mise à jour sur GitHub, vérifier le paquet adapté au système et préserver les données de jeu.
 
 - [x] Isoler le port et les données de test sur le Bureau.
 - [x] Aligner les dossiers de données et de Java sur le C++ et récupérer les anciennes installations Rust.
