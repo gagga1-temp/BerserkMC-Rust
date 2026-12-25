@@ -8,7 +8,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-2022, ubuntu-22.04, macos-15, macos-15-intel]
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'macos-15-intel' && 'macos-15' || matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - if: runner.os == 'Windows'
@@ -32,6 +32,22 @@ jobs:
         run: |
           brew install qt@5
           echo "$(brew --prefix qt@5)/bin" >> "$GITHUB_PATH"
+      - if: matrix.os == 'macos-15-intel'
+        name: Préparer Qt Intel pour la compilation croisée
+        run: |
+          rustup target add x86_64-apple-darwin
+          hash=0811fdc7dce91d28f6c031079ec24e85f1f3bfbccbc66415e98aef7581d44e96
+          curl -fsSL --retry 3 -H 'Authorization: Bearer QQ==' "https://ghcr.io/v2/homebrew/core/qt/5/blobs/sha256:$hash" -o "$RUNNER_TEMP/qt.tgz"
+          echo "$hash  $RUNNER_TEMP/qt.tgz" | shasum -a 256 -c -
+          mkdir "$RUNNER_TEMP/intel"
+          tar -xf "$RUNNER_TEMP/qt.tgz" -C "$RUNNER_TEMP/intel"
+          lib=$(dirname "$(find "$RUNNER_TEMP/intel" -name QtCore.framework -type d -print -quit)")
+          for m in QuickControls2 Quick Qml Network Widgets Svg Gui Core; do
+            f="Qt$m.framework/Versions/5/Qt$m"
+            install_name_tool -id "/usr/local/opt/qt@5/lib/$f" "$lib/$f"
+          done
+          echo "QT_TARGET_LIBS=$lib" >> "$GITHUB_ENV"
+          echo "CARGO_BUILD_TARGET=x86_64-apple-darwin" >> "$GITHUB_ENV"
       - uses: Swatinem/rust-cache@v2
       - run: cargo build --locked --release
       - if: runner.os == 'Windows'
@@ -42,6 +58,8 @@ jobs:
           Copy-Item target/release/berserkmc.exe ../release-build/release
           ./package-windows.ps1
           Compress-Archive ../BerserkMC-Windows/* BerserkMC-Windows-x64.zip
+      - if: matrix.os == 'macos-15-intel'
+        run: mkdir -p target/release && cp target/x86_64-apple-darwin/release/berserkmc target/release/
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.os }}
