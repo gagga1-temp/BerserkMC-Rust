@@ -7,8 +7,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2022, ubuntu-22.04, macos-15, macos-15-intel]
-    runs-on: ${{ matrix.os == 'macos-15-intel' && 'macos-26' || matrix.os }}
+        os: [windows-2022, ubuntu-22.04, macos-15]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - if: runner.os == 'Windows'
@@ -32,7 +32,9 @@ jobs:
         run: |
           brew install qt@5
           echo "$(brew --prefix qt@5)/bin" >> "$GITHUB_PATH"
-      - if: matrix.os == 'macos-15-intel'
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --locked --release
+      - if: runner.os == 'macOS'
         name: Préparer Qt Intel pour la compilation croisée
         run: |
           rustup target add x86_64-apple-darwin
@@ -46,10 +48,8 @@ jobs:
             f="Qt$m.framework/Versions/5/Qt$m"
             install_name_tool -id "/usr/local/opt/qt@5/lib/$f" "$lib/$f"
           done
-          echo "QT_TARGET_LIBS=$lib" >> "$GITHUB_ENV"
-          echo "CARGO_BUILD_TARGET=x86_64-apple-darwin" >> "$GITHUB_ENV"
-      - uses: Swatinem/rust-cache@v2
-      - run: cargo build --locked --release
+          QT_TARGET_LIBS="$lib" cargo build --locked --release --target x86_64-apple-darwin
+
       - if: runner.os == 'Windows'
         shell: pwsh
         run: |
@@ -58,8 +58,12 @@ jobs:
           Copy-Item target/release/berserkmc.exe ../release-build/release
           ./package-windows.ps1
           Compress-Archive ../BerserkMC-Windows/* BerserkMC-Windows-x64.zip
-      - if: matrix.os == 'macos-15-intel'
-        run: mkdir -p target/release && cp target/x86_64-apple-darwin/release/berserkmc target/release/
+      - if: runner.os == 'macOS'
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-15-intel
+          path: target/x86_64-apple-darwin/release/berserkmc
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.os }}
