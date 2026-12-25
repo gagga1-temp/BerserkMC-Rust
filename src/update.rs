@@ -117,6 +117,8 @@ pub fn apply() -> Result<bool> {
 }
 
 pub fn run() -> Result<()> {
+    #[cfg(windows)]
+    clean_previous(&env::current_exe()?);
     let client = Client::builder()
         .user_agent("BerserkMC-Rust")
         .connect_timeout(Duration::from_secs(8))
@@ -185,6 +187,9 @@ fn install(path: &Path) -> Result<()> {
 
 #[cfg(any(windows, target_os = "macos"))]
 fn replace(old: &Path, new: &Path) -> Result<()> {
+    #[cfg(windows)]
+    let backup = old.with_extension("berserk-update.tmp");
+    #[cfg(target_os = "macos")]
     let backup = old.with_extension(concat!("backup-", env!("CARGO_PKG_VERSION")));
     ensure!(!backup.exists(), "Sauvegarde déjà présente");
     fs::rename(old, &backup)?;
@@ -192,7 +197,24 @@ fn replace(old: &Path, new: &Path) -> Result<()> {
         fs::rename(&backup, old)?;
         return Err(e.into());
     }
+    #[cfg(windows)]
+    let _ = fs::remove_file(backup);
     Ok(())
+}
+
+#[cfg(windows)]
+fn clean_previous(exe: &Path) {
+    // Windows peut verrouiller le binaire jusqu’à la fin du processus précédent.
+    let _ = fs::remove_file(exe.with_extension("berserk-update.tmp"));
+    // La 0.1.3 laisse encore cette copie lors du passage à la version suivante.
+    let legacy = exe.with_extension("backup-0.1.3");
+    if let Ok(data) = fs::read(&legacy) {
+        if format!("{:x}", Sha256::digest(data))
+            == "2167e8b40ca6f8433a6c7f3ebafbe74b5991d2a395b33731e8637526262f7aa7"
+        {
+            let _ = fs::remove_file(legacy);
+        }
+    }
 }
 
 #[cfg(windows)]
@@ -269,5 +291,28 @@ fn only_complete_newer_packages_are_pending() -> Result<()> {
         fs::write(&path, b"abc")?;
         assert_eq!(pending(dir)?, Some(path));
     }
+    Ok(())
+}
+
+#[cfg(windows)]
+#[test]
+fn replace_cleans_up_and_rolls_back() -> Result<()> {
+    let dir = tempfile::tempdir()?;
+    let exe = dir.path().join("BerserkMC.exe");
+    let new = dir.path().join("next.exe");
+    fs::write(&exe, b"old")?;
+    assert!(replace(&exe, &new).is_err());
+    assert_eq!(fs::read(&exe)?, b"old");
+    fs::write(&new, b"new")?;
+    replace(&exe, &new)?;
+    assert_eq!(fs::read(&exe)?, b"new");
+    assert_eq!(fs::read_dir(dir.path())?.count(), 1);
+    let locked = exe.with_extension("berserk-update.tmp");
+    let unrelated = exe.with_extension("backup-0.1.3");
+    fs::write(&locked, b"old")?;
+    fs::write(&unrelated, b"unrelated")?;
+    clean_previous(&exe);
+    assert!(!locked.exists());
+    assert!(unrelated.exists());
     Ok(())
 }
