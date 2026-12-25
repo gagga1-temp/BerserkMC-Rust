@@ -14,12 +14,13 @@ function tar(entries) {
  }
  return z.gzipSync(Buffer.concat([...out,Buffer.alloc(1024)]));
 }
+const version=read(require('node:path').join(__dirname, '../Cargo.toml'),'utf8').match(/^version = "(\d+\.\d+\.\d+)"$/m)[1];
 const lic=read('BerserkMC-Rust/COPYING.md');
 const linux=read('release-build/x86_64-unknown-linux-gnu/release/berserkmc');
 assert(linux.readUInt32BE(0)===0x7f454c46 && linux.readUInt16LE(18)===62 && linux.includes('libQt5Quick.so.5'));
 const deb='BerserkMC-Linux/BerserkMC-Linux-amd64.deb';
 const control=tar([['./control',`Package: berserkmc
-Version: 0.1.3
+Version: ${version}
 Architecture: amd64
 Maintainer: BerserkMC <berserkmc@localhost>
 Section: games
@@ -37,9 +38,9 @@ Categories=Game;
 `]];
 const data=tar(files);
 const entries=files.map(([name,b,x])=>[name.slice(2),b,x]);
-const info=['pkgname = berserkmc','pkgbase = berserkmc','pkgver = 0.1.3-1','pkgdesc = Lanceur Minecraft BerserkMC','arch = x86_64','license = Apache-2.0','builddate = '+Math.floor(Date.now()/1000),'size = '+entries.reduce((n,e)=>n+Buffer.byteLength(e[1]),0),...['glibc','qt5-base','qt5-svg','qt5-declarative','qt5-quickcontrols2','qt5-graphicaleffects','xdg-utils'].map(n=>'depend = '+n)].join('\n')+'\n';
+const info=['pkgname = berserkmc','pkgbase = berserkmc','pkgver = '+version+'-1','pkgdesc = Lanceur Minecraft BerserkMC','arch = x86_64','license = Apache-2.0','builddate = '+Math.floor(Date.now()/1000),'size = '+entries.reduce((n,e)=>n+Buffer.byteLength(e[1]),0),...['glibc','qt5-base','qt5-svg','qt5-declarative','qt5-quickcontrols2','qt5-graphicaleffects','xdg-utils'].map(n=>'depend = '+n)].join('\n')+'\n';
 const raw=z.gunzipSync(tar([['.PKGINFO',info],...entries]));
-const pkg='BerserkMC-Linux/berserkmc-0.1.3-1-x86_64.pkg.tar.zst';
+const pkg='BerserkMC-Linux/berserkmc-'+version+'-1-x86_64.pkg.tar.zst';
 save(pkg,z.zstdCompressSync(raw));
 assert(z.zstdDecompressSync(read(pkg)).equals(raw));
 if(process.argv.includes('--arch'))process.exit(0);
@@ -66,8 +67,8 @@ save('BerserkMC-macOS/BerserkMC-macOS-Universal.tar.gz',tar([[app+'MacOS/Berserk
 <key>CFBundleIconFile</key><string>BerserkMC.icns</string>
 <key>CFBundleIdentifier</key><string>org.berserkmc.launcher</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleVersion</key><string>0.1.3</string>
-<key>CFBundleShortVersionString</key><string>0.1.3</string>
+<key>CFBundleVersion</key><string>${version}</string>
+<key>CFBundleShortVersionString</key><string>${version}</string>
 <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
 `]]));
