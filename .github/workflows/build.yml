@@ -50,21 +50,28 @@ jobs:
       - if: matrix.os != 'macos-15-intel'
         run: cargo build --locked --release
       - if: runner.os == 'macOS'
-        name: Préparer Qt Intel pour la compilation croisée
+        name: Compiler les architectures macOS manquantes
         run: |
-          rustup target add x86_64-apple-darwin
-          hash=0811fdc7dce91d28f6c031079ec24e85f1f3bfbccbc66415e98aef7581d44e96
-          curl -fsSL --retry 3 -H 'Authorization: Bearer QQ==' "https://ghcr.io/v2/homebrew/core/qt/5/blobs/sha256:$hash" -o "$RUNNER_TEMP/qt.tgz"
-          echo "$hash  $RUNNER_TEMP/qt.tgz" | shasum -a 256 -c -
-          mkdir "$RUNNER_TEMP/intel"
-          tar -xf "$RUNNER_TEMP/qt.tgz" -C "$RUNNER_TEMP/intel"
-          lib=$(dirname "$(find "$RUNNER_TEMP/intel" -name QtCore.framework -type d -print -quit)")
-          for m in QuickControls2 Quick Qml Network Widgets Svg Gui Core; do
-            f="Qt$m.framework/Versions/5/Qt$m"
-            install_name_tool -id "/usr/local/opt/qt@5/lib/$f" "$lib/$f"
-          done
-          QT_TARGET_LIBS="$lib" cargo build --locked --release --target x86_64-apple-darwin
-
+          build_mac() {
+            local target=$1 prefix=$2 hash=$3
+            rustup target add $target
+            curl -fsSL --retry 3 -H 'Authorization: Bearer QQ==' "https://ghcr.io/v2/homebrew/core/qt/5/blobs/sha256:$hash" -o "$RUNNER_TEMP/qt.tgz"
+            echo "$hash  $RUNNER_TEMP/qt.tgz" | shasum -a 256 -c -
+            mkdir "$RUNNER_TEMP/$target"
+            tar -xf "$RUNNER_TEMP/qt.tgz" -C "$RUNNER_TEMP/$target"
+            lib=$(dirname "$(find "$RUNNER_TEMP/$target" -name QtCore.framework -type d -print -quit)")
+            for m in QuickControls2 Quick Qml Network Widgets Svg Gui Core; do
+              f="Qt$m.framework/Versions/5/Qt$m"
+              install_name_tool -id "$prefix/opt/qt@5/lib/$f" "$lib/$f"
+            done
+            QT_TARGET_LIBS="$lib" cargo build --locked --release --target $target
+          }
+          build_mac x86_64-apple-darwin /usr/local 0811fdc7dce91d28f6c031079ec24e85f1f3bfbccbc66415e98aef7581d44e96
+          if [[ $(uname -m) == x86_64 ]]; then
+            build_mac aarch64-apple-darwin /opt/homebrew f9981c2cffae3a70a3e9c09e2b581c74566a2dd9294c6dee6e01ff6facf7935f
+            mkdir -p target/release
+            cp target/aarch64-apple-darwin/release/berserkmc target/release/
+          fi
       - if: runner.os == 'Windows'
         shell: pwsh
         run: |
@@ -79,10 +86,9 @@ jobs:
           name: macos-15-intel
           path: target/x86_64-apple-darwin/release/berserkmc
           if-no-files-found: error
-      - if: matrix.os != 'macos-15-intel'
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.os }}
+          name: ${{ runner.os == 'macOS' && 'macos-15' || matrix.os }}
           path: |
             target/release/berserkmc
             BerserkMC-Windows-x64.zip
