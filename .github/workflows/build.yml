@@ -1,0 +1,51 @@
+name: Distributions
+on: [workflow_dispatch, push]
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-22.04, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - if: runner.os == 'Windows'
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '5.15.2'
+          arch: win64_msvc2019_64
+      - if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $env:BERSERK_RES="$pwd\BerserkMC.res"
+          rc.exe /nologo /fo $env:BERSERK_RES qt\icon.rc
+          "BERSERK_RES=$env:BERSERK_RES" >> $env:GITHUB_ENV
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qtbase5-dev qtdeclarative5-dev qtquickcontrols2-5-dev libqt5svg5-dev
+      - if: runner.os == 'macOS'
+        run: |
+          brew install qt@5
+          echo "$(brew --prefix qt@5)/bin" >> "$GITHUB_PATH"
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --locked --release
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $env:QT_HOME=Split-Path (Split-Path (Get-Command qmake).Source)
+          New-Item ../release-build/release -ItemType Directory -Force
+          Copy-Item target/release/berserkmc.exe ../release-build/release
+          ./package-windows.ps1
+          Compress-Archive ../BerserkMC-Windows/* BerserkMC-Windows-x64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.os }}
+          path: |
+            target/release/berserkmc
+            BerserkMC-Windows-x64.zip
+          if-no-files-found: error

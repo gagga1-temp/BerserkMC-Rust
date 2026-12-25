@@ -17,5 +17,6 @@ foreach($m in 'QtQuick.2','QtQml','QtQuick\Controls.2','QtQuick\Templates.2','Qt
  robocopy "$qt\qml\$m" "$dst\qml\$m" /E /XJ /XF *d.dll *.pdb /NFL /NDL /NJH /NJS /NP /R:1 /W:1 | Out-Null
  if($LASTEXITCODE -ge 8){throw $m}
 }
-$crt=Get-ChildItem 'C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Redist\MSVC\*\x64\Microsoft.VC143.CRT' | Select-Object -Last 1
+$crt=Get-ChildItem (Join-Path  'VC\Redist\MSVC\*\x64\Microsoft.VC143.CRT') | Select-Object -Last 1
 if($crt){Copy-Item "$($crt.FullName)\*.dll" $dst}
+
