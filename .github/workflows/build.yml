@@ -2,13 +2,15 @@ name: Distributions
 on:
   workflow_dispatch:
     inputs:
-      intel_only:
-        description: 'Compiler uniquement sur un Mac Intel'
-        type: boolean
-        default: false
+      platform:
+        description: Plateforme à compiler
+        type: choice
+        options: [all, windows-2022, ubuntu-22.04, macos-15, macos-15-intel]
+        default: all
   push:
     paths-ignore:
       - '.github/workflows/build.yml'
+      - '**.md'
 permissions:
   contents: read
 jobs:
@@ -16,15 +18,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ fromJSON(inputs.intel_only && '["macos-15-intel"]' || '["windows-2022","ubuntu-22.04","macos-15"]') }}
+        os: ${{ fromJSON(inputs.platform && inputs.platform != 'all' && format('["{0}"]', inputs.platform) || '["windows-2022","ubuntu-22.04","macos-15"]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - if: runner.os == 'Windows'
+      - if: matrix.os != 'macos-15'
         uses: jurplel/install-qt-action@v4
         with:
           version: '5.15.2'
-          arch: win64_msvc2019_64
+          arch: ${{ runner.os == 'Windows' && 'win64_msvc2019_64' || runner.os == 'Linux' && 'gcc_64' || 'clang_64' }}
+          install-deps: false
       - if: runner.os == 'Windows'
         uses: ilammy/msvc-dev-cmd@v1
       - if: runner.os == 'Windows'
@@ -33,15 +36,6 @@ jobs:
           $env:BERSERK_RES="$pwd\BerserkMC.res"
           rc.exe /nologo /fo $env:BERSERK_RES qt\icon.rc
           "BERSERK_RES=$env:BERSERK_RES" >> $env:GITHUB_ENV
-      - if: runner.os == 'Linux'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y qtbase5-dev qtdeclarative5-dev qtquickcontrols2-5-dev libqt5svg5-dev
-      - if: matrix.os == 'macos-15-intel'
-        uses: jurplel/install-qt-action@v4
-        with:
-          version: '5.15.2'
-          arch: clang_64
       - if: matrix.os == 'macos-15'
         run: |
           brew install qt@5
