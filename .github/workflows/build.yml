@@ -3,13 +3,14 @@ on:
   workflow_dispatch:
     inputs:
       platform:
-        description: Plateforme à compiler
+        description: Windows compile aussi Linux et macOS
         type: choice
         options: [all, windows-2022, ubuntu-22.04, macos-15, macos-15-intel]
         default: all
   push:
+    branches: [main]
+    tags: ['v*.*.*']
     paths-ignore:
-      - '.github/workflows/build.yml'
       - '**.md'
 permissions:
   contents: read
@@ -18,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ fromJSON(inputs.platform && inputs.platform != 'all' && format('["{0}"]', inputs.platform) || '["windows-2022","ubuntu-22.04","macos-15"]') }}
+        os: ${{ fromJSON(inputs.platform && inputs.platform != 'all' && inputs.platform != 'windows-2022' && format('["{0}"]', inputs.platform) || '["windows-2022","ubuntu-22.04","macos-15"]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -51,6 +52,8 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - if: matrix.os != 'macos-15-intel'
         run: cargo build --locked --release
+      - if: matrix.os != 'macos-15-intel'
+        run: cargo test --locked --release --no-default-features update::
       - if: runner.os == 'macOS'
         name: Compiler les architectures macOS manquantes
         run: |
@@ -91,7 +94,66 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ runner.os == 'macOS' && 'macos-15' || matrix.os }}
-          path: |
-            target/release/berserkmc
-            BerserkMC-Windows-x64.zip
+          path: ${{ runner.os == 'Windows' && 'BerserkMC-Windows-x64.zip' || 'target/release/berserkmc' }}
           if-no-files-found: error
+
+  package:
+    needs: build
+    if: github.event_name == 'push' || inputs.platform == 'all' || inputs.platform == 'windows-2022'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: BerserkMC-Rust
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          path: raw
+      - name: Préparer et vérifier les cinq distributions
+        shell: bash
+        run: |
+          version=$(sed -n 's/^version = "\([^"]*\)"$/\1/p' BerserkMC-Rust/Cargo.toml | head -1)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            test "$GITHUB_REF_NAME" = "v$version"
+          fi
+          mkdir -p release-build/{x86_64-unknown-linux-gnu,aarch64-apple-darwin}/release intel-build/x86_64-apple-darwin/release dist
+          cp raw/ubuntu-22.04/berserkmc release-build/x86_64-unknown-linux-gnu/release/
+          cp raw/macos-15/berserkmc release-build/aarch64-apple-darwin/release/
+          cp raw/macos-15-intel/berserkmc intel-build/x86_64-apple-darwin/release/
+          node BerserkMC-Rust/tools/pack-unix.cjs
+          cp raw/windows-2022/BerserkMC-Windows-x64.zip BerserkMC-Linux/* BerserkMC-macOS/* dist/
+          cd dist
+          test "$(ls | wc -l)" -eq 5
+          unzip -tq BerserkMC-Windows-x64.zip
+          unzip -Z1 BerserkMC-Windows-x64.zip | grep -Fx BerserkMC.exe
+          test "$(dpkg-deb -f BerserkMC-Linux-amd64.deb Version)" = "$version"
+          dpkg-deb --fsys-tarfile BerserkMC-Linux-amd64.deb | tar -xOf - ./usr/bin/berserkmc | cmp - ../raw/ubuntu-22.04/berserkmc
+          tar --zstd -xOf "berserkmc-$version-1-x86_64.pkg.tar.zst" usr/bin/berserkmc | cmp - ../raw/ubuntu-22.04/berserkmc
+          tar -xzOf BerserkMC-Linux-x86_64.tar.gz berserkmc | cmp - ../raw/ubuntu-22.04/berserkmc
+          tar -tzf BerserkMC-macOS-Universal.tar.gz | grep -Fx BerserkMC.app/Contents/MacOS/BerserkMC
+      - uses: actions/upload-artifact@v4
+        with:
+          name: distributions
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    needs: package
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: distributions
+          path: dist
+      - name: Publier la version stable sur GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --title "BerserkMC Rust $GITHUB_REF_NAME" --generate-notes

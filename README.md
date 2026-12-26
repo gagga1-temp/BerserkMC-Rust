@@ -10,7 +10,8 @@ Lanceur Minecraft en français pour Windows, Linux et macOS. Gère tes instances
 | --- | --- | --- |
 | [Windows x64](https://github.com/gagga1-temp/BerserkMC-Rust/releases/latest/download/BerserkMC-Windows-x64.zip) | ZIP | Extrais toute l’archive et lance `BerserkMC.exe`. Garde les DLL, les plugins et les modules QML à côté du lanceur. |
 | [Debian 12+ amd64](https://github.com/gagga1-temp/BerserkMC-Rust/releases/latest/download/BerserkMC-Linux-amd64.deb) | DEB | Lance `sudo apt install ./BerserkMC-Linux-amd64.deb` dans le dossier du téléchargement. |
-| [Arch Linux x86_64](https://github.com/gagga1-temp/BerserkMC-Rust/releases/latest) | PKG.TAR.ZST | Lance `sudo pacman -U ./berserkmc-0.1.4-1-x86_64.pkg.tar.zst` en adaptant la version au fichier téléchargé. |
+| [Arch Linux x86_64](https://github.com/gagga1-temp/BerserkMC-Rust/releases/latest) | PKG.TAR.ZST | Lance `sudo pacman -U ./berserkmc-0.1.7-1-x86_64.pkg.tar.zst` en adaptant la version au fichier téléchargé. |
+| [Linux portable x86_64](https://github.com/gagga1-temp/BerserkMC-Rust/releases/latest/download/BerserkMC-Linux-x86_64.tar.gz) | TAR.GZ | Extrais l’archive dans un dossier accessible en écriture et lance `./berserkmc`. Les bibliothèques Qt 5.15 et modules QML restent nécessaires. |
 | [macOS Intel et Apple Silicon](https://github.com/gagga1-temp/BerserkMC-Rust/releases/latest/download/BerserkMC-macOS-Universal.tar.gz) | TAR.GZ | Installe Qt 5 avec `brew install qt@5`, extrais l’archive et ouvre `BerserkMC.app`. L’application n’est pas notariée. |
 
 ## Mises à jour automatiques
@@ -19,7 +20,9 @@ Depuis la 0.1.2, BerserkMC vérifie les versions publiques sur GitHub en arrièr
 
 Le lanceur vérifie la taille et l’empreinte SHA-256 du paquet avant l’installation. Sous Windows, la 0.1.4 reconnaît et retire la sauvegarde officielle `BerserkMC.backup-0.1.3` créée pendant la transition. Les sauvegardes des mondes et des instances restent intactes.
 
-Sous Windows et macOS, le dossier d’installation doit être accessible en écriture. Si les bibliothèques Windows changent, extrais le nouveau ZIP complet. Sous Linux, l’installation demande une autorisation via `pkexec`.
+Sous Windows et macOS, le dossier d’installation doit être accessible en écriture. Si les bibliothèques Windows changent, extrais le nouveau ZIP complet. Sous Debian et Arch, la mise à jour de `/usr/bin/berserkmc` demande une autorisation via `pkexec` et un agent Polkit actif.
+
+À partir de la 0.1.7, un exécutable Linux installé ailleurs se met à jour sur place, sans compilation. Si tu as compilé une version antérieure, remplace une fois son exécutable par celui de l’archive portable. Sur Mac, les applications renommées et les exécutables seuls sont aussi pris en charge.
 
 ## Dossiers
 
@@ -66,16 +69,8 @@ cargo build --release --locked --target-dir ..\release-build
 
 ## Préparer une publication
 
-La version est définie dans `Cargo.toml`. Mets aussi à jour `Cargo.lock` avant de lancer les tests. Le workflow [Distributions](https://github.com/gagga1-temp/BerserkMC-Rust/actions/workflows/build.yml) produit le ZIP Windows et les exécutables Linux, Mac Intel et Mac Apple Silicon. Il permet de relancer une seule plateforme.
+Chaque envoi de code sur `main` et chaque compilation Windows dans [Distributions](https://github.com/gagga1-temp/BerserkMC-Rust/actions/workflows/build.yml) produisent ensemble le ZIP Windows, les paquets Debian et Arch, l’archive Linux portable et l’application macOS universelle. Télécharge les cinq fichiers dans l’artefact `distributions`. Une compilation Cargo locale reste limitée à sa cible.
 
-Pour créer les paquets Unix avec Node.js 24, place les exécutables décompressés dans les chemins suivants, à côté du dépôt nommé `BerserkMC-Rust`.
-
-| Cible | Chemin depuis le dossier parent |
-| --- | --- |
-| Linux | `release-build/x86_64-unknown-linux-gnu/release/berserkmc` |
-| Mac Apple Silicon | `release-build/aarch64-apple-darwin/release/berserkmc` |
-| Mac Intel | `intel-build/x86_64-apple-darwin/release/berserkmc` |
-
-Lance `node tools/pack-unix.cjs` depuis la racine du dépôt. Les dossiers voisins `BerserkMC-Linux` et `BerserkMC-macOS` reçoivent les paquets. Ajoute les quatre fichiers à une publication GitHub stable avec le tag correspondant, par exemple `v0.1.4`.
+Pour publier, synchronise la version dans `Cargo.toml` et `Cargo.lock`, puis envoie le commit et son tag `vX.Y.Z` sur GitHub. Le workflow vérifie la correspondance du tag et les paquets avant de créer la version publique. Un lancement manuel ou un envoi sur `main` seul ne publie rien.
 
 Consulte [les vérifications restantes](TODO.md) et [la licence](COPYING.md).

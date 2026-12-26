@@ -33,12 +33,25 @@ fn version(tag: &str) -> Result<[u32; 3]> {
     Ok(v)
 }
 
-fn package(tag: &str) -> String {
-    if cfg!(windows) {
+fn package(tag: &str) -> Result<String> {
+    let exe = env::current_exe()?;
+    Ok(if cfg!(all(windows, target_arch = "x86_64")) {
         "BerserkMC-Windows-x64.zip".into()
     } else if cfg!(target_os = "macos") {
         "BerserkMC-macOS-Universal.tar.gz".into()
-    } else if Path::new("/etc/arch-release").exists() {
+    } else {
+        ensure!(
+            cfg!(all(target_os = "linux", target_arch = "x86_64")),
+            "Plateforme non prise en charge"
+        );
+        linux_package(tag, &exe, Path::new("/etc/arch-release").exists())
+    })
+}
+
+fn linux_package(tag: &str, exe: &Path, arch: bool) -> String {
+    if exe != Path::new("/usr/bin/berserkmc") {
+        "BerserkMC-Linux-x86_64.tar.gz".into()
+    } else if arch {
         format!(
             "berserkmc-{}-1-x86_64.pkg.tar.zst",
             tag.trim_start_matches('v')
@@ -87,7 +100,7 @@ fn pending(dir: &Path) -> Result<Option<PathBuf>> {
         fs::remove_file(marker)?;
         return Ok(None);
     }
-    let name = package(&release.tag_name);
+    let name = package(&release.tag_name)?;
     let asset = release
         .assets
         .iter()
@@ -104,12 +117,7 @@ pub fn apply() -> Result<bool> {
         return Ok(false);
     };
     let exe = env::current_exe()?;
-    #[cfg(target_os = "linux")]
-    ensure!(
-        exe == Path::new("/usr/bin/berserkmc"),
-        "Installation hors du gestionnaire de paquets"
-    );
-    install(&path)?;
+    install(&path, &exe)?;
     let _ = fs::remove_file(dir.join("pending.json"));
     let _ = fs::remove_file(path);
     Command::new(exe).args(env::args_os().skip(1)).spawn()?;
@@ -133,7 +141,7 @@ pub fn run() -> Result<()> {
     if version(tag)? <= version(env!("CARGO_PKG_VERSION"))? {
         return Ok(());
     }
-    let name = package(tag);
+    let name = package(tag)?;
     let asset = release
         .assets
         .iter()
@@ -171,7 +179,14 @@ pub fn run() -> Result<()> {
     Ok(())
 }
 #[cfg(target_os = "linux")]
-fn install(path: &Path) -> Result<()> {
+fn install(path: &Path, exe: &Path) -> Result<()> {
+    if path.extension().is_some_and(|x| x == "gz") {
+        return install_archive(path, exe, Path::new("berserkmc"));
+    }
+    ensure!(
+        exe == Path::new("/usr/bin/berserkmc"),
+        "Paquet système inattendu"
+    );
     let mut cmd = Command::new("/usr/bin/pkexec");
     if path.extension().is_some_and(|x| x == "deb") {
         cmd.args(["/usr/bin/dpkg", "-i"]);
@@ -179,7 +194,10 @@ fn install(path: &Path) -> Result<()> {
         cmd.args(["/usr/bin/pacman", "-U", "--noconfirm"]);
     }
     ensure!(
-        cmd.arg(path).status()?.success(),
+        cmd.arg(path)
+            .status()
+            .context("Impossible de lancer pkexec")?
+            .success(),
         "Installation annulée ou refusée"
     );
     Ok(())
@@ -187,10 +205,7 @@ fn install(path: &Path) -> Result<()> {
 
 #[cfg(any(windows, target_os = "macos"))]
 fn replace(old: &Path, new: &Path) -> Result<()> {
-    #[cfg(windows)]
     let backup = old.with_extension("berserk-update.tmp");
-    #[cfg(target_os = "macos")]
-    let backup = old.with_extension(concat!("backup-", env!("CARGO_PKG_VERSION")));
     ensure!(!backup.exists(), "Sauvegarde déjà présente");
     fs::rename(old, &backup)?;
     if let Err(e) = fs::rename(new, old) {
@@ -199,6 +214,8 @@ fn replace(old: &Path, new: &Path) -> Result<()> {
     }
     #[cfg(windows)]
     let _ = fs::remove_file(backup);
+    #[cfg(target_os = "macos")]
+    let _ = fs::remove_dir_all(backup);
     Ok(())
 }
 
@@ -218,8 +235,7 @@ fn clean_previous(exe: &Path) {
 }
 
 #[cfg(windows)]
-fn install(path: &Path) -> Result<()> {
-    let exe = env::current_exe()?;
+fn install(path: &Path, exe: &Path) -> Result<()> {
     let temp = tempfile::tempdir_in(exe.parent().unwrap())?;
     let mut zip = zip::ZipArchive::new(fs::File::open(path)?)?;
     zip.extract(temp.path())?;
@@ -236,22 +252,100 @@ fn install(path: &Path) -> Result<()> {
             "Runtime modifié, réinstaller l’archive complète"
         );
     }
-    replace(&exe, &next)
+    replace(exe, &next)
 }
 
 #[cfg(target_os = "macos")]
-fn install(path: &Path) -> Result<()> {
-    let exe = env::current_exe()?;
-    let app = exe.ancestors().nth(3).context("Application introuvable")?;
-    ensure!(app.ends_with("BerserkMC.app"), "Emplacement inattendu");
-    let temp = tempfile::tempdir_in(app.parent().unwrap())?;
+fn install(path: &Path, exe: &Path) -> Result<()> {
+    install_archive(
+        path,
+        exe,
+        Path::new("BerserkMC.app/Contents/MacOS/BerserkMC"),
+    )
+}
+
+#[cfg(unix)]
+fn install_archive(path: &Path, exe: &Path, entry: &Path) -> Result<()> {
+    use std::os::unix::fs::PermissionsExt;
+    let parent = exe.parent().context("Dossier d’installation introuvable")?;
+    #[cfg(target_os = "macos")]
+    let bundle = exe.ancestors().nth(3).filter(|p| {
+        p.extension().is_some_and(|ext| ext == "app") && exe.ends_with("Contents/MacOS/BerserkMC")
+    });
+    #[cfg(target_os = "macos")]
+    let parent = bundle.unwrap_or(parent);
+    let temp = tempfile::tempdir_in(parent)?;
     tar::Archive::new(flate2::read::GzDecoder::new(fs::File::open(path)?)).unpack(temp.path())?;
-    let next = temp.path().join("BerserkMC.app");
+    let next = temp.path().join(entry);
+    let meta = next.symlink_metadata()?;
     ensure!(
-        next.join("Contents/MacOS/BerserkMC").is_file(),
-        "Application incomplète"
+        meta.is_file() && meta.permissions().mode() & 0o100 != 0,
+        "Exécutable invalide"
     );
-    replace(app, &next)
+    #[cfg(target_os = "macos")]
+    if let Some(app) = bundle {
+        // Les anciennes installations conservent leurs données dans .app/Data.
+        let contents = temp.path().join("BerserkMC.app/Contents");
+        ensure!(
+            contents.join("Info.plist").is_file(),
+            "Application incomplète"
+        );
+        return replace(&app.join("Contents"), &contents);
+    }
+    fs::rename(next, exe)?;
+    Ok(())
+}
+
+#[test]
+fn linux_package_matches_installation() {
+    let system = Path::new("/usr/bin/berserkmc");
+    assert_eq!(
+        linux_package("v1.2.3", system, true),
+        "berserkmc-1.2.3-1-x86_64.pkg.tar.zst"
+    );
+    assert_eq!(
+        linux_package("v1.2.3", system, false),
+        "BerserkMC-Linux-amd64.deb"
+    );
+    for arch in [true, false] {
+        assert_eq!(
+            linux_package(
+                "v1.2.3",
+                Path::new("/home/user/target/release/berserkmc"),
+                arch
+            ),
+            "BerserkMC-Linux-x86_64.tar.gz"
+        );
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn portable_update_requires_a_valid_executable() -> Result<()> {
+    let dir = tempfile::tempdir()?;
+    let exe = dir.path().join("launcher");
+    let archive = dir.path().join("update.tar.gz");
+    fs::write(&exe, b"old")?;
+    let mut tar = tar::Builder::new(flate2::write::GzEncoder::new(
+        fs::File::create(&archive)?,
+        flate2::Compression::fast(),
+    ));
+    let mut header = tar::Header::new_gnu();
+    header.set_mode(0o755);
+    header.set_size(3);
+    header.set_cksum();
+    let entry = if cfg!(target_os = "macos") {
+        "BerserkMC.app/Contents/MacOS/BerserkMC"
+    } else {
+        "berserkmc"
+    };
+    tar.append_data(&mut header, entry, &b"new"[..])?;
+    tar.into_inner()?.finish()?;
+    assert!(install_archive(&archive, &exe, Path::new("absent")).is_err());
+    assert_eq!(fs::read(&exe)?, b"old");
+    install(&archive, &exe)?;
+    assert_eq!(fs::read(&exe)?, b"new");
+    Ok(())
 }
 
 #[test]
@@ -267,7 +361,7 @@ fn only_complete_newer_packages_are_pending() -> Result<()> {
     let dir = cache.path();
     assert!(pending(dir)?.is_none());
     for tag in [env!("CARGO_PKG_VERSION"), "v99.0.0"] {
-        let name = package(tag);
+        let name = package(tag)?;
         let path = dir.join(&name);
         let asset = Asset {
             name,
