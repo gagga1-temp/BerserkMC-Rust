@@ -42,9 +42,9 @@ Rectangle {
 
     ListModel {
         id: tabs
-        ListElement { label: "Vanilla";      icon: "cube";   available: true }
-        ListElement { label: "Modrinth";     icon: "pack";   available: true }
-        ListElement { label: "CurseForge";   icon: "pack";   available: true }
+        ListElement { label: "Vanilla";      icon: "qrc:/icons/berserkmc/256x256/minecraft.png";   available: true }
+        ListElement { label: "Modrinth";     icon: "qrc:/icons/modrinth.png";   available: true }
+        ListElement { label: "CurseForge";   icon: "qrc:/icons/curseforge.png";   available: true }
         ListElement { label: "Importer";     icon: "upload"; available: true }
     }
 
@@ -251,6 +251,8 @@ Rectangle {
                                 Icon {
                                     anchors.verticalCenter: parent.verticalCenter
                                     name: model.icon
+                                    scale: fullColor ? 1.25 : 1
+                                    smooth: true
                                     color: index === page.tabIndex ? Theme.accentStrong : Theme.textMuted
                                     size: 16
                                 }

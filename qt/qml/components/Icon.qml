@@ -12,6 +12,7 @@ Item {
     property real size: 18
     readonly property bool fullColor: name.startsWith("qrc:/")
 
+    smooth: !fullColor
     implicitWidth: size
     implicitHeight: size
 
@@ -21,7 +22,7 @@ Item {
         source: root.fullColor ? root.name : root.name.length ? "qrc:/qml/icons/" + root.name + ".svg" : ""
         sourceSize.width: root.size * 2
         sourceSize.height: root.size * 2
-        smooth: !root.fullColor
+        smooth: root.smooth
         visible: root.fullColor
     }
     ColorOverlay {
