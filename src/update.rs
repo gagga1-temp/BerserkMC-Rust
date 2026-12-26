@@ -340,11 +340,29 @@ fn portable_update_requires_a_valid_executable() -> Result<()> {
         "berserkmc"
     };
     tar.append_data(&mut header, entry, &b"new"[..])?;
+    #[cfg(target_os = "macos")]
+    tar.append_data(
+        &mut header,
+        "BerserkMC.app/Contents/Info.plist",
+        &b"xml"[..],
+    )?;
     tar.into_inner()?.finish()?;
     assert!(install_archive(&archive, &exe, Path::new("absent")).is_err());
     assert_eq!(fs::read(&exe)?, b"old");
     install(&archive, &exe)?;
     assert_eq!(fs::read(&exe)?, b"new");
+    #[cfg(target_os = "macos")]
+    {
+        let app = dir.path().join("Renommé.app");
+        let binary = app.join("Contents/MacOS/BerserkMC");
+        fs::create_dir_all(binary.parent().unwrap())?;
+        fs::write(&binary, b"old")?;
+        fs::create_dir(app.join("Data"))?;
+        install(&archive, &binary)?;
+        assert_eq!(fs::read(&binary)?, b"new");
+        assert!(app.join("Data").is_dir());
+        assert!(!app.join("Contents.berserk-update.tmp").exists());
+    }
     Ok(())
 }
 
