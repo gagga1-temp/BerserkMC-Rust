@@ -1,5 +1,20 @@
 // SPDX-License-Identifier: Apache-2.0
 #include <QDataStream>
+#include <QBuffer>
+
+static QString embeddedPreview(QByteArray png){
+    QBuffer buffer(&png);
+    buffer.open(QIODevice::ReadOnly);
+    QImageReader reader(&buffer,"png");
+    const auto size=reader.size();
+    if(size.isEmpty()||size.width()>2048||size.height()>2048)return {};
+    return "data:image/png;base64,"+QString::fromLatin1(png.toBase64());
+}
+
+QString Bridge::editorPackIcon(QString id,QString page,QString name){
+    auto encoded=call({"packIcon",id,page,name}).toByteArray();
+    return encoded.isEmpty()?QString():embeddedPreview(QByteArray::fromBase64(encoded));
+}
 
 static void readServers(QVariantList &list,const QString &game){
     QFile file(game+"/servers.dat");
@@ -20,6 +35,7 @@ static void readServers(QVariantList &list,const QString &game){
     if(tag!=10||count>10000)return;
     for(int n=0;n<count && in.status()==QDataStream::Ok;++n){
         QString name,ip;
+        QByteArray icon;
         while(true){
             in>>tag;
             if(in.status()!=QDataStream::Ok)return;
@@ -27,13 +43,24 @@ static void readServers(QVariantList &list,const QString &game){
             auto key=string();
             if(tag==8){
                 auto value=string();
+                if(key=="icon"){
+                    if(value.startsWith("data:image/png;base64,"))value.remove(0,22);
+                    icon=QByteArray::fromBase64(value.toLatin1());
+                }
                 if(key=="ip")ip=value;
                 if(key=="name")name=value;
             }else if(tag==1)in.skipRawData(1);
-            else if(tag==7){qint32 len=0;in>>len;if(len<0||len>file.bytesAvailable())return;in.skipRawData(len);}
+            else if(tag==7){
+                qint32 len=0;in>>len;
+                if(len<0||len>file.bytesAvailable())return;
+                if(key=="icon"&&len<=65536){
+                    icon.resize(len);
+                    if(in.readRawData(icon.data(),len)!=len)return;
+                }else in.skipRawData(len);
+            }
             else return;
         }
-        list.append(QVariantMap{{"name",name},{"detail",ip}});
+        list.append(QVariantMap{{"name",name},{"detail",ip},{"preview",icon.isEmpty()?QString():embeddedPreview(icon)}});
     }
 }
 
@@ -70,8 +97,20 @@ QVariantList Bridge::editorRows(QString id,QString page){
             auto name=f.fileName();
             if(mods&&!name.contains(QRegularExpression("\\.(jar|zip|litemod)(\\.disabled)?$",QRegularExpression::CaseInsensitiveOption)))continue;
             bool off=mods&&name.endsWith(".disabled");
-            list.append(QVariantMap{{"name",off?name.left(name.size()-9):name},{"file",name},{"active",!off},
-                {"detail",f.lastModified().toString("dd/MM/yyyy  HH:mm")}});
+            QVariantMap row{{"name",off?name.left(name.size()-9):name},{"file",name},{"active",!off},
+                {"detail",f.lastModified().toString("dd/MM/yyyy  HH:mm")}};
+            QString preview;
+            if(page=="texturepacks"||page=="resourcepacks"){
+                if(f.isDir())preview=QDir(f.filePath()).filePath("pack.png");
+                else if(name.endsWith(".zip",Qt::CaseInsensitive))row["archive"]=true;
+            }else if(page=="saves"&&f.isDir()){
+                preview=QDir(f.filePath()).filePath("icon.png");
+            }else if(page=="screenshots"&&f.isFile()){
+                preview=f.filePath();
+            }
+            if(!preview.isEmpty()&&QFileInfo(preview).isFile())
+                row["preview"]=QUrl::fromLocalFile(preview).toString(QUrl::FullyEncoded);
+            list.append(row);
         }
     }
     return list;

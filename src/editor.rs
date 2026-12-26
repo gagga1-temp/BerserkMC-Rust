@@ -6,6 +6,28 @@ use crate::{
 use anyhow::{bail, ensure, Context, Result};
 use serde_json::{json, Value};
 
+pub fn pack_icon(inst: &Instance, page: &str, name: &str) -> Option<String> {
+    use base64::{engine::general_purpose::STANDARD, Engine};
+    use std::{fs::File, io::Read, path::Path};
+
+    if !matches!(page, "texturepacks" | "resourcepacks")
+        || Path::new(name).file_name()?.to_str()? != name
+        || !name.to_ascii_lowercase().ends_with(".zip")
+    {
+        return None;
+    }
+    let path = inst.game().join(page).join(name);
+    let mut archive = zip::ZipArchive::new(File::open(path).ok()?).ok()?;
+    let icon = archive.by_name("pack.png").ok()?;
+    const LIMIT: u64 = 2 * 1024 * 1024;
+    if icon.size() > LIMIT {
+        return None;
+    }
+    let mut bytes = Vec::new();
+    icon.take(LIMIT + 1).read_to_end(&mut bytes).ok()?;
+    (bytes.len() as u64 <= LIMIT).then(|| STANDARD.encode(bytes))
+}
+
 pub fn choices(job: &Job, uid: &str, mc: &str) -> Result<Vec<String>> {
     if uid == "net.minecraft" {
         return Ok(catalog::catalogue(job, false)?
@@ -187,5 +209,32 @@ fn forge_lifecycle() -> Result<()> {
     assert_eq!(list().java, r"C:\Test Java\java.exe");
     assert_eq!(list().ram, Some(2048));
     assert!(runtime(&list(), "", "-1").is_err());
+    Ok(())
+}
+
+#[test]
+fn pack_preview_reads_only_the_requested_archive() -> Result<()> {
+    use base64::{engine::general_purpose::STANDARD, Engine};
+    use std::{fs, io::Write};
+    let temp = tempfile::tempdir()?;
+    let inst = Instance::create(temp.path(), "Survie", "1.8.9", "Vanilla", "")?;
+    let png = include_bytes!("../assets/logo.png");
+    for page in ["resourcepacks", "texturepacks"] {
+        let dir = inst.game().join(page);
+        fs::create_dir_all(&dir)?;
+        let name = "Forêt #2.ZIP";
+        let mut zip = zip::ZipWriter::new(fs::File::create(dir.join(name))?);
+        zip.start_file("pack.png", zip::write::SimpleFileOptions::default())?;
+        zip.write_all(png)?;
+        zip.finish()?;
+        assert_eq!(pack_icon(&inst, page, name), Some(STANDARD.encode(png)));
+        fs::write(dir.join("bad.zip"), b"invalid")?;
+        assert_eq!(pack_icon(&inst, page, "bad.zip"), None);
+    }
+    assert_eq!(
+        pack_icon(&inst, "resourcepacks", "../texturepacks/Forêt #2.ZIP"),
+        None
+    );
+    assert_eq!(pack_icon(&inst, "saves", "Forêt #2.ZIP"), None);
     Ok(())
 }

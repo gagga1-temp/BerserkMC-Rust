@@ -25,6 +25,9 @@ ApplicationWindow {
     readonly property string instanceId: info.id || ""
     readonly property bool busy: instanceId.length > 0 && App.runningInstances.indexOf(instanceId) >= 0
     readonly property bool mods: page === "mods" || page === "coremods"
+    readonly property string previewIcon: ({
+        texturepacks:"pack", resourcepacks:"pack", saves:"worlds", servers:"link", screenshots:"camera"
+    })[page] || ""
     readonly property bool versionPage: page === "version"
     readonly property bool listPage: ["notes","settings","console"].indexOf(page) < 0
     readonly property var current: rows[selected] || ({})
@@ -245,7 +248,7 @@ ApplicationWindow {
                                     property bool selected: win.versionPage&&win.selected===index
                                     width: ListView.view.width
                                     visible: (modelData.name+" "+modelData.detail).toLowerCase().indexOf(filter.text.toLowerCase())>=0
-                                    height: visible?48:0
+                                    height: visible ? (win.page === "screenshots" ? 76 : win.previewIcon ? 62 : 48) : 0
                                     hoverEnabled: true
                                     onClicked: win.selected=index
                                     contentItem: RowLayout {
@@ -263,6 +266,30 @@ ApplicationWindow {
                                                 C.Icon { anchors.centerIn: parent; name: "check"; size: 13; color: Theme.accentStrong; visible: check.checked }
                                             }
                                             onClicked: win.mods?win.files("toggle",entry.modelData.file):win.action("toggle",entry.modelData.uid)
+                                        }
+                                        Item {
+                                            visible: win.previewIcon !== ""
+                                            Layout.preferredHeight: win.page === "screenshots" ? 58 : 44
+                                            Layout.preferredWidth: win.page === "screenshots" ? 104 : 44
+                                            C.Icon {
+                                                anchors.centerIn: parent
+                                                visible: thumbnail.status !== Image.Ready
+                                                name: win.previewIcon
+                                                color: Theme.textDim
+                                                size: 21
+                                            }
+                                            Image {
+                                                id: thumbnail
+                                                anchors.fill: parent
+                                                asynchronous: true
+                                                cache: false
+                                                fillMode: Image.PreserveAspectFit
+                                                smooth: win.page === "screenshots"
+                                                sourceSize: win.page === "screenshots" ? Qt.size(208, 116) : Qt.size(88, 88)
+                                                source: !parent.visible ? "" : entry.modelData.archive
+                                                    ? App.editorPackIcon(win.instanceId, win.page, entry.modelData.file)
+                                                    : (entry.modelData.preview || "")
+                                            }
                                         }
                                         LabelText { text: entry.modelData.name; Layout.fillWidth: true; font.bold: entry.selected }
                                         LabelText { text: entry.modelData.detail; color: Theme.textMuted; font.pixelSize: 13; Layout.maximumWidth: entry.width*0.52 }

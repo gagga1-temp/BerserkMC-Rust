@@ -59,13 +59,8 @@ Rectangle {
                                    || App.getSetting("ShowOfflineNameDialog", false) === "true"
             page.animations         = App.getSetting("Animations", true) !== false
             page.launcherRoot       = App.launcherRoot()
-            // Restore accent
-            var savedAccent = App.getSetting("AccentHex", "")
-            if (savedAccent && savedAccent.length) {
-                for (var i = 0; i < page.accents.length; ++i) {
-                    if (page.accents[i].hex === savedAccent) { page.accentIndex = i; break }
-                }
-                Theme.setAccent(savedAccent)
+            for (var i = 0; i < page.accents.length; ++i) {
+                if (page.accents[i].hex === Theme.accentHex) { page.accentIndex = i; break }
             }
         }
         page._ready = true
@@ -86,7 +81,7 @@ Rectangle {
     onAccentIndexChanged: {
         if (!_ready) return
         var hex = accents[accentIndex].hex
-        Theme.setAccent(hex)
+        Theme.accentHex = hex
         if (typeof App !== "undefined") App.setSetting("AccentHex", hex)
     }
 

@@ -28,33 +28,15 @@ QtObject {
     readonly property color textMuted:    Qt.hsla(180/360, 0.67, 0.99, 0.75)
     readonly property color textDim:      Qt.hsla(180/360, 0.67, 0.99, 0.50)
 
-    // ===== Accent (vert Berserk par défaut, modifiable via setAccent) =====
-    property color accent:       Qt.hsla(129/360, 0.77, 0.43, 0.75)
-    property color accentStrong: Qt.hsla(129/360, 0.77, 0.43, 0.92)
-    property color accentSoft:   Qt.hsla(129/360, 0.77, 0.43, 0.15)
-    property color accentRing:   Qt.hsla(129/360, 0.77, 0.43, 0.35)
-
-    // Derive the accent variants from a hex string. Call from QML to
-    // re-tint the whole UI at runtime.
-    function setAccent(hex) {
-        // NOTE: QML has no Qt.color(); the only built-in string→color
-        // conversion is assigning to a color property. From a singleton
-        // function we therefore parse "#RGB"/"#RRGGBB" by hand.
-        if (typeof hex !== "string" || hex.length === 0) return
-        var h = hex.charAt(0) === "#" ? hex.substring(1) : hex
-        if (h.length === 3) {
-            h = h.charAt(0) + h.charAt(0) + h.charAt(1) + h.charAt(1) + h.charAt(2) + h.charAt(2)
-        }
-        if (h.length !== 6) return
-        var r = parseInt(h.substring(0, 2), 16) / 255
-        var g = parseInt(h.substring(2, 4), 16) / 255
-        var b = parseInt(h.substring(4, 6), 16) / 255
-        if (isNaN(r) || isNaN(g) || isNaN(b)) return
-        accent       = Qt.rgba(r, g, b, 0.75)
-        accentStrong = Qt.rgba(r, g, b, 0.92)
-        accentSoft   = Qt.rgba(r, g, b, 0.15)
-        accentRing   = Qt.rgba(r, g, b, 0.35)
-    }
+    // La couleur doit être prête avant la création des contrôles animés.
+    property string accentHex: typeof App !== "undefined" ? App.getSetting("AccentHex", "") || "" : ""
+    readonly property color accentBase: /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.test(accentHex)
+                                        ? (accentHex.charAt(0) === "#" ? accentHex : "#" + accentHex)
+                                        : Qt.hsla(129/360, 0.77, 0.43, 1)
+    readonly property color accent:       Qt.rgba(accentBase.r, accentBase.g, accentBase.b, 0.75)
+    readonly property color accentStrong: Qt.rgba(accentBase.r, accentBase.g, accentBase.b, 0.92)
+    readonly property color accentSoft:   Qt.rgba(accentBase.r, accentBase.g, accentBase.b, 0.15)
+    readonly property color accentRing:   Qt.rgba(accentBase.r, accentBase.g, accentBase.b, 0.35)
 
     readonly property color accentYellow: Qt.hsla( 41/360, 0.99, 0.59, 0.75)
     readonly property color accentRed:    Qt.hsla(  4/360, 1.00, 0.71, 0.75)

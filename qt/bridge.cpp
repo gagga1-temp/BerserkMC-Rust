@@ -335,6 +335,7 @@ public:
         auto item=instance(id);
         if(!item.isEmpty())emit editorRequested(item,page);
     }
+    Q_INVOKABLE QString editorPackIcon(QString id,QString page,QString name);
     Q_INVOKABLE QVariantList editorRows(QString id,QString page);
     Q_INVOKABLE QString editorText(QString id,bool notes);
     Q_INVOKABLE bool editorAction(QString id,QString op,QString arg,QString value);

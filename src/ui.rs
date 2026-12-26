@@ -189,6 +189,12 @@ impl Bridge{
             "accounts"=>return self.accounts(),
             "instances"=>return self.library(),
             "version"=>return Ok(json!(env!("CARGO_PKG_VERSION"))),
+            "packIcon"=>{
+                let name=a[3].as_str().unwrap_or_default();
+                let icon=self.instances.iter().find(|i|i.id()==id)
+                    .and_then(|i|crate::editor::pack_icon(i,arg,name));
+                return Ok(json!(icon))
+            }
             "get"=>return Ok(match id{
                 "JavaPath"=>json!(self.cfg.java),
                 "MaxMemAlloc"=>json!(self.cfg.memory),
