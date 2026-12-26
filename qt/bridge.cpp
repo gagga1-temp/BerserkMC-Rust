@@ -221,16 +221,31 @@ public:
         auto name=QInputDialog::getText(nullptr,tr("Profil hors ligne"),tr("Pseudo"),QLineEdit::Normal,player(),&ok);
         if(ok && name!=player())createOfflineAccount(name,"Steve","classic");
     }
-    Q_INVOKABLE void importSkin(){
-        QDir().mkpath(skinsDirectory());
-        for(auto src:QFileDialog::getOpenFileNames(nullptr,tr("Importer un skin"),{},"PNG (*.png)")){
-            QString name=QFileInfo(src).completeBaseName().replace(QRegularExpression("[^a-zA-Z0-9_-]"),"_");
-            auto size=QImageReader(src,"png").size();
-            if(name.isEmpty()||bundled().contains(name)||QFileInfo(src).size()>1048576||
-               (size!=QSize(64,32)&&size!=QSize(64,64))||!QFile::copy(src,skinFile(name,false)))
-                emit notification("error",tr("Skin invalide ou déjà présent : %1").arg(name));
+    Q_INVOKABLE QString importSkin(){
+        const auto files=QFileDialog::getOpenFileNames(nullptr,tr("Importer un skin"),{},"PNG (*.png *.PNG)");
+        if(files.isEmpty())return {};
+        if(!QDir().mkpath(skinsDirectory())){
+            emit notification("error",tr("Dossier des skins inaccessible."));
+            return {};
         }
-        reloadSkins();
+        QString imported;
+        for(const auto &src:files){
+            auto base=QFileInfo(src).completeBaseName().replace(QRegularExpression("[^a-zA-Z0-9_-]"),"_").left(130);
+            QImageReader reader(src,"png");
+            auto size=reader.size();
+            if(base.isEmpty()||QFileInfo(src).size()>1048576||
+               (size!=QSize(64,32)&&size!=QSize(64,64))||reader.read().isNull()){
+                emit notification("error",tr("Skin PNG invalide : %1").arg(QFileInfo(src).fileName()));
+                continue;
+            }
+            QString name=base;
+            for(int n=2;bundled().contains(name)||QFileInfo::exists(skinFile(name,false));++n)
+                name=base+"_"+QString::number(n);
+            if(QFile::copy(src,skinFile(name,false)))imported=name;
+            else emit notification("error",tr("Impossible de copier le skin %1.").arg(name));
+        }
+        if(!imported.isEmpty())reloadSkins();
+        return imported;
     }
     Q_INVOKABLE bool deleteSkin(QString key){
         for(auto v:accounts){auto a=v.toMap();if(a["kind"]=="Microsoft" && a["skinKey"]==key){emit notification("error",tr("Retire d’abord ce skin du profil Microsoft."));return false;}}
@@ -456,7 +471,7 @@ public:
                 key=account["skinKey"].toString();
                 slim=account["skinVariant"]=="slim";
             }
-            if(kind=="list")slim=bundled().contains(key);
+            if(kind=="list" && parts.size()==2)slim=bundled().contains(key);
             auto path=bridge.skinFile(key,slim);
             QImage source;
             if(!path.isEmpty())source.load(path);

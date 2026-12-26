@@ -15,9 +15,6 @@ ColumnLayout {
     property string selectedKey: ""
     property string selectedVariant: "classic"
     property bool showNone: true
-    // Offline profiles may only use the bundled system skins, so the parent
-    // can hide imported (file-backed) skins from the strip.
-    property bool systemOnly: false
     property string label: qsTr("SKIN")
 
     signal picked(string key, string variant)
@@ -32,12 +29,9 @@ ColumnLayout {
         var list = App.skins || []
         for (var i = 0; i < list.length; ++i) {
             var s = list[i]
-            // Offline profiles only get the bundled system skins.
-            if (root.systemOnly && s.internal !== true) continue
             skinsModel.append({
                 key:      s.key || "",
                 name:     s.name || s.key || "",
-                internal: s.internal === true,
                 slim:     s.slim === true,
                 classic:  s.classic === true
             })

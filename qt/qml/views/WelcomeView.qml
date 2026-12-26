@@ -125,7 +125,6 @@ Rectangle {
                 id: createSkin
                 Layout.fillWidth: true
                 showNone: true
-                systemOnly: true
                 selectedKey: "Steve"
                 selectedVariant: "classic"
             }

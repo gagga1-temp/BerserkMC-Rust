@@ -144,8 +144,9 @@ impl Bridge{
         self.cfg.players.iter().position(|n|Session::offline(n).is_ok_and(|s|s.uuid==id)).context("Profil introuvable")
     }
     fn skin(&mut self,name:&str,key:&str,variant:&str)->Result<()>{
-        self.cfg.skins.remove(name);
-        if !key.is_empty(){
+        if key.is_empty(){
+            self.cfg.skins.remove(name);
+        }else{
             let data=crate::skin::png(&self.root,key,variant=="slim")?;
             let session=Session::offline(name)?;
             for inst in &self.instances{let _=crate::skin::refresh(&inst.game(),&session,&data);}
@@ -349,4 +350,26 @@ impl Bridge{
         if save_cfg{self.cfg.save(&self.root)?}
         Ok(json!(true))
     }
+}
+
+#[test]
+fn offline_skin_survives_reopening() -> Result<()> {
+    let dir = tempfile::tempdir()?;
+    let root = dir.path();
+    fs::create_dir(root.join("skins"))?;
+    fs::write(root.join("skins/Custom.png"), crate::skin::png(root, "Alex", true)?)?;
+    let mut app = Bridge::new(root.into(), Settings::default(), vec![]);
+    app.request(json!(["add", "First", "Steve", "classic"]))?;
+    app.request(json!(["add", "Second", "Custom", "classic"]))?;
+    let id = Session::offline("Second")?.uuid;
+    app.request(json!(["select", id]))?;
+    app.request(json!(["skin", id, "Custom", "slim"]))?;
+    assert!(app.request(json!(["skin", id, "Missing", "classic"])).is_err());
+    let saved = Bridge::new(root.into(), Settings::read(root)?, vec![]).accounts()?;
+    assert_eq!(saved, app.accounts()?);
+    assert_eq!(saved[0]["skinKey"], "Steve");
+    assert_eq!(saved[1]["isDefault"], true);
+    assert_eq!(saved[1]["skinKey"], "Custom");
+    assert_eq!(saved[1]["skinVariant"], "slim");
+    Ok(())
 }

@@ -324,12 +324,10 @@ Rectangle {
                 }
             }
 
-            // Offline profile: only the bundled system skins are offered.
             SkinPicker {
                 id: createSkinPicker
                 Layout.fillWidth: true
                 showNone: true
-                systemOnly: true
             }
 
             Item { Layout.fillHeight: true }
@@ -1022,8 +1020,6 @@ Rectangle {
                         }
                     }
 
-                    // Skin — offline profiles are limited to the bundled system
-                    // skins; imported skins are reserved for online profiles.
                     Column {
                         Layout.leftMargin: 32
                         Layout.rightMargin: 32
@@ -1039,22 +1035,10 @@ Rectangle {
                             font.weight: Font.DemiBold
                         }
 
-                        Text {
-                            visible: page.currentIsOffline()
-                            width: parent.width
-                            text: qsTr("Compte hors-ligne : seuls les skins système sont disponibles. Les skins importés sont réservés aux comptes en ligne.")
-                            color: Theme.textMuted
-                            font.family: Theme.fontBody
-                            font.pointSize: 10
-                            wrapMode: Text.WordWrap
-                            textFormat: Text.PlainText
-                        }
-
                         SkinPicker {
                             id: detailSkin
                             width: parent.width
                             showNone: true
-                            systemOnly: page.currentIsOffline()
                             onPicked: function(key, variant) {
                                 var c = page.current()
                                 if (!c || typeof App === "undefined") return

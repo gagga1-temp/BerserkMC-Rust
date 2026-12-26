@@ -20,7 +20,6 @@ Rectangle {
     property string selectedVariant: "classic"
 
     function reload() {
-        var keep = page.selectedKey
         skinsModel.clear()
         if (typeof App === "undefined") return
         var list = App.skins || []
@@ -34,12 +33,26 @@ Rectangle {
                 classic:  s.classic === true
             })
         }
-        if (keep.length === 0 || indexOfKey(keep) < 0) {
-            page.selectedKey = skinsModel.count > 0 ? skinsModel.get(0).key : ""
-            page.selectedVariant = "classic"
-        } else {
-            page.selectedKey = keep
+        if (indexOfKey(page.selectedKey) < 0) {
+            var accounts = App.accounts || []
+            for (var n = 0; n < accounts.length; ++n) {
+                var account = accounts[n]
+                if (account.isDefault && indexOfKey(account.skinKey) >= 0) {
+                    selectSkin(account.skinKey, account.skinVariant)
+                    return
+                }
+            }
+            selectSkin(skinsModel.count ? skinsModel.get(0).key : "", "classic")
         }
+    }
+
+    function selectSkin(key, variant) {
+        page.selectedKey = key
+        page.selectedVariant = variant === "slim" && currentSupports("slim") ? "slim" : "classic"
+        Qt.callLater(function() {
+            var index = page.indexOfKey(page.selectedKey)
+            if (index >= 0) grid.positionViewAtIndex(index, GridView.Contain)
+        })
     }
 
     function indexOfKey(key) {
@@ -59,13 +72,6 @@ Rectangle {
     function setVariant(v) {
         if (currentSupports(v)) page.selectedVariant = v
     }
-    // True when the selected library skin is a bundled system skin (imported
-    // ones can only go to online profiles).
-    function currentIsSystem() {
-        var c = current()
-        return !!c && c.internal === true
-    }
-
     // ===== Accounts (assign targets) =====
     ListModel { id: accountsModel }
     function reloadAccounts() {
@@ -138,7 +144,11 @@ Rectangle {
                         variant: "primary"
                         iconName: "upload"
                         text: qsTr("Importer un skin")
-                        onClicked: if (typeof App !== "undefined") App.importSkin()
+                        onClicked: {
+                            if (typeof App === "undefined") return
+                            var imported = App.importSkin()
+                            if (imported) page.selectSkin(imported, "classic")
+                        }
                     }
                     IconButton {
                         variant: "ghost"
@@ -148,7 +158,7 @@ Rectangle {
                     }
                     Item { Layout.fillWidth: true }
                     Text {
-                        text: qsTr("PNG 64×64 · Classique ou Slim")
+                        text: qsTr("PNG 64×64 ou 64×32")
                         color: Theme.textDim
                         font.family: Theme.fontBody
                         font.pointSize: 9
@@ -274,7 +284,7 @@ Rectangle {
                                 anchors.centerIn: parent
                                 width: 132; height: 132
                                 source: page.current()
-                                    ? ("image://skins/list/" + encodeURIComponent(page.selectedKey) + "?v=" + page.selectedKey)
+                                    ? ("image://skins/list/" + encodeURIComponent(page.selectedKey) + "/" + page.selectedVariant)
                                     : ""
                                 smooth: false
                                 mipmap: false
