@@ -6,6 +6,7 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
+import QtGraphicalEffects 1.15
 
 import BerserkMC.Ui 1.0
 import "../components"
@@ -582,73 +583,26 @@ Rectangle {
         }
     }
 
-    // ===== Modal popup: Microsoft sign-in temporarily unavailable =====
-    // Shown when the (still visible) Microsoft button is clicked, so the user
-    // learns why nothing starts instead of facing a dead button.
-    Popup {
+    ToolTip {
         id: msPendingPopup
-        modal: true
-        focus: true
-        anchors.centerIn: Overlay.overlay
-        implicitWidth: 460
-        implicitHeight: 292
-        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
-
-        background: Rectangle {
-            color: Theme.bgElevated
-            radius: Theme.radiusLg
-            border.color: Theme.borderSubtle
-            border.width: 1
+        parent: msAddButton
+        x: (parent.width - width) / 2
+        y: offlineAddButton.y - parent.y - height - 18
+        visible: msAddButton.hovered || msAddButton.activeFocus
+        padding: 12
+        text: qsTr("Arrive prochainement !\n(Si Microsoft m'accepte)")
+        contentItem: Text {
+            text: msPendingPopup.text
+            color: Theme.textPrimary
+            font.family: Theme.fontBody
+            font.pointSize: 10
+            horizontalAlignment: Text.AlignHCenter
+            lineHeight: 1.2
         }
-        Overlay.modal: Rectangle { color: Qt.rgba(0, 0, 0, 0.45) }
-
-        contentItem: ColumnLayout {
-            spacing: 14
-
-            Column {
-                Layout.fillWidth: true
-                spacing: 4
-
-                Text {
-                    text: qsTr("Connexion Microsoft bientôt de retour")
-                    color: Theme.textPrimary
-                    font.family: Theme.fontBody
-                    font.pointSize: 14
-                    font.weight: Font.Bold
-                }
-                Text {
-                    width: parent.width
-                    text: qsTr("Désolé, notre demande d'application est encore en cours d'examen chez Mojang. La connexion avec un compte Microsoft s'activera toute seule dès qu'elle sera acceptée.")
-                    color: Theme.textDim
-                    font.family: Theme.fontBody
-                    font.pointSize: 10
-                    wrapMode: Text.WordWrap
-                }
-            }
-
-            Rectangle { Layout.fillWidth: true; height: 1; color: Theme.borderSubtle }
-
-            Text {
-                Layout.fillWidth: true
-                text: qsTr("En attendant, tu peux jouer avec un compte hors-ligne : les instances, les mondes et les réglages ne sont pas touchés.")
-                color: Theme.textMuted
-                font.family: Theme.fontBody
-                font.pointSize: 10
-                wrapMode: Text.WordWrap
-            }
-
-            Item { Layout.fillHeight: true }
-
-            Row {
-                Layout.alignment: Qt.AlignRight
-                spacing: 8
-                IconButton {
-                    variant: "primary"
-                    iconName: "check"
-                    text: qsTr("Compris")
-                    onClicked: msPendingPopup.close()
-                }
-            }
+        background: Rectangle {
+            radius: Theme.radiusMd
+            color: Theme.bgElevated
+            border.color: Theme.border
         }
     }
 
@@ -827,19 +781,29 @@ Rectangle {
 
                     // Add buttons
                     IconButton {
+                        id: offlineAddButton
                         Layout.fillWidth: true
                         variant: "primary"
                         iconName: "user"
                         text: qsTr("Ajouter compte hors-ligne")
                         onClicked: page.promptOfflineAccount()
                     }
-                                        IconButton {
+                    IconButton {
                         id: msAddButton
                         Layout.fillWidth: true
                         variant: "filled"
                         iconName: "link"
-                        text: qsTr("Ajouter un compte Microsoft")
-                        onClicked: page.openMicrosoftLogin()
+                        text: qsTr("Connecter un compte en ligne")
+                        layer.enabled: true
+                        layer.effect: FastBlur { radius: 9 }
+                        activeFocusOnTab: true
+                        Accessible.role: Accessible.Button
+                        Accessible.name: text
+                        Accessible.description: msPendingPopup.text
+                        Accessible.onPressAction: clicked()
+                        Keys.onReturnPressed: clicked()
+                        Keys.onSpacePressed: clicked()
+                        onClicked: msPendingPopup.open()
                     }
                 }
             }
