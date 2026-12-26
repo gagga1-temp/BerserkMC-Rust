@@ -26,7 +26,7 @@ ApplicationWindow {
     readonly property bool busy: instanceId.length > 0 && App.runningInstances.indexOf(instanceId) >= 0
     readonly property bool mods: page === "mods" || page === "coremods"
     readonly property string previewIcon: ({
-        texturepacks:"pack", resourcepacks:"pack", saves:"worlds", servers:"link", screenshots:"camera"
+        mods:"cube", coremods:"cube", texturepacks:"pack", resourcepacks:"pack", saves:"worlds", servers:"link", screenshots:"camera"
     })[page] || ""
     readonly property bool versionPage: page === "version"
     readonly property bool listPage: ["notes","settings","console"].indexOf(page) < 0
@@ -178,7 +178,7 @@ ApplicationWindow {
                 Btn { symbol: "arrow-left"; Accessible.name: qsTr("Retour"); onClicked: win.close() }
                 Rectangle {
                     implicitWidth: 46; implicitHeight: 46; color: Theme.bgElevated; radius: Theme.radiusMd; border.color: Theme.borderSubtle
-                    Image { anchors.centerIn: parent; width: 32; height: 32; smooth: false; source: win.visible?"image://mmcicon/"+(win.info.iconKey||"default"):"" }
+                    Image { anchors.centerIn: parent; width: 32; height: 32; smooth: false; source: win.visible?(win.info.packCover||"image://mmcicon/"+(win.info.iconKey||"default")):"" }
                 }
                 ColumnLayout {
                     Layout.fillWidth: true; spacing: 2
@@ -245,9 +245,12 @@ ApplicationWindow {
                                     id: entry
                                     required property var modelData
                                     required property int index
+                                    readonly property var preview: modelData.archive ? App.editorPreview(win.instanceId, win.page, modelData.file) : ({})
+                                    readonly property string title: preview.title || modelData.name
+                                    readonly property string secondary: !win.mods ? "" : [preview.version, preview.title ? modelData.name : ""].filter(Boolean).join("  ·  ")
                                     property bool selected: win.versionPage&&win.selected===index
                                     width: ListView.view.width
-                                    visible: (modelData.name+" "+modelData.detail).toLowerCase().indexOf(filter.text.toLowerCase())>=0
+                                    visible: (title+" "+secondary+" "+modelData.detail).toLowerCase().indexOf(filter.text.toLowerCase())>=0
                                     height: visible ? (win.page === "screenshots" ? 76 : win.previewIcon ? 62 : 48) : 0
                                     hoverEnabled: true
                                     onClicked: win.selected=index
@@ -284,14 +287,34 @@ ApplicationWindow {
                                                 asynchronous: true
                                                 cache: false
                                                 fillMode: Image.PreserveAspectFit
-                                                smooth: win.page === "screenshots"
+                                                smooth: win.mods || win.page === "screenshots"
                                                 sourceSize: win.page === "screenshots" ? Qt.size(208, 116) : Qt.size(88, 88)
                                                 source: !parent.visible ? "" : entry.modelData.archive
-                                                    ? App.editorPackIcon(win.instanceId, win.page, entry.modelData.file)
+                                                    ? entry.preview.icon || ""
                                                     : (entry.modelData.preview || "")
                                             }
                                         }
-                                        LabelText { text: entry.modelData.name; Layout.fillWidth: true; font.bold: entry.selected }
+                                        Item {
+                                            Layout.fillWidth: true
+                                            implicitHeight: titleLabel.implicitHeight
+                                            LabelText {
+                                                id: titleLabel
+                                                text: entry.title
+                                                width: entry.secondary ? Math.min(implicitWidth, parent.width * 0.53) : parent.width
+                                                font.bold: entry.selected
+                                            }
+                                            LabelText {
+                                                visible: entry.secondary !== ""
+                                                text: entry.secondary
+                                                anchors.left: titleLabel.right
+                                                anchors.leftMargin: 9
+                                                anchors.right: parent.right
+                                                anchors.baseline: titleLabel.baseline
+                                                color: "#a6a6aa"
+                                                font.pixelSize: 12
+                                                elide: Text.ElideMiddle
+                                            }
+                                        }
                                         LabelText { text: entry.modelData.detail; color: Theme.textMuted; font.pixelSize: 13; Layout.maximumWidth: entry.width*0.52 }
                                     }
                                     background: Rectangle {

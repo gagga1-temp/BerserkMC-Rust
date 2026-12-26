@@ -62,6 +62,25 @@ class Bridge : public QObject {
     QTimer poll;
     QVariantList versions;
     QVariantMap filters;
+    int projectRequest=0;
+    QString installing;
+    QList<QVariantMap> installs;
+    QVariantMap progress;
+    void startNext(){
+        installing.clear();
+        progress.clear();
+        while(!installs.isEmpty()){
+            auto query=installs.first();
+            auto id=query.take("target").toString();
+            if(call({"installProject",id,query}).toBool()){
+                installing="install:"+id;
+                progress={{"title",query["title"]},{"step",tr("Préparation…")},{"fraction",0.0},{"started",QDateTime::currentMSecsSinceEpoch()}};
+                break;
+            }
+            installs.removeFirst();
+        }
+        emit installationChanged();
+    }
     bool loading=false, requested=false;
     QHash<QString,QPointer<QDialog>> consoles;
 public:
@@ -141,6 +160,28 @@ public:
                 continue;
             }
             const bool ok=type=="ok";
+            if(tag.startsWith("projects:")){
+                emit projectsReady(tag,result.toMap(),ok?QString():result.toString());
+                continue;
+            }
+            if(tag.startsWith("install:")){
+                if(type=="progress"){
+                    if(e.value(3).toDouble()>=progress["fraction"].toDouble()){
+                        progress["step"]=result;
+                        progress["fraction"]=e.value(3);
+                        emit installationChanged();
+                    }
+                    continue;
+                }
+                installs.removeFirst();
+                if(ok)reloadInstances();
+                startNext();
+                if(ok){
+                    bool pack=tag=="install:";
+                    emit projectInstalled(pack?result.toMap()["id"].toString():tag.mid(8),pack);
+                    if(pack)result=result.toMap()["message"];
+                }
+            }
             if(tag.startsWith("choices:")){
                 emit choicesReady(tag,result.toStringList(),ok?QString():result.toString());
                 continue;
@@ -344,13 +385,34 @@ public:
         if(!file.isEmpty())call({"export",id,file});
     }
     Q_INVOKABLE QString pickImportFile(){return QFileDialog::getOpenFileName(nullptr,tr("Importer une instance"),{},"MultiMC (*.zip)");}
+    Q_PROPERTY(QVariantMap installation READ installation NOTIFY installationChanged)
+    QVariantMap installation() const {
+        auto info=progress;
+        info["queued"]=qMax(0,int(installs.size())-1);
+        return info;
+    }
+    Q_PROPERTY(bool installingProject READ installingProject NOTIFY installationChanged)
+    bool installingProject() const {return !installing.isEmpty();}
+    Q_INVOKABLE QString searchProjects(QVariantMap query){
+        if(projectRequest)call({"cancel","projects:"+QString::number(projectRequest)});
+        auto tag="projects:"+QString::number(++projectRequest);
+        return call({"projects",tag,query}).toBool()?tag:QString();
+    }
+    Q_INVOKABLE void installProject(QVariantMap query,QString id){
+        query["target"]=id;
+        if(installs.contains(query)){emit notification("info",tr("Installation déjà prévue."));return;}
+        installs.append(query);
+        if(installing.isEmpty())startNext();
+        else emit installationChanged();
+    }
+    Q_INVOKABLE void cancelProject(){if(!installing.isEmpty())call({"cancel",installing});}
     Q_INVOKABLE bool importInstance(QString path){return call({"import",path}).toBool();}
     Q_INVOKABLE void editInstance(QString id,QString page){
         reloadInstances();
         auto item=instance(id);
         if(!item.isEmpty())emit editorRequested(item,page);
     }
-    Q_INVOKABLE QString editorPackIcon(QString id,QString page,QString name);
+    Q_INVOKABLE QVariantMap editorPreview(QString id,QString page,QString name);
     Q_INVOKABLE QVariantList editorRows(QString id,QString page);
     Q_INVOKABLE QString editorText(QString id,bool notes);
     Q_INVOKABLE bool editorAction(QString id,QString op,QString arg,QString value);
@@ -363,6 +425,9 @@ signals:
     void accountsChanged();
     void skinsChanged();
     void instancesChanged();
+    void projectsReady(QString tag,QVariantMap result,QString error);
+    void installationChanged();
+    void projectInstalled(QString instanceId,bool pack);
     void versionListChanged();
     void editorRequested(QVariantMap item,QString page);
     void choicesReady(QString tag,QStringList choices,QString error);

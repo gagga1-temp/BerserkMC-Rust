@@ -229,7 +229,7 @@ fn available(base:&Path,name:&str)->PathBuf{
     while path.try_exists().unwrap_or(false){n+=1;path=base.join(format!("{slug}-{n}"))}
     path
 }
-fn publish(root:&Path,dir:&Path,name:&str)->Result<Instance>{
+pub(crate) fn publish(root:&Path,dir:&Path,name:&str)->Result<Instance>{
     let target=available(&root.join("instances"),name);
     let mut inst=Instance::read(dir.to_owned())?;
     fs::rename(dir,&target)?;

@@ -3,12 +3,14 @@ mod update;
 mod account;
 mod catalog;
 mod files;
-#[cfg(feature="gui")]
+#[cfg(any(feature="gui",test))]
 mod editor;
 mod forge;
 mod java;
 mod launch;
 mod net;
+#[cfg(any(feature="gui",test))]
+mod projects;
 mod storage;
 mod state;
 mod skin;

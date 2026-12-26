@@ -21,6 +21,7 @@
         <file>views/AccountsView.qml</file>
         <file>views/SkinsView.qml</file>
         <file>views/NewInstanceView.qml</file>
+        <file>views/ProjectBrowser.qml</file>
         <file>views/SettingsView.qml</file>
         <file>fonts/DMSans.ttf</file>
         <file>fonts/Caveat-Bold.ttf</file>

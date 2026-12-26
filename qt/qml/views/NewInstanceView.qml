@@ -1,8 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// New-instance wizard. Left tabs choose source (Vanilla / Modrinth / CurseForge
-// / Import zip); right pane shows the form for the active tab. Phase 6 only
-// implements the Vanilla form — the other tabs are stubs until we wire up the
-// real mod-platform pages from cpp.
+// Assistant de création et d’importation d’instances.
 
 import QtQuick 2.15
 import QtQuick.Controls 2.15
@@ -171,6 +168,9 @@ Rectangle {
     Connections {
         target: (typeof App !== "undefined") ? App : null
         function onVersionListChanged() { page.refreshVersions() }
+        function onProjectInstalled(instanceId, pack) {
+            if (pack && page.visible && !App.installingProject && (page.tabIndex === 1 || page.tabIndex === 2)) page.back()
+        }
     }
 
     Component.onCompleted: refreshVersions()
@@ -183,7 +183,7 @@ Rectangle {
             Layout.fillWidth: true
             iconName: "plus"
             title: qsTr("Nouvelle instance")
-            subtitle: page.loadingVersions
+            subtitle: page.tabIndex === 1 || page.tabIndex === 2 ? qsTr("Parcourir les modpacks et les mods") : page.loadingVersions
                 ? qsTr("Chargement du manifest…")
                 : (page.selectedLoader.length > 0 && page.selectedLoader !== "Aucun"
                     ? qsTr("%1 versions compatibles avec %2").arg(versions.count).arg(page.selectedLoader)
@@ -283,8 +283,14 @@ Rectangle {
                 }
             }
 
-            // Right body
+            ProjectBrowser {
+                sourceName: page.tabIndex === 1 || page.tabIndex === 2 ? tabs.get(page.tabIndex).label : ""
+                visible: !!sourceName
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+            }
             ScrollView {
+                visible: page.tabIndex === 0 || page.tabIndex === 3
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 clip: true
@@ -641,17 +647,15 @@ Rectangle {
                         }
                     }
 
-                    // Import form for non-vanilla tabs (Modrinth / CurseForge / local file).
+                    // Import local.
                     Column {
-                        visible: page.tabIndex !== 0
+                        visible: page.tabIndex === 3
                         Layout.leftMargin: 36
                         Layout.rightMargin: 36
                         Layout.fillWidth: true
                         spacing: 12
                         Text {
-                            text: page.tabIndex === 1 ? qsTr("Importer un modpack Modrinth (URL ou fichier .mrpack)")
-                                 : page.tabIndex === 2 ? qsTr("Importer un modpack CurseForge (URL ou fichier .zip)")
-                                 : qsTr("Importer un modpack (URL ou fichier .zip/.mrpack)")
+                            text: qsTr("Importer un modpack (URL ou fichier .zip/.mrpack)")
                             color: Theme.textPrimary
                             font.family: Theme.fontBody
                             font.pointSize: 12

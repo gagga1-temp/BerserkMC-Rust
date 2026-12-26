@@ -103,7 +103,7 @@ Rectangle {
                 id_:       src.id || "",
                 name:      src.name || "(sans nom)",
                 sub:       relativeAge(src.lastPlayed),
-                iconSrc:   iconPathFor(src.iconKey),
+                iconSrc:   src.packCover || iconPathFor(src.iconKey),
                 mc:        src.mcVersion || "",
                 playtime:  formatPlaytime(src.totalPlayed),
                 mods:      src.mods || 0
@@ -137,6 +137,11 @@ Rectangle {
     Connections {
         target: typeof App !== "undefined" ? App : null
         function onInstancesChanged() { page.rebuildInstancesModel() }
+        function onProjectInstalled(instanceId, pack) {
+            if (pack) search.clear()
+            for (var i=0; i<instancesModel.count; ++i)
+                if (instancesModel.get(i).id_ === instanceId) page.selectedIndex=i
+        }
         function onAccountsChanged() { page.rebuildProfiles() }
     }
 

@@ -2,9 +2,11 @@
 
 ## Nouvelle instance — catalogues Modrinth et CurseForge
 
-- [ ] Reprendre la même présentation pour les deux catalogues, dans le thème de BerserkMC. Chaque source affiche uniquement ses propres projets.
-- [ ] Proposer les onglets **Modpacks** et **Mods** dans chaque catalogue, avec recherche, tri et filtre par catégorie.
-- [ ] Afficher en liste l’icône, le nom, l’auteur, la description, le nombre de téléchargements, la date de mise à jour et la version de Minecraft pour chaque projet, avec un bouton **Installer**.
+- [x] Reprendre la même présentation pour les deux catalogues, dans le thème de BerserkMC. Chaque source affiche uniquement ses propres projets.
+- [x] Proposer les onglets **Modpacks** et **Mods** dans chaque catalogue, avec recherche, tri et filtre par catégorie.
+- [x] Afficher en liste l’icône, le nom, l’auteur, la description, le nombre de téléchargements, la date de mise à jour et la version de Minecraft pour chaque projet, avec un bouton **Installer**.
+
+- [x] Tester l’installation directe de mods et de modpacks Modrinth et CurseForge dans BerserkMC 0.1.12.
 
 ## Linux
 

@@ -57,6 +57,57 @@ ApplicationWindow {
             window: root
         }
 
+        Rectangle {
+            id: installBar
+            Layout.fillWidth: true
+            implicitHeight: 56
+            visible: App.installingProject
+            color: Theme.bgElevated
+            property var info: App.installation
+            property real fraction: info.fraction || 0
+            property double now: Date.now()
+            property double measured: 0
+            onFractionChanged: measured = Date.now()
+            Timer { interval: 1000; repeat: true; running: installBar.visible; triggeredOnStart: true; onTriggered: installBar.now = Date.now() }
+            RowLayout {
+                anchors.fill: parent
+                anchors.margins: 10
+                spacing: 14
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    Text {
+                        Layout.fillWidth: true
+                        textFormat: Text.PlainText
+                        elide: Text.ElideRight
+                        color: Theme.textPrimary
+                        text: (installBar.info.title || "") + " · " + (installBar.info.step || "")
+                    }
+                    Rectangle {
+                        Layout.fillWidth: true
+                        implicitHeight: 5
+                        radius: 2
+                        color: Theme.bgBase
+                        Rectangle { height: parent.height; width: parent.width * installBar.fraction; radius: 2; color: Theme.accentStrong }
+                    }
+                }
+                Text {
+                    color: Theme.textPrimary
+                    text: {
+                        var p = installBar.fraction
+                        var elapsed = (installBar.measured - installBar.info.started)/1000
+                        var queue = installBar.info.queued
+                        var eta = qsTr("Calcul du temps restant…")
+                        var s = p > 0 ? Math.ceil(elapsed/p - (installBar.now-installBar.info.started)/1000) : 0
+                        if (s > 0 && elapsed >= 0.5) {
+                            eta = qsTr("Reste ≈ ") + (s >= 60 ? Math.floor(s/60) + " min " : "") + s%60 + " s"
+                        }
+                        return Math.floor(p*100) + " % · " + eta + (queue ? qsTr(" · %1 en attente").arg(queue) : "")
+                    }
+                }
+                IconButton { text: qsTr("Annuler"); dense: true; onClicked: App.cancelProject() }
+            }
+        }
+
         StackView {
             id: stack
             Layout.fillWidth: true

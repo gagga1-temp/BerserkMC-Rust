@@ -6,19 +6,47 @@ use crate::{
 use anyhow::{bail, ensure, Context, Result};
 use serde_json::{json, Value};
 
+#[derive(Default,serde::Serialize)]
+pub struct Preview {
+    title: String,
+    version: String,
+    icon: Option<String>,
+}
+
+pub fn preview(inst: &Instance,page:&str,name:&str)->Preview {
+    let mut result=Preview::default();
+    result.icon=read_icon(inst,page,name,&mut result);
+    result
+}
+
 pub fn pack_icon(inst: &Instance, page: &str, name: &str) -> Option<String> {
+    preview(inst,page,name).icon
+}
+
+fn read_icon(inst: &Instance, page: &str, name: &str, result:&mut Preview) -> Option<String> {
     use base64::{engine::general_purpose::STANDARD, Engine};
     use std::{fs::File, io::Read, path::Path};
 
-    if !matches!(page, "texturepacks" | "resourcepacks")
-        || Path::new(name).file_name()?.to_str()? != name
-        || !name.to_ascii_lowercase().ends_with(".zip")
+    let mods = matches!(page, "mods" | "coremods");
+    let lower = name.to_ascii_lowercase();
+    let active = lower.strip_suffix(".disabled").unwrap_or(&lower);
+    if Path::new(name).file_name()?.to_str()? != name
+        || !(mods && [".jar", ".zip", ".litemod"].iter().any(|ext| active.ends_with(ext))
+            || matches!(page, "texturepacks" | "resourcepacks") && lower.ends_with(".zip"))
     {
         return None;
     }
     let path = inst.game().join(page).join(name);
     let mut archive = zip::ZipArchive::new(File::open(path).ok()?).ok()?;
-    let icon = archive.by_name("pack.png").ok()?;
+    let logo = if mods { mod_logo(&mut archive,result) } else { Some("pack.png".into()) };
+    if page=="mods" {
+        let base=name.strip_suffix(".disabled").unwrap_or(name);
+        let logo=inst.dir.join("mod-icons").join(format!("{base}.png"));
+        if !logo.is_symlink() && logo.metadata().is_ok_and(|m|m.len()<=128_000) {
+            if let Ok(bytes)=std::fs::read(logo){return Some(STANDARD.encode(bytes))}
+        }
+    }
+    let icon = archive.by_name(&logo?).ok()?;
     const LIMIT: u64 = 2 * 1024 * 1024;
     if icon.size() > LIMIT {
         return None;
@@ -26,6 +54,58 @@ pub fn pack_icon(inst: &Instance, page: &str, name: &str) -> Option<String> {
     let mut bytes = Vec::new();
     icon.take(LIMIT + 1).read_to_end(&mut bytes).ok()?;
     (bytes.len() as u64 <= LIMIT).then(|| STANDARD.encode(bytes))
+}
+
+fn mod_logo(zip: &mut zip::ZipArchive<std::fs::File>, result:&mut Preview) -> Option<String> {
+    use std::io::Read;
+    for file in ["META-INF/neoforge.mods.toml", "META-INF/mods.toml", "fabric.mod.json", "quilt.mod.json", "mcmod.info", "litemod.json"] {
+        let mut text = String::new();
+        let Ok(entry) = zip.by_name(file) else { continue };
+        if entry.take(512 * 1024).read_to_string(&mut text).is_err() { continue; }
+        let info: Value = if file.ends_with(".toml") {
+            toml::from_str(&text).unwrap_or_default()
+        } else {
+            serde_json::from_str(&text).or_else(|_| {
+                // Certains mods incluent des retours à la ligne bruts dans la description.
+                serde_json::from_str(&text.replace(['\n','\r','\t'], " "))
+            }).unwrap_or_default()
+        };
+        let data = [&info["mods"][0], &info["quilt_loader"], &info[0], &info["modList"][0], &info]
+            .into_iter().find(|v|v.is_object()).unwrap_or(&Value::Null);
+        let clean = |s:&str| !s.trim().is_empty() && !s.contains("${") && !s.starts_with('@');
+        if result.title.is_empty() {
+            result.title = [&data["displayName"], &data["metadata"]["name"], &data["name"]]
+                .iter().filter_map(|v|v.as_str()).find(|s|clean(s)).unwrap_or_default().trim().into();
+        }
+        if result.version.is_empty() {
+            result.version=data["version"].as_str().filter(|s|clean(s)).unwrap_or_default().trim().into();
+            if result.version.is_empty() && file.ends_with(".toml") {
+                if let Ok(manifest)=zip.by_name("META-INF/MANIFEST.MF") {
+                    let mut text=String::new();
+                    if manifest.take(128*1024).read_to_string(&mut text).is_ok() {
+                        result.version=text.lines().filter_map(|line|line.split_once(':'))
+                            .find(|(k,v)|k.eq_ignore_ascii_case("Implementation-Version") && clean(v.trim()))
+                            .map(|(_,v)|v.trim().to_owned()).unwrap_or_default();
+                    }
+                }
+            }
+        }
+        let icon = &info["icon"];
+        let sized = icon.as_object().and_then(|sizes| sizes.iter()
+            .min_by_key(|(k,_)| k.parse::<u32>().unwrap_or(u32::MAX).abs_diff(88)).map(|(_,v)|v));
+        for v in [&info["mods"][0]["logoFile"], icon, sized.unwrap_or(&Value::Null),
+                  &info["quilt_loader"]["metadata"]["icon"], &info[0]["logoFile"], &info["modList"][0]["logoFile"]] {
+            if let Some(path) = v.as_str() {
+                let name = path.trim_start_matches('/');
+                if zip.index_for_name(name).is_some() { return Some(name.into()); }
+            }
+        }
+        if let Some(id) = info["id"].as_str() {
+            let path = format!("assets/{id}/icon.png");
+            if zip.index_for_name(&path).is_some() { return Some(path); }
+        }
+    }
+    zip.file_names().find(|name| matches!(name.rsplit('/').next(), Some("logo.png" | "icon.png" | "mod_logo.png"))).map(str::to_owned)
 }
 
 pub fn choices(job: &Job, uid: &str, mc: &str) -> Result<Vec<String>> {
@@ -236,5 +316,23 @@ fn pack_preview_reads_only_the_requested_archive() -> Result<()> {
         None
     );
     assert_eq!(pack_icon(&inst, "saves", "Forêt #2.ZIP"), None);
+    let mods = inst.game().join("mods");
+    fs::create_dir_all(&mods)?;
+    for (name,meta,text) in [
+        ("forge.jar","META-INF/mods.toml","[[mods]]\ndisplayName='Test Mod'\nversion='1.2'\nlogoFile='images/test.png'"),
+        ("fabric.jar.disabled","fabric.mod.json",r#"{"name":"Test Mod","description":"ligne 1
+ligne 2","version":"1.2","icon":{"64":"images/test.png"}}"#)
+    ] {
+        let mut zip = zip::ZipWriter::new(fs::File::create(mods.join(name))?);
+        zip.start_file(meta, zip::write::SimpleFileOptions::default())?;
+        zip.write_all(text.as_bytes())?;
+        zip.start_file("images/test.png", zip::write::SimpleFileOptions::default())?;
+        zip.write_all(png)?;
+        zip.finish()?;
+        let info = preview(&inst, "mods", name);
+        assert_eq!(info.title,"Test Mod");
+        assert_eq!(info.version,"1.2");
+        assert_eq!(info.icon, Some(STANDARD.encode(png)));
+    }
     Ok(())
 }

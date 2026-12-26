@@ -58,7 +58,7 @@ pub struct Remote {
 }
 
 impl Remote {
-    fn verify(&self, path: &Path) -> Result<bool> {
+    pub(crate) fn verify(&self, path: &Path) -> Result<bool> {
         let n = fs::metadata(path)?.len();
         if n == 0 || (self.size != 0 && n != self.size) {return Ok(false)}
         if self.sha1.is_empty() {return Ok(true)}
@@ -104,7 +104,17 @@ impl Job {
         Ok(v)
     }
 
+    pub fn stage(&self,label:&str,start:f32,end:f32)->Self {
+        let report=self.report.clone();
+        report(label.into(),start);
+        let mut job=self.clone();
+        job.report=Arc::new(move|s,p|if p>=0. { report(s,start+(end-start)*p.min(1.)); });
+        job
+    }
     pub fn file(&self, src:&Remote, dst:&Path)->Result<()> {
+        self.download(src,dst,true)
+    }
+    fn download(&self, src:&Remote, dst:&Path,progress:bool)->Result<()> {
         self.check()?;
         if dst.is_file() && src.verify(dst)? {return Ok(())}
         let dir = dst.parent().context("Chemin de téléchargement invalide")?;
@@ -125,7 +135,7 @@ impl Job {
                     total+=n as u64;
                     ensure!(expected==0 || total<=expected, "Taille inattendue");
                     temp.write_all(&buf[..n])?;
-                    if expected>15_000_000 && total-shown>2_000_000 {
+                    if progress && expected>15_000_000 && total-shown>2_000_000 {
                         shown=total;
                         (self.report)(format!("{} · {} / {} Mo", dst.file_name().unwrap_or_default().to_string_lossy(),total/1_000_000,expected/1_000_000),total as f32/expected as f32);
                     }
@@ -152,7 +162,7 @@ impl Job {
                 while !failed.load(Ordering::Relaxed) {
                     let i=next.fetch_add(1,Ordering::Relaxed);
                     let Some((src,dst))=files.get(i) else {break};
-                    if let Err(e)=self.file(src,dst){failed.store(true,Ordering::Relaxed);return Err(e)}
+                    if let Err(e)=self.download(src,dst,false){failed.store(true,Ordering::Relaxed);return Err(e)}
                     let n=done.fetch_add(1,Ordering::Relaxed)+1;
                     if n==files.len() || n%((files.len()/200).max(1))==0 {
                         (self.report)(format!("{label} · {n} / {}",files.len()),n as f32/files.len() as f32);

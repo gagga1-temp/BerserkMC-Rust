@@ -41,7 +41,15 @@ unsafe extern "C" fn rust_call(state:*mut c_void, data:*const c_char)->*const c_
     app.reply.as_ptr()
 }
 
+fn pack_cover(dir:&std::path::Path)->Option<String>{
+    use base64::{engine::general_purpose::STANDARD,Engine};
+    let path=dir.join("berserk-pack.png");
+    if path.is_symlink() || path.metadata().ok()?.len()>128_000 {return None}
+    Some(format!("data:image/png;base64,{}",STANDARD.encode(std::fs::read(path).ok()?)))
+}
+
 enum Event{
+    Progress(String,String,f32),
     Finished(String,Result<Value>),
     Login(Session),
     Code(String,String),
@@ -71,6 +79,7 @@ impl Bridge{
         let tx=self.tx.clone();
         let kind=tag.clone();
         let job=Job::new(self.root.clone(),move|s,p|{
+            if kind.starts_with("install:"){let _=tx.send(Event::Progress(kind.clone(),s,p));return;}
             if s=="Jeu en cours"{let _=tx.send(Event::Started(kind.clone()));}
             if p<0. && (kind=="login" || kind.starts_with("java:") || s.starts_with("Téléchargement de Temurin")){
                 let _=tx.send(Event::Status(kind.clone(),s));
@@ -90,6 +99,7 @@ impl Bridge{
         while let Ok(event)=self.rx.try_recv(){
             let entry=match event{
                 Event::Code(url,code)=>json!(["code",url,code]),
+                Event::Progress(tag,s,p)=>json!(["progress",tag,s,p]),
                 Event::Status(tag,status)=>json!(["status",tag,status]),
                 Event::Started(tag)=>{
                     self.starts.insert(tag.clone(),Instant::now());
@@ -171,7 +181,7 @@ impl Bridge{
             let label=if i.loader=="Vanilla"{format!("{} Minecraft",i.version)}else{
                 format!("{} · {} {}",i.version,i.loader,i.loader_version).trim_end().to_owned()
             };
-            list.push(json!({"id":i.id(),"name":i.name,"iconKey":setting(&cfg,"iconKey").unwrap_or("default"),
+            list.push(json!({"id":i.id(),"name":i.name,"packCover":pack_cover(&i.dir),"iconKey":setting(&cfg,"iconKey").unwrap_or("default"),
                 "mcVersion":label,"group":setting(&cfg,"Group").unwrap_or(""),
                 "mods":mods,"totalPlayed":total+stat.and_then(|s|s["seconds"].as_u64()).unwrap_or(0),
                 "lastPlayed":stat.and_then(|s|s["time"].as_u64()).unwrap_or(last),
@@ -189,11 +199,23 @@ impl Bridge{
             "poll"=>return self.poll(),
             "accounts"=>return self.accounts(),
             "instances"=>return self.library(),
+            "projects"=>{
+                let query=a[2].clone();
+                self.spawn(id.to_owned(),move|job|crate::projects::search(job,&query))?
+            }
+            "installProject"=>{
+                let query=a[2].clone();
+                let inst=if query["pack"]==true {None}else{
+                    ensure!(!self.active.contains_key(&format!("game:{id}")),"Ferme cette instance avant l’installation.");
+                    Some(self.instances.iter().find(|i|i.id()==id).context("Instance inconnue")?.clone())
+                };
+                self.spawn(format!("install:{id}"),move|job|crate::projects::install(job,&query,inst))?
+            }
             "version"=>return Ok(json!(env!("CARGO_PKG_VERSION"))),
             "packIcon"=>{
                 let name=a[3].as_str().unwrap_or_default();
                 let icon=self.instances.iter().find(|i|i.id()==id)
-                    .and_then(|i|crate::editor::pack_icon(i,arg,name));
+                    .map(|i|crate::editor::preview(i,arg,name));
                 return Ok(json!(icon))
             }
             "get"=>return Ok(match id{
@@ -309,7 +331,7 @@ impl Bridge{
             _=>{
                 let inst=self.instances.iter().find(|i|i.id()==id).context("Instance inconnue")?.clone();
                 let tag=format!("game:{id}");
-                ensure!(!self.active.contains_key(&tag),"L’instance est en cours d’utilisation.");
+                ensure!(!self.active.contains_key(&tag) && !self.active.contains_key(&format!("install:{id}")),"L’instance est en cours d’utilisation.");
                 match op{
                     "launch"=>{
                         ensure!(!self.use_online || !self.active.contains_key("skin"),"Attends la fin du changement de skin.");

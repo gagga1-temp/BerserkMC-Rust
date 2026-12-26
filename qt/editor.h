@@ -11,9 +11,11 @@ static QString embeddedPreview(QByteArray png){
     return "data:image/png;base64,"+QString::fromLatin1(png.toBase64());
 }
 
-QString Bridge::editorPackIcon(QString id,QString page,QString name){
-    auto encoded=call({"packIcon",id,page,name}).toByteArray();
-    return encoded.isEmpty()?QString():embeddedPreview(QByteArray::fromBase64(encoded));
+QVariantMap Bridge::editorPreview(QString id,QString page,QString name){
+    auto info=call({"packIcon",id,page,name}).toMap();
+    auto encoded=info.value("icon").toByteArray();
+    info["icon"]=encoded.isEmpty()?QString():embeddedPreview(QByteArray::fromBase64(encoded));
+    return info;
 }
 
 static void readServers(QVariantList &list,const QString &game){
@@ -100,7 +102,8 @@ QVariantList Bridge::editorRows(QString id,QString page){
             QVariantMap row{{"name",off?name.left(name.size()-9):name},{"file",name},{"active",!off},
                 {"detail",f.lastModified().toString("dd/MM/yyyy  HH:mm")}};
             QString preview;
-            if(page=="texturepacks"||page=="resourcepacks"){
+            if(mods)row["archive"]=true;
+            else if(page=="texturepacks"||page=="resourcepacks"){
                 if(f.isDir())preview=QDir(f.filePath()).filePath("pack.png");
                 else if(name.endsWith(".zip",Qt::CaseInsensitive))row["archive"]=true;
             }else if(page=="saves"&&f.isDir()){
