@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ fromJSON(inputs.platform && inputs.platform != 'all' && inputs.platform != 'windows-2022' && format('["{0}"]', inputs.platform) || '["windows-2022","ubuntu-22.04","macos-15"]') }}
+        os: ${{ fromJSON(inputs.platform && inputs.platform != 'all' && inputs.platform != 'windows-2022' && format('["{0}"]', inputs.platform) || '["windows-2022","ubuntu-22.04","macos-15-intel"]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -73,6 +73,7 @@ jobs:
           }
           build_mac x86_64-apple-darwin /usr/local 0811fdc7dce91d28f6c031079ec24e85f1f3bfbccbc66415e98aef7581d44e96
           if [[ $(uname -m) == x86_64 ]]; then
+            cargo test --locked --release --no-default-features --target x86_64-apple-darwin update::
             build_mac aarch64-apple-darwin /opt/homebrew f9981c2cffae3a70a3e9c09e2b581c74566a2dd9294c6dee6e01ff6facf7935f
             mkdir -p target/release
             cp target/aarch64-apple-darwin/release/berserkmc target/release/
