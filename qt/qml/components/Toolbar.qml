@@ -36,7 +36,7 @@ Rectangle {
         spacing: 4
 
         IconButton { text: qsTr("Nouvelle instance"); iconName: "plus"; onClicked: bar.newInstanceRequested() }
-        IconButton { text: qsTr("Skins"); iconName: "qrc:/icons/steve.png"; onClicked: bar.skinsRequested() }
+        IconButton { text: qsTr("Skins"); iconName: "qrc:/icons/steve.png"; iconScale: 1.75; onClicked: bar.skinsRequested() }
         IconButton { text: qsTr("Dossiers"); iconName: "folder"; onClicked: bar.foldersRequested() }
         IconButton { text: qsTr("Réglages"); iconName: "gear"; onClicked: bar.settingsRequested() }
 

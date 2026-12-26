@@ -13,6 +13,7 @@ Rectangle {
     id: root
     property string text: ""
     property string iconName: ""
+    property alias iconScale: buttonIcon.scale
     property string variant: "ghost"   // ghost | filled | primary | danger
     property bool dense: false
     property bool dangerOnHover: variant === "danger"
@@ -64,6 +65,7 @@ Rectangle {
         spacing: 8
 
         Icon {
+            id: buttonIcon
             visible: root.iconName.length
             name: root.iconName
             color: textRef.color
