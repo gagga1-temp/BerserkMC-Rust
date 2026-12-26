@@ -10,6 +10,7 @@ Item {
     property string name: ""
     property color color: "white"
     property real size: 18
+    readonly property bool fullColor: name.startsWith("qrc:/")
 
     implicitWidth: size
     implicitHeight: size
@@ -17,13 +18,14 @@ Item {
     Image {
         id: img
         anchors.fill: parent
-        source: root.name.length ? "qrc:/qml/icons/" + root.name + ".svg" : ""
+        source: root.fullColor ? root.name : root.name.length ? "qrc:/qml/icons/" + root.name + ".svg" : ""
         sourceSize.width: root.size * 2
         sourceSize.height: root.size * 2
-        smooth: true
-        visible: false
+        smooth: !root.fullColor
+        visible: root.fullColor
     }
     ColorOverlay {
+        visible: !root.fullColor
         anchors.fill: img
         source: img
         color: root.color
