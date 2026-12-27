@@ -50,7 +50,49 @@ ApplicationWindow {
         for(i=0;i<rows.length;i++) if(rows[i].uid===key) selected=i
         if(page==="console") journal.text=App.editorText(instanceId,false)
     }
+    Popup {
+        id: screenshotPreview
+        parent: Overlay.overlay
+        width: parent.width
+        height: parent.height
+        padding: 0
+        modal: true
+        focus: true
+        closePolicy: Popup.NoAutoClose
+        background: Rectangle { color: Theme.bgBase }
+        onClosed: fullImage.source = ""
+        contentItem: Item {
+            Image {
+                id: fullImage
+                anchors.fill: parent
+                anchors.margins: 48
+                asynchronous: true
+                cache: false
+                fillMode: Image.PreserveAspectFit
+                sourceSize: Qt.size(win.width * Screen.devicePixelRatio, win.height * Screen.devicePixelRatio)
+            }
+            ToolButton {
+                x: 8
+                y: 8
+                width: 36
+                height: 36
+                Accessible.name: qsTr("Fermer l’aperçu")
+                background: Rectangle { radius: Theme.radiusMd; color: parent.hovered ? Theme.bgElevated : Theme.bgSurface }
+                contentItem: Text {
+                    text: "×"
+                    color: Theme.textPrimary
+                    font.pixelSize: 24
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+                }
+                onClicked: screenshotPreview.close()
+            }
+        }
+    }
+
+    onVisibleChanged: if (!visible) screenshotPreview.close()
     function navigate(key) {
+        screenshotPreview.close()
         page = key==="worlds" ? "saves" : (key || "version")
         filter.text=""
         refresh()
@@ -253,7 +295,13 @@ ApplicationWindow {
                                     visible: (title+" "+secondary+" "+modelData.detail).toLowerCase().indexOf(filter.text.toLowerCase())>=0
                                     height: visible ? (win.page === "screenshots" ? 76 : win.previewIcon ? 62 : 48) : 0
                                     hoverEnabled: true
-                                    onClicked: win.selected=index
+                                    onClicked: {
+                                        win.selected = index
+                                        if (win.page === "screenshots" && modelData.preview) {
+                                            fullImage.source = modelData.preview
+                                            screenshotPreview.open()
+                                        }
+                                    }
                                     contentItem: RowLayout {
                                         spacing: 10
                                         CheckBox {

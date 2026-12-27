@@ -39,7 +39,6 @@ fn main() {
         else{cc.include(inc.join(format!("Qt{m}")));}
     }
     cc.compile("berserkqt");
-    if env::var("CARGO_CFG_TARGET_OS").unwrap()=="windows" {println!("cargo:rustc-link-lib=ole32");println!("cargo:rustc-link-lib=uuid");}
     if frameworks{
         println!("cargo:rustc-link-search=framework={}",lib.display());
         if env::var("HOST")==env::var("TARGET"){println!("cargo:rustc-link-arg=-Wl,-rpath,{}",lib.display());}

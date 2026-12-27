@@ -13,6 +13,46 @@ Rectangle {
     id: page
     color: Theme.bgBase
 
+    Popup {
+        id: renameDialog
+        property string targetId
+        anchors.centerIn: parent
+        width: Math.min(380, page.width - 32)
+        modal: true
+        focus: true
+        padding: 18
+        background: Rectangle { color: Theme.bgElevated; radius: Theme.radiusLg; border.color: Theme.border }
+        onOpened: { newName.forceActiveFocus(); newName.selectAll() }
+
+        function save() {
+            var name = newName.text.trim()
+            if (name && App.editorAction(targetId, "edit", name, "")) {
+                search.clear()
+                for (var i = 0; i < instancesModel.count; ++i)
+                    if (instancesModel.get(i).id_ === targetId) page.selectedIndex = i
+                close()
+            }
+        }
+
+        contentItem: ColumnLayout {
+            spacing: 14
+            Text { text: qsTr("Renommer l’instance"); color: Theme.textPrimary; font.bold: true; font.pixelSize: 17 }
+            TextField {
+                id: newName
+                Layout.fillWidth: true
+                color: Theme.textPrimary
+                selectByMouse: true
+                background: Rectangle { radius: Theme.radiusMd; color: Theme.bgSurface; border.color: newName.activeFocus ? Theme.accentRing : Theme.borderSubtle }
+                onAccepted: renameDialog.save()
+            }
+            RowLayout {
+                Layout.alignment: Qt.AlignRight
+                IconButton { text: qsTr("Annuler"); onClicked: renameDialog.close() }
+                IconButton { text: qsTr("Renommer"); variant: "filled"; enabled: newName.text.trim().length > 0; onClicked: renameDialog.save() }
+            }
+        }
+    }
+
     readonly property string viewTitle: "BIBLIOTHÈQUE"
     property string playerName: "Player"
     property string accountKind: "Offline"
@@ -456,9 +496,12 @@ Rectangle {
                     var id = page.selectedInstanceId()
                     if (id && typeof App !== "undefined") App.exportInstance(id)
                 }
-                onShortcutRequested: {
-                    var id = page.selectedInstanceId()
-                    if (id && typeof App !== "undefined") App.createShortcut(id)
+                onRenameRequested: {
+                    var inst = page.selectedInstance()
+                    if (!inst) return
+                    renameDialog.targetId = inst.id_
+                    newName.text = inst.name
+                    renameDialog.open()
                 }
                 onDeleteRequested: {
                     var id = page.selectedInstanceId()

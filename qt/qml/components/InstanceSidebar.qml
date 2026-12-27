@@ -22,7 +22,7 @@ Rectangle {
     signal openNotes()
     signal duplicateRequested()
     signal exportRequested()
-    signal shortcutRequested()
+    signal renameRequested()
     signal deleteRequested()
 
     // Mode d'affichage selon la place réellement disponible : la hauteur, mais
@@ -274,7 +274,7 @@ Rectangle {
                     IconButton { Layout.fillWidth: true; variant: "ghost";  iconName: "note";   text: qsTr("Notes");       onClicked: side.openNotes() }
                     IconButton { Layout.fillWidth: true; variant: "ghost";  iconName: "copy";   text: qsTr("Dupliquer");   onClicked: side.duplicateRequested() }
                     IconButton { Layout.fillWidth: true; variant: "ghost";  iconName: "upload"; text: qsTr("Exporter");    onClicked: side.exportRequested() }
-                    IconButton { Layout.fillWidth: true; variant: "ghost";  iconName: "link";   text: qsTr("Raccourci");   onClicked: side.shortcutRequested() }
+                    IconButton { Layout.fillWidth: true; variant: "ghost";  iconName: "pencil"; text: qsTr("Renommer");   onClicked: side.renameRequested() }
                     IconButton { Layout.fillWidth: true; variant: "danger"; iconName: "trash";  text: qsTr("Supprimer");   onClicked: side.deleteRequested() }
                 }
             }

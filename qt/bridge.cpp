@@ -19,7 +19,6 @@
 #include <QQuickStyle>
 #include <QQuickWindow>
 #include <QRegularExpression>
-#include <QSaveFile>
 #include <QTimer>
 #include <QProcess>
 #include <QPointer>
@@ -31,12 +30,10 @@
 #include <QListWidget>
 #include <QPushButton>
 #include <QPlainTextEdit>
-#include <QStandardPaths>
 #include "skins/TextureMappings.h"
 #include "qr/QrCodeGenerator.h"
 #ifdef Q_OS_WIN
 #include <windows.h>
-#include <shobjidl.h>
 #else
 #include <unistd.h>
 #endif
@@ -419,7 +416,6 @@ public:
     Q_INVOKABLE void editorFiles(QString id,QString page,QString action,QString name);
     Q_INVOKABLE void editNotes(QString id){editInstance(id,"notes");}
     Q_INVOKABLE void viewMods(QString id){editInstance(id,"mods");}
-    Q_INVOKABLE void createShortcut(QString id);
     void showConsole(QString id);
 signals:
     void accountsChanged();
@@ -467,47 +463,6 @@ void Bridge::showConsole(QString id) {
 }
 
 #include "editor.h"
-
-void Bridge::createShortcut(QString id){
-    if(instance(id).isEmpty())return;
-    auto target=QCoreApplication::applicationFilePath();
-    auto name=instance(id)["name"].toString().replace(QRegularExpression("[^a-zA-Z0-9 _.-]"),"_");
-    auto dir=QStandardPaths::writableLocation(QStandardPaths::DesktopLocation);
-    [[maybe_unused]] auto quote=[](QString s){return "'"+s.replace("'","'\\''")+"'";};
-#ifdef Q_OS_WIN
-    auto path=QFileDialog::getSaveFileName(nullptr,tr("Créer un raccourci"),dir+"/"+name+".lnk","Raccourci (*.lnk)");
-    if(path.isEmpty())return;
-    IShellLinkW *link=nullptr;
-    HRESULT result=CoCreateInstance(CLSID_ShellLink,nullptr,CLSCTX_INPROC_SERVER,IID_IShellLinkW,reinterpret_cast<void**>(&link));
-    if(SUCCEEDED(result)){
-        auto args=QString("--dir \"%1\" --launch \"%2\"").arg(root.absolutePath(),id);
-        result=link->SetPath(QDir::toNativeSeparators(target).toStdWString().c_str());
-        if(SUCCEEDED(result))result=link->SetArguments(args.toStdWString().c_str());
-        IPersistFile *persist=nullptr;
-        if(SUCCEEDED(result))result=link->QueryInterface(IID_IPersistFile,reinterpret_cast<void**>(&persist));
-        if(SUCCEEDED(result)){
-            result=persist->Save(QDir::toNativeSeparators(path).toStdWString().c_str(),TRUE);
-            persist->Release();
-        }
-        link->Release();
-    }
-    if(FAILED(result))emit notification("error",tr("Création du raccourci impossible."));
-#else
-    auto path=QFileDialog::getSaveFileName(nullptr,tr("Créer un raccourci"),dir+"/"+name+
-#ifdef Q_OS_MAC
-        ".command"
-#else
-        ".sh"
-#endif
-    );
-    if(path.isEmpty())return;
-    auto command=QString("#!/bin/sh\nexec %1 --dir %2 --launch %3\n").arg(quote(target),quote(root.absolutePath()),quote(id)).toUtf8();
-    QSaveFile file(path);
-    if(!file.open(QFile::WriteOnly)||file.write(command)!=command.size()||
-       !file.setPermissions(QFile::ReadOwner|QFile::WriteOwner|QFile::ExeOwner)||!file.commit())
-        emit notification("error",tr("Création du raccourci impossible."));
-#endif
-}
 
 class Images : public QQuickImageProvider {
     const Bridge &bridge;
