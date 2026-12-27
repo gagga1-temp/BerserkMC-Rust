@@ -4,7 +4,7 @@ $qt=$env:QT_HOME
 $dst="$PSScriptRoot\..\BerserkMC-Windows"
 New-Item -ItemType Directory -Force $dst | Out-Null
 Copy-Item ..\release-build\release\berserkmc.exe "$dst\BerserkMC.exe"
-Copy-Item COPYING.md $dst
+# Notices embedded in the executable to support older updaters.
 "[Paths]","Prefix=.","Plugins=plugins","Qml2Imports=qml" | Set-Content -Encoding ascii "$dst\qt.conf"
 foreach($dll in 'Qt5Core','Qt5Gui','Qt5Network','Qt5Widgets','Qt5Svg','Qt5Qml','Qt5QmlModels','Qt5QmlWorkerScript','Qt5Quick','Qt5QuickControls2','Qt5QuickTemplates2','Qt5QuickShapes','Qt5Concurrent','libEGL','libGLESv2'){
  Copy-Item "$qt\bin\$dll.dll" $dst

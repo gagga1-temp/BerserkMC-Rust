@@ -79,7 +79,7 @@ impl Bridge{
         let tx=self.tx.clone();
         let kind=tag.clone();
         let job=Job::new(self.root.clone(),move|s,p|{
-            if kind.starts_with("install:"){let _=tx.send(Event::Progress(kind.clone(),s,p));return;}
+            if kind=="duplicate"||kind.starts_with("install:"){let _=tx.send(Event::Progress(kind.clone(),s,p));return;}
             if s=="Jeu en cours"{let _=tx.send(Event::Started(kind.clone()));}
             if p<0. && (kind=="login" || kind.starts_with("java:") || s.starts_with("Téléchargement de Temurin")){
                 let _=tx.send(Event::Status(kind.clone(),s));
@@ -356,14 +356,13 @@ impl Bridge{
                         let dst=PathBuf::from(arg);
                         self.spawn("export".into(),move|_|{inst.export(&dst)?;Ok(json!("Export terminé."))})?
                     }
-                    "duplicate"=>self.spawn("duplicate".into(),move|job|{
-                        let tmp=tempfile::tempdir_in(&job.root)?;
-                        let zip=tmp.path().join("copie.zip");
-                        inst.export(&zip)?;
-                        let copy=Instance::import(&job.root,&zip)?;
-                        copy.rename(&format!("{} · copie",inst.name))?;
+                    "duplicate"=>{
+                        let suffix=arg.to_owned();
+                        self.spawn("duplicate".into(),move|job|{
+                        inst.duplicate(job,&suffix)?;
                         Ok(json!("Instance dupliquée."))
-                    })?,
+                        })?
+                    },
                     "notes"=>save(&inst.dir.join("notes.txt"),arg.as_bytes())?,
                     _=>bail!("Action inconnue : {op}"),
                 }

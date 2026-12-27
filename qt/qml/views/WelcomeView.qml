@@ -18,7 +18,6 @@ Rectangle {
     signal offlineAccountCreated(string playerName, string skinKey, string skinVariant, int maxRam)
 
     property int step: 1 // 1: pseudo+skin, 2: RAM
-    function tr(s) { return s }
 
     property int maxRam: 4096
 
@@ -59,7 +58,7 @@ Rectangle {
 
         Text {
             Layout.alignment: Qt.AlignHCenter
-            text: page.tr("Configuration rapide")
+            text: qsTr("Configuration rapide")
             color: Theme.textPrimary
             font.family: Theme.fontBody
             font.pointSize: 22
@@ -72,7 +71,7 @@ Rectangle {
             color: Theme.textMuted
             font.family: Theme.fontBody
             font.pointSize: 10
-            text: step === 1 ? page.tr("Étape 1/2 — Pseudo et apparence") : page.tr("Étape 2/2 — Mémoire vive")
+            text: step === 1 ? qsTr("Étape 1/2 — Pseudo et apparence") : qsTr("Étape 2/2 — Mémoire vive")
         }
 
         Item { height: 6 }
@@ -83,7 +82,7 @@ Rectangle {
             Layout.fillWidth: true
             spacing: 10
             Text {
-                text: page.tr("PSEUDO EN JEU")
+                text: qsTr("PSEUDO EN JEU")
                 color: Theme.textDim
                 font.family: Theme.fontBody
                 font.pointSize: 9
@@ -102,7 +101,7 @@ Rectangle {
                     anchors.fill: parent
                     anchors.leftMargin: 12
                     anchors.rightMargin: 12
-                    placeholderText: page.tr("Pseudo")
+                    placeholderText: qsTr("Pseudo")
                     placeholderTextColor: Theme.textDim
                     color: Theme.textPrimary
                     font.family: Theme.fontBody
@@ -116,7 +115,7 @@ Rectangle {
             }
             Text {
                 Layout.fillWidth: true
-                text: nameInput.text.length === 0 ? page.tr("3 à 16 caractères") : (nameInput.text.length < 3 ? page.tr("Encore %1…").arg(3 - nameInput.text.length) : page.tr("✓ OK"))
+                text: nameInput.text.length === 0 ? qsTr("3 à 16 caractères") : (nameInput.text.length < 3 ? qsTr("Encore %1…").arg(3 - nameInput.text.length) : qsTr("✓ OK"))
                 color: nameInput.text.length >= 3 ? Theme.accentStrong : Theme.textDim
                 font.family: Theme.fontBody
                 font.pointSize: 9
@@ -131,7 +130,7 @@ Rectangle {
             Row {
                 Layout.alignment: Qt.AlignRight
                 spacing: 8
-                IconButton { variant: "primary"; text: page.tr("Suivant"); enabled: nameInput.text.length >= 3; onClicked: nextStep() }
+                IconButton { variant: "primary"; text: qsTr("Suivant"); enabled: nameInput.text.length >= 3; onClicked: nextStep() }
             }
         }
 
@@ -141,7 +140,7 @@ Rectangle {
             Layout.fillWidth: true
             spacing: 10
             Text {
-                text: page.tr("ALLOCATION RAM")
+                text: qsTr("ALLOCATION RAM")
                 color: Theme.textDim
                 font.family: Theme.fontBody
                 font.pointSize: 9
@@ -151,7 +150,7 @@ Rectangle {
             RowLayout {
                 Layout.fillWidth: true
                 Text {
-                    text: page.maxRam + " Mo"
+                    text: page.maxRam + " " + qsTr("Mo")
                     color: Theme.textPrimary
                     font.family: Theme.fontMono
                     font.pointSize: 11
@@ -159,7 +158,7 @@ Rectangle {
                 }
                 Item { Layout.fillWidth: true }
                 Text {
-                    text: page.tr("Recommandé : 4096 Mo")
+                    text: qsTr("Recommandé : 4096 Mo")
                     color: Theme.textMuted
                     font.family: Theme.fontBody
                     font.pointSize: 9
@@ -198,7 +197,7 @@ Rectangle {
                 }
             }
             Text {
-                text: page.tr("Pour la majorité des instances, 4–6 Go suffisent. Plus n'est pas forcément mieux.")
+                text: qsTr("Pour la majorité des instances, 4–6 Go suffisent. Plus n'est pas forcément mieux.")
                 color: Theme.textMuted
                 font.family: Theme.fontBody
                 font.pointSize: 9
@@ -207,10 +206,10 @@ Rectangle {
             Row {
                 Layout.alignment: Qt.AlignRight
                 spacing: 8
-                IconButton { variant: "ghost"; text: page.tr("Retour"); onClicked: prevStep() }
+                IconButton { variant: "ghost"; text: qsTr("Retour"); onClicked: prevStep() }
                 IconButton {
                     variant: "primary"
-                    text: page.tr("Terminer")
+                    text: qsTr("Terminer")
                     enabled: nameInput.text.length >= 3
                     onClicked: page.offlineAccountCreated(nameInput.text, createSkin.selectedKey, createSkin.selectedVariant, page.maxRam)
                 }

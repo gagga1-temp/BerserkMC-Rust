@@ -6,6 +6,7 @@
 #include <QDateTime>
 #include <QDesktopServices>
 #include <QDir>
+#include <QDirIterator>
 #include <QFileDialog>
 #include <QFontDatabase>
 #include <QInputDialog>
@@ -45,8 +46,54 @@ static QStringList bundled() {
     return {"Steve","Alex","Ari","Efe","Kai","Makena","Noor","Sunny","Zuri"};
 }
 
+#include <QTranslator>
+#include <QRegularExpression>
+class Translation : public QTranslator {
+public:
+    const QStringList codes{"fr","en","ru","ar"};
+    int index=0;
+    QJsonObject entries;
+    QList<QPair<QString,QRegularExpression>> patterns;
+    Translation(){
+        QFile file(":/translations.json");
+        if(file.open(QFile::ReadOnly))entries=QJsonDocument::fromJson(file.readAll()).object();
+        for(const auto &key:entries.keys()){
+            if(!key.contains("%1"))continue;
+            auto re=QRegularExpression::escape(key);
+            for(int i=1;i<=3;i++)re.replace(QRegularExpression::escape("%"+QString::number(i)),"(.+?)");
+            patterns.append(qMakePair(key,QRegularExpression("^"+re+"$")));
+        }
+        std::sort(patterns.begin(),patterns.end(),[](const auto &a,const auto &b){return a.first.size()>b.first.size();});
+    }
+    QString message(const QString &text) const {
+        if(!index||text.isEmpty())return text;
+        if(text.endsWith(" Mo"))return text.left(text.size()-2)+message("Mo");
+        if(entries.contains(text))return entries[text].toArray().at(index-1).toString();
+        int split=text.indexOf(": ");
+        if(split>0&&entries.contains(text.left(split)))
+            return message(text.left(split))+": "+message(text.mid(split+2));
+        int count=text.lastIndexOf(" · ");
+        if(count>0&&entries.contains(text.left(count)))return message(text.left(count))+text.mid(count);
+        for(const auto &rule:patterns){
+            auto match=rule.second.match(text);
+            if(!match.hasMatch())continue;
+            auto out=entries[rule.first].toArray().at(index-1).toString();
+            for(int i=match.lastCapturedIndex();i>0;--i)out.replace("%"+QString::number(i),match.captured(i));
+            return out;
+        }
+        return text;
+    }
+    bool isEmpty() const override { return entries.isEmpty(); }
+    QString translate(const char*,const char *source,const char* = nullptr,int = -1) const override {
+        if(!index)return {};
+        return entries.value(QString::fromUtf8(source)).toArray().at(index-1).toString();
+    }
+};
+
 class Bridge : public QObject {
     Q_OBJECT
+    Q_PROPERTY(QString language READ language WRITE changeLanguage NOTIFY languageChanged)
+    Translation translator;
     Q_PROPERTY(QVariantList accounts MEMBER accounts NOTIFY accountsChanged)
     Q_PROPERTY(QVariantList skins MEMBER skins NOTIFY skinsChanged)
     Q_PROPERTY(QVariantList instances MEMBER instances NOTIFY instancesChanged)
@@ -95,7 +142,7 @@ public:
     QVariant call(const QVariantList &args) {
         auto data=QJsonDocument(QJsonArray::fromVariantList(args)).toJson(QJsonDocument::Compact);
         auto reply=QJsonDocument::fromJson(rust_call(state,data.constData())).object();
-        if (reply.contains("error")) emit notification("error",reply["error"].toString());
+        if (reply.contains("error")) emit notification("error",translator.message(reply["error"].toString()));
         return reply["value"].toVariant();
     }
     void reloadAccounts(){accounts=call({"accounts"}).toList();emit accountsChanged();}
@@ -152,6 +199,7 @@ public:
                 if(getSetting("AutoCloseConsole",false).toBool())QCoreApplication::quit();
                 continue;
             }
+            if(result.type()==QVariant::String)result=translator.message(result.toString());
             if(type=="status"){
                 if(tag=="login")emit microsoftLoginStatus(result.toString());
                 else emit notification("info",result.toString());
@@ -162,7 +210,8 @@ public:
                 emit projectsReady(tag,result.toMap(),ok?QString():result.toString());
                 continue;
             }
-            if(tag.startsWith("install:")){
+            if(tag=="duplicate"&&type!="progress")startNext();
+            else if(tag=="duplicate"||tag.startsWith("install:")){
                 if(type=="progress"){
                     if(e.value(3).toDouble()>=progress["fraction"].toDouble()){
                         progress["step"]=result;
@@ -177,7 +226,7 @@ public:
                 if(ok){
                     bool pack=tag=="install:";
                     emit projectInstalled(pack?result.toMap()["id"].toString():tag.mid(8),pack);
-                    if(pack)result=result.toMap()["message"];
+                    if(pack)result=translator.message(result.toMap()["message"].toString());
                 }
             }
             if(tag.startsWith("choices:")){
@@ -213,6 +262,26 @@ public:
         }
     }
 
+    QString language()const{return translator.codes.at(translator.index);}
+    void changeLanguage(QString code){
+        int i=translator.codes.indexOf(code);
+        if(i<0||i==translator.index)return;
+        setSetting("Language",code);
+        applyLanguage(code);
+    }
+    void applyLanguage(QString code){
+        translator.index=qMax(0,translator.codes.indexOf(code));
+        QLocale locale(language());
+        QLocale::setDefault(locale);
+        QApplication::setLayoutDirection(locale.textDirection());
+        emit languageChanged();
+    }
+    void initLanguage(){
+        const auto saved=getSetting("Language","fr").toString();
+        applyLanguage(saved);
+        if(saved!=language())setSetting("Language",language());
+        QCoreApplication::installTranslator(&translator);
+    }
     Q_INVOKABLE QVariant getSetting(QString key,QVariant fallback){return call({"get",key,fallback});}
     Q_INVOKABLE void setSetting(QString key,QVariant val){call({"set",key,val});}
     Q_INVOKABLE QString launcherRoot(){return root.absolutePath();}
@@ -309,13 +378,22 @@ public:
     }
     Q_INVOKABLE void viewWorlds(QString id){editInstance(id,"worlds");}
     Q_INVOKABLE void manageScreenshots(QString id){editInstance(id,"screenshots");}
-    Q_INVOKABLE void openChangelog(){
-        QFile f(":/changelog.md");
-        if(f.open(QFile::ReadOnly)){
-            auto w=new QPlainTextEdit(QString::fromUtf8(f.readAll()));
-            w->setAttribute(Qt::WA_DeleteOnClose);w->setWindowTitle("BerserkMC · Nouveautés");
-            w->setReadOnly(true);w->resize(760,560);w->show();
+    void showText(const QString &title, const QStringList &paths){
+        QString text;
+        for(const auto &path:paths){
+            QFile f(path);
+            if(f.open(QFile::ReadOnly))text+=QString::fromUtf8(f.readAll())+"\n\n";
         }
+        auto w=new QPlainTextEdit(text);
+        w->setAttribute(Qt::WA_DeleteOnClose);w->setWindowTitle("BerserkMC · "+title);
+        w->setReadOnly(true);w->resize(760,560);w->show();
+    }
+    Q_INVOKABLE void openChangelog(){showText(tr("Nouveautés"),{":/changelog.md"});}
+    Q_INVOKABLE void openLicenses(){
+        QDir dir(":/legal");
+        QStringList paths{dir.filePath("COPYING.md")};
+        for(const auto &name:dir.entryList({"*.txt"},QDir::Files))paths<<dir.filePath(name);
+        showText(tr("Licences"),paths);
     }
     bool updating=false;
     Q_INVOKABLE void checkForUpdates(){updateLauncher(true);}
@@ -373,7 +451,12 @@ public:
         if(getSetting("ShowConsole",false).toBool())showConsole(id);
     }
     Q_INVOKABLE void killInstance(QString id){call({"cancel","game:"+id});}
-    Q_INVOKABLE void duplicateInstance(QString id){call({"duplicate",id});}
+    Q_INVOKABLE void duplicateInstance(QString id){
+        if(installingProject()||!call({"duplicate",id,tr("copie")}).toBool())return;
+        installing="duplicate";
+        progress={{"title",tr("Duplication")},{"step",tr("Préparation…")},{"fraction",0.0},{"started",QDateTime::currentMSecsSinceEpoch()}};
+        emit installationChanged();
+    }
     Q_INVOKABLE void deleteInstance(QString id){
         if(QMessageBox::question(nullptr,tr("Retirer l’instance"),tr("Déplacer « %1 » dans le dossier archives ?").arg(instance(id)["name"].toString()))==QMessageBox::Yes)
             if(call({"archive",id}).toBool())reloadInstances();
@@ -386,7 +469,7 @@ public:
     Q_PROPERTY(QVariantMap installation READ installation NOTIFY installationChanged)
     QVariantMap installation() const {
         auto info=progress;
-        info["queued"]=qMax(0,int(installs.size())-1);
+        info["queued"]=qMax(0,int(installs.size())-(installing=="duplicate"?0:1));
         return info;
     }
     Q_PROPERTY(bool installingProject READ installingProject NOTIFY installationChanged)
@@ -421,6 +504,7 @@ public:
     Q_INVOKABLE void viewMods(QString id){editInstance(id,"mods");}
     void showConsole(QString id);
 signals:
+    void languageChanged();
     void accountsChanged();
     void skinsChanged();
     void instancesChanged();
@@ -533,24 +617,91 @@ extern "C" int qt_run(void *state,const char *dir,const unsigned char *qml,const
     QLocale::setDefault(QLocale(QLocale::French,QLocale::France));
     if(!QResource::registerResource(qml)||!QResource::registerResource(images))return 2;
     app.setWindowIcon(QIcon(":/logo.png"));
-    for(QString font:{"DMSans.ttf","Caveat-Bold.ttf","VT323-Regular.ttf"})
+    for(QString font:{"Geist-Regular.ttf","Geist-SemiBold.ttf","Geist-Bold.ttf","GeistMono-Regular.ttf","Caveat-Bold.ttf"})
         if(QFontDatabase::addApplicationFont(":/qml/fonts/"+font)<0)return 3;
+    app.setFont(QFont("Geist"));
     QQuickStyle::setStyle("Basic");
-    qmlRegisterSingletonType(QUrl("qrc:/qml/Theme.qml"),"BerserkMC.Ui",1,0,"Theme");
+    QUrl base("qrc:/qml/");
+#ifdef BERSERK_TESTS
+    const auto dev=qEnvironmentVariable("BERSERK_DEV_QML");
+    if(!dev.isEmpty())base=QUrl::fromLocalFile(dev+"/");
+#endif
+    qmlRegisterSingletonType(base.resolved(QUrl("Theme.qml")),"BerserkMC.Ui",1,0,"Theme");
     Bridge bridge(state,QString::fromUtf8(dir));
+    bridge.initLanguage();
+#ifdef BERSERK_TESTS
+    if(qEnvironmentVariableIsSet("BERSERK_CHECK_LANGUAGE")){
+        Translation test;
+        test.index=1;
+        if(test.message("Java 25 installé.")!="Java 25 installed."||
+           test.message("Cette opération est déjà en cours.")!="Operation already running."||
+           test.message("Copie des fichiers")!="Copying files")return 8;
+        for(const auto &key:test.entries.keys()){
+            const auto row=test.entries[key].toArray();
+            if(row.size()!=3)return 9;
+            for(const auto &v:row){
+                if(v.toString().isEmpty())return 10;
+                for(auto token:{"%1","%2","%3"})
+                    if(key.count(token)!=v.toString().count(token))return 11;
+            }
+        }
+        return 0;
+    }
+#endif
     QQmlApplicationEngine engine;
+    QObject::connect(&bridge,&Bridge::languageChanged,&engine,&QQmlEngine::retranslate);
     for(QString provider:{"mmcicon","skins","msaqr"})
         engine.addImageProvider(provider,new Images(bridge,provider));
     engine.rootContext()->setContextProperty("App",&bridge);
-    engine.load(QUrl("qrc:/qml/Main.qml"));
+    const auto mainUrl=base.resolved(QUrl("Main.qml"));
+    engine.load(mainUrl);
     if(engine.rootObjects().isEmpty())return 4;
 #ifdef BERSERK_TESTS
+    QTimer poll;
+    if(!dev.isEmpty()){
+        auto timestamps=[&dev]{
+            QMap<QString,QDateTime> files;
+            QDirIterator it(dev,{"*.qml"},QDir::Files,QDirIterator::Subdirectories);
+            while(it.hasNext()){
+                it.next();
+                files.insert(it.filePath(),it.fileInfo().lastModified());
+            }
+            return files;
+        };
+        QObject::connect(&poll,&QTimer::timeout,&app,[&,timestamps,last=timestamps()]() mutable {
+            auto now=timestamps();
+            if(last==now)return;
+            last=now;
+            auto old=qobject_cast<QQuickWindow*>(engine.rootObjects().first());
+            const auto section=old->property("currentSection").toString();
+            engine.clearComponentCache();
+            engine.load(mainUrl);
+            if(engine.rootObjects().size()<2)return;
+            auto next=qobject_cast<QQuickWindow*>(engine.rootObjects().last());
+            next->setGeometry(old->geometry());
+            next->setVisibility(old->visibility());
+            delete old;
+            const QMap<QString,QByteArray> actions={{"SKINS","skinsRequested"},{"RÉGLAGES","settingsRequested"},{"COMPTES","accountsRequested"},{"NOUVELLE INSTANCE","newInstanceRequested"}};
+            if(actions.contains(section))
+                if(auto item=view(next->contentItem(),"BIBLIOTHÈQUE"))
+                    QMetaObject::invokeMethod(item,actions.value(section).constData());
+            QFile log(dev+"/../../target/dev.log");
+            if(log.open(QFile::Append))log.write("QML reloaded\n");
+        });
+        poll.start(300);
+    }
     auto capture=qEnvironmentVariable("BERSERK_PREVIEW");
     if(!capture.isEmpty()){
         auto window=qobject_cast<QQuickWindow*>(engine.rootObjects().first());
         auto action=qEnvironmentVariable("BERSERK_PAGE");
         QTimer::singleShot(350,window,[&,window,action]{
-            if(action.startsWith("editor:")){
+            if(action=="duplicateTest"){
+                bridge.duplicateInstance("Fabric-Test");
+                bridge.duplicateInstance("Fabric-Test");
+            }else if(action.startsWith("language:")){
+                bridge.changeLanguage(action.section(':',1));
+                if(bridge.language()!=action.section(':',1))app.exit(7);
+            }else if(action.startsWith("editor:")){
                 auto parts=action.split(':');
                 bridge.editInstance(parts.value(1),parts.value(2));
                 if(parts.value(3)=="forge"){

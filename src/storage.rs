@@ -110,7 +110,7 @@ pub fn default_root() -> Result<PathBuf> {
 }
 
 // Ne pas suivre les liens d'une ancienne installation ni fusionner deux mondes.
-fn ordinary(path: &Path) -> Result<bool> {
+pub(crate) fn ordinary(path: &Path) -> Result<bool> {
     let meta = fs::symlink_metadata(path)?;
     #[cfg(windows)]
     {

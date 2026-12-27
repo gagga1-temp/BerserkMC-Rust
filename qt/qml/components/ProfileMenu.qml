@@ -94,7 +94,7 @@ Item {
         Text {
             id: badgeLabel
             anchors.centerIn: parent
-            text: badge.online ? "ONLINE" : "OFFLINE"
+            text: badge.online ? qsTr("EN LIGNE") : qsTr("HORS LIGNE")
             color: badge.online ? "white" : Theme.accentStrong
             font.family: Theme.fontBody
             font.pointSize: 8

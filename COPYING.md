@@ -80,14 +80,10 @@ Portions are licensed under MS-PL:
     laws, the contributors exclude the implied warranties of merchantability,
     fitness for a particular purpose and non-infringement.
 
-# Mojang assets
+# Minecraft
 
-    MultiMC contains some Minecraft assets owned by Mojang/Microsoft.
-    These are included, because MultiMC is, after all, a Minecraft launcher.
-    And without some creeper faces, what is even the point.
-
-    If someone from Mojang finds this objectionable, we'll replace these
-    with suitable substitutes. Until then, enjoy the Minecraft vibes.
+Produit Minecraft non officiel. Ni approuvé par Mojang ou Microsoft, ni associé à ces sociétés. Éditeur indépendant : gagga1-temp · berserkmc@outlook.fr
+Les neuf skins par défaut de Minecraft appartiennent à leurs titulaires respectifs. La licence du code ne couvre pas ces ressources. Ne redistribuez pas les fichiers du jeu ou les skins importés sans autorisation.
 
 # MinGW runtime (Windows)
 
@@ -116,7 +112,14 @@ Portions are licensed under MS-PL:
     Copyright (C) 2014 Digia Plc and/or its subsidiary(-ies).
     Contact: http://www.qt-project.org/legal
 
-    Licensed under LGPL v2.1
+    Copyright The Qt Company Ltd. and contributors.
+
+BerserkMC utilise Qt par liaison dynamique sous GNU LGPL version 3. Windows inclut Qt 5.15.2 (Core, GUI, Network, Widgets, SVG, QML, Quick, Controls 2, Templates 2, Shapes, Concurrent et extensions). Linux et macOS utilisent les bibliothèques installées séparément.
+
+Sources Qt 5.15.2 pour Windows : https://download.qt.io/archive/qt/5.15/5.15.2/single/qt-everywhere-src-5.15.2.tar.xz
+Vous pouvez remplacer les bibliothèques Qt, plugins et modules QML par des versions compatibles et effectuer une rétro-ingénierie pour déboguer ces modifications. Fermez le lanceur et remplacez les DLL et dossiers plugins et qml à côté de l’exécutable Windows. Sur les autres systèmes utilisez le gestionnaire de paquets pour obtenir les sources correspondantes et remplacer Qt.
+
+Les textes GPL-3.0, LGPL-3.0, Apache-2.0, ANGLE et les licences des polices figurent dans qt/legal et dans Réglages → À propos → Licences.
 
 # libnbt++
 

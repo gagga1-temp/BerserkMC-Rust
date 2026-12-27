@@ -8,6 +8,7 @@
 // that should react to the control buttons.
 
 import QtQuick 2.15
+import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
 import QtQuick.Window 2.15
 
@@ -80,6 +81,17 @@ Rectangle {
         }
 
         Item { Layout.fillWidth: true }
+
+        Button {
+            implicitWidth: 114
+            implicitHeight: 30
+            padding: 1
+            Accessible.name: "Buy me a coffee"
+            MouseArea { anchors.fill: parent; acceptedButtons: Qt.NoButton; cursorShape: Qt.PointingHandCursor }
+            contentItem: Image { source: "qrc:/icons/kofi.png"; sourceSize: Qt.size(112, 28); fillMode: Image.PreserveAspectFit }
+            background: Rectangle { radius: 10; color: "#202020"; border.color: parent.hovered || parent.visualFocus ? "#72a5f2" : Theme.borderSubtle }
+            onClicked: Qt.openUrlExternally("https://ko-fi.com/gagga1")
+        }
 
         // Window controls
         Row {

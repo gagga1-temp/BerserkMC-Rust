@@ -13,6 +13,8 @@ import "views"
 
 ApplicationWindow {
     id: root
+    LayoutMirroring.enabled: App.language === "ar"
+    LayoutMirroring.childrenInherit: true
     width: 1100
     height: 700
     minimumWidth: 720
@@ -53,7 +55,7 @@ ApplicationWindow {
         Titlebar {
             id: titlebar
             Layout.fillWidth: true
-            subtitle: root.currentSection
+            subtitle: qsTr(root.currentSection)
             window: root
         }
 
@@ -215,7 +217,7 @@ ApplicationWindow {
         SettingsView { onBack: stack.pop() }
     }
 
-    onCurrentSectionChanged: titlebar.subtitle = currentSection
+
 
     // Each view exposes `viewTitle` so the titlebar always reflects the
     // active screen without us hard-coding names here.

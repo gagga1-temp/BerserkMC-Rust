@@ -23,9 +23,11 @@
         <file>views/NewInstanceView.qml</file>
         <file>views/ProjectBrowser.qml</file>
         <file>views/SettingsView.qml</file>
-        <file>fonts/DMSans.ttf</file>
+        <file>fonts/Geist-Regular.ttf</file>
+        <file>fonts/Geist-SemiBold.ttf</file>
+        <file>fonts/Geist-Bold.ttf</file>
+        <file>fonts/GeistMono-Regular.ttf</file>
         <file>fonts/Caveat-Bold.ttf</file>
-        <file>fonts/VT323-Regular.ttf</file>
         <file>icons/plus.svg</file>
         <file>icons/folder.svg</file>
         <file>icons/gear.svg</file>

@@ -16,19 +16,19 @@ Item {
     property bool hasNext: false
     property var selected: ({})
     readonly property var categories: {
-        var list = [["Toutes catégories", ""]]
-        if (curse && packs) return list.concat([["Aventure et RPG","47"],["Combat","41"],["Exploration","45"],
-            ["Expert","93"],["Hardcore","50"],["Léger","40"],["Magie","53"],["Multijoueur","44"],
-            ["Quêtes","43"],["Skyblock","46"],["Technologie","51"]])
-        if (curse) return list.concat([["Aventure et RPG","20"],["Bibliothèques","28"],["Carte et infos","1"],
-            ["Créatures","32"],["Décoration","29"],["Génération","31"],["Magie","8"],["Nourriture","37"],
-            ["Optimisation","83"],["Stockage","6"],["Technologie","9"],["Utilitaires","72"]])
-        if (packs) return list.concat([["Aventure","adventure"],["Combat","combat"],["Défi","challenging"],
-            ["Généraliste","kitchen-sink"],["Léger","lightweight"],["Magie","magic"],["Multijoueur","multiplayer"],
-            ["Optimisation","optimization"],["Quêtes","quests"],["Technologie","technology"]])
-        return list.concat([["Aventure","adventure"],["Bibliothèques","library"],["Créatures","mobs"],
-            ["Décoration","decoration"],["Équipement","equipment"],["Génération","worldgen"],["Magie","magic"],
-            ["Nourriture","food"],["Optimisation","optimization"],["Stockage","storage"],["Technologie","technology"],["Utilitaires","utility"]])
+        var list = [[qsTr("Toutes catégories"),""]]
+        if (curse && packs) return list.concat([[qsTr("Aventure et RPG"),"47"],[qsTr("Combat"),"41"],[qsTr("Exploration"),"45"],
+            [qsTr("Expert"),"93"],[qsTr("Hardcore"),"50"],[qsTr("Léger"),"40"],[qsTr("Magie"),"53"],[qsTr("Multijoueur"),"44"],
+            [qsTr("Quêtes"),"43"],[qsTr("Skyblock"),"46"],[qsTr("Technologie"),"51"]])
+        if (curse) return list.concat([[qsTr("Aventure et RPG"),"20"],[qsTr("Bibliothèques"),"28"],[qsTr("Carte et infos"),"1"],
+            [qsTr("Créatures"),"32"],[qsTr("Décoration"),"29"],[qsTr("Génération"),"31"],[qsTr("Magie"),"8"],[qsTr("Nourriture"),"37"],
+            [qsTr("Optimisation"),"83"],[qsTr("Stockage"),"6"],[qsTr("Technologie"),"9"],[qsTr("Utilitaires"),"72"]])
+        if (packs) return list.concat([[qsTr("Aventure"),"adventure"],[qsTr("Combat"),"combat"],[qsTr("Défi"),"challenging"],
+            ["Généraliste","kitchen-sink"],[qsTr("Léger"),"lightweight"],[qsTr("Magie"),"magic"],[qsTr("Multijoueur"),"multiplayer"],
+            [qsTr("Optimisation"),"optimization"],[qsTr("Quêtes"),"quests"],[qsTr("Technologie"),"technology"]])
+        return list.concat([[qsTr("Aventure"),"adventure"],[qsTr("Bibliothèques"),"library"],[qsTr("Créatures"),"mobs"],
+            [qsTr("Décoration"),"decoration"],[qsTr("Équipement"),"equipment"],[qsTr("Génération"),"worldgen"],[qsTr("Magie"),"magic"],
+            [qsTr("Nourriture"),"food"],[qsTr("Optimisation"),"optimization"],[qsTr("Stockage"),"storage"],[qsTr("Technologie"),"technology"],[qsTr("Utilitaires"),"utility"]])
     }
     function resetFilters() {
         category.currentIndex = 0
@@ -223,7 +223,7 @@ Item {
                             Text {
                                 Layout.fillWidth: true
                                 text: qsTr("%1 téléchargements   ·   Mis à jour le %2   ·   Minecraft %3")
-                                    .arg(Number(modelData.downloads || 0).toLocaleString(Qt.locale("fr_FR"), "f", 0))
+                                    .arg(Number(modelData.downloads || 0).toLocaleString(Qt.locale(App.language), "f", 0))
                                     .arg(view.dateLabel(modelData.updated)).arg(modelData.mc)
                                 textFormat: Text.PlainText
                                 wrapMode: Text.Wrap

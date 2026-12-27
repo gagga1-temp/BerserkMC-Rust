@@ -55,9 +55,9 @@ QtObject {
     readonly property real space6:  32
 
     // ===== Typography =====
-    readonly property string fontBody:   "DM Sans"
+    readonly property string fontBody:   "Geist"
     readonly property string fontBrand:  "Caveat"
-    readonly property string fontMono:   "VT323"
+    readonly property string fontMono:   "Geist Mono"
 
     readonly property int fontSizeXs:    11
     readonly property int fontSizeSm:    13

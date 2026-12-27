@@ -1,5 +1,11 @@
 # BerserkMC Rust
 
+**Produit Minecraft non officiel. Ni approuvé par Mojang ou Microsoft, ni associé à ces sociétés. Éditeur indépendant : gagga1-temp · berserkmc@outlook.fr**
+
+Le mode hors ligne ne vérifie pas l’achat. Utilisez uniquement une copie acquise légalement. Un pseudo ne confère aucun droit d’accès au jeu. Cette absence de vérification présente un risque de non-conformité aux conditions de Minecraft.
+
+[Licences et sources de Qt](COPYING.md) · [Textes complets](qt/legal) · Dans le lanceur, ouvrez Réglages → À propos → Licences.
+
 Lanceur Minecraft en français pour Windows, Linux et macOS. Gère tes instances, tes mods, tes mondes et tes skins. Le lanceur choisit Java selon la version du jeu, sauf si tu as indiqué un exécutable dans les réglages.
 
 **[Télécharger la dernière version](https://github.com/gagga1-temp/BerserkMC-Rust/releases/latest)** · [Historique des versions](https://github.com/gagga1-temp/BerserkMC-Rust/releases) · [Signaler un problème](https://github.com/gagga1-temp/BerserkMC-Rust/issues)

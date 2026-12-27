@@ -272,7 +272,7 @@ Rectangle {
                     rowSpacing: 0
                     IconButton { Layout.fillWidth: true; variant: "ghost";  iconName: "camera"; text: qsTr("Screenshots"); onClicked: side.openScreenshots() }
                     IconButton { Layout.fillWidth: true; variant: "ghost";  iconName: "note";   text: qsTr("Notes");       onClicked: side.openNotes() }
-                    IconButton { Layout.fillWidth: true; variant: "ghost";  iconName: "copy";   text: qsTr("Dupliquer");   onClicked: side.duplicateRequested() }
+                    IconButton { Layout.fillWidth: true; variant: "ghost";  enabled: !App.installingProject; iconName: "copy";   text: qsTr("Dupliquer");   onClicked: side.duplicateRequested() }
                     IconButton { Layout.fillWidth: true; variant: "ghost";  iconName: "upload"; text: qsTr("Exporter");    onClicked: side.exportRequested() }
                     IconButton { Layout.fillWidth: true; variant: "ghost";  iconName: "pencil"; text: qsTr("Renommer");   onClicked: side.renameRequested() }
                     IconButton { Layout.fillWidth: true; variant: "danger"; iconName: "trash";  text: qsTr("Supprimer");   onClicked: side.deleteRequested() }

@@ -153,6 +153,45 @@ impl Instance{
         fs::rename(&self.dir,target)?;
         Ok(())
     }
+    pub fn duplicate(&self,job:&crate::net::Job,suffix:&str)->Result<()> {
+        let base=job.root.join("instances");
+        let stage=tempfile::tempdir_in(&base)?;
+        let mut dirs=vec![PathBuf::new()];
+        let mut files=Vec::new();
+        let mut total=0u64;
+        while let Some(dir)=dirs.pop(){
+            job.check()?;
+            for entry in fs::read_dir(self.dir.join(&dir))?{
+                let entry=entry?;
+                if excluded(&entry)||!crate::storage::ordinary(&entry.path())?{continue}
+                let rel=dir.join(entry.file_name());
+                if entry.file_type()?.is_dir(){
+                    fs::create_dir(stage.path().join(&rel))?;
+                    dirs.push(rel);
+                }else{
+                    let weight=entry.metadata()?.len()+4096;
+                    total+=weight;
+                    files.push((rel,weight));
+                }
+            }
+        }
+        let mut done=0;
+        let mut last=std::time::Instant::now();
+        for (rel,weight) in files {
+            job.check()?;
+            fs::copy(self.dir.join(&rel),stage.path().join(rel))?;
+            done+=weight;
+            if last.elapsed().as_millis()>=80||done==total {
+                (job.report)("Copie des fichiers".into(),done as f32/total as f32);
+                last=std::time::Instant::now();
+            }
+        }
+        job.check()?;
+        let name=format!("{} · {suffix}",self.name);
+        write_cfg(stage.path(),&name)?;
+        publish(&job.root,stage.path(),&name)?;
+        Ok(())
+    }
     pub fn export(&self,to:&Path)->Result<()>{
         ensure!(!to.starts_with(&self.dir),"Choisis un dossier hors de l’instance.");
         let tmp= tempfile::NamedTempFile::new_in(to.parent().context("Dossier manquant")?)?;
@@ -163,7 +202,7 @@ impl Instance{
                 let kind=file.file_type()?;
                 let path=file.path();
                 let rel=path.strip_prefix(base)?.to_str().context("Nom de fichier illisible")?.replace('\\',"/");
-                if kind.is_symlink() || matches!(file.file_name().to_str(),Some("logs"|"crash-reports"|"natives"|"berserk.log"|"launcher_accounts.json"|"accounts.json")){continue}
+                if kind.is_symlink() || excluded(&file){continue}
                 if kind.is_dir(){walk(zip,base,&path)?}
                 else if kind.is_file(){
                     zip.start_file(rel,zip::write::SimpleFileOptions::default().large_file(true))?;
@@ -212,6 +251,9 @@ impl Instance{
         publish(root,&dir,&name)
     }
 }
+fn excluded(file:&fs::DirEntry)->bool{
+    matches!(file.file_name().to_str(),Some("logs"|"crash-reports"|"natives"|"berserk.log"|"launcher_accounts.json"|"accounts.json"))
+}
 fn write_cfg(dir:&Path,name:&str)->Result<()>{
     let name=name.trim();
     ensure!(!name.is_empty() && name.len()<=100 && !name.chars().any(char::is_control),"Nom d’instance incorrect");
@@ -240,6 +282,42 @@ pub(crate) fn publish(root:&Path,dir:&Path,name:&str)->Result<Instance>{
 #[cfg(test)]
 mod tests{
     use super::*;
+    #[test] #[ignore] fn benchmark_copy()->Result<()>{
+        let dir=tempfile::tempdir()?;
+        let root=dir.path();
+        let i=Instance::create(root,"Demo","1.20.1","Vanilla","")?;
+        let mut bytes=vec![0u8;1024*1024];
+        let mut x=1u32;
+        for b in &mut bytes{x^=x<<13;x^=x>>17;x^=x<<5;*b=x as u8;}
+        for n in 0..64{fs::write(i.dir.join(format!("mod{n}.jar")),&bytes)?;}
+        let job=crate::net::Job::new(root.to_owned(),|_,_|{})?;
+        let t=std::time::Instant::now();
+        i.duplicate(&job,"copy")?;
+        let direct=t.elapsed();
+        let t=std::time::Instant::now();
+        let zip=root.join("copy.zip");
+        i.export(&zip)?;
+        Instance::import(root,&zip)?;
+        println!("direct {:?}, zip {:?}",direct,t.elapsed());
+        Ok(())
+    }
+    #[test] fn direct_copy()->Result<()>{
+        let dir=tempfile::tempdir()?;
+        let root=dir.path();
+        let i=Instance::create(root,"Demo","1.20.1","Vanilla","")?;
+        save(&i.dir.join("saves/world/data"),b"original")?;
+        save(&i.dir.join("accounts.json"),b"private")?;
+        let job=crate::net::Job::new(root.to_owned(),|_,p|assert!((0.0..=1.0).contains(&p)))?;
+        i.duplicate(&job,"copy")?;
+        let copy=Instance::list(root)?.into_iter().find(|c|c.dir!=i.dir).unwrap();
+        assert!(!copy.dir.join("accounts.json").exists());
+        fs::write(copy.dir.join("saves/world/data"),b"edited")?;
+        assert_eq!(fs::read(i.dir.join("saves/world/data"))?,b"original");
+        job.cancel.store(true,std::sync::atomic::Ordering::Relaxed);
+        assert!(i.duplicate(&job,"copy").is_err());
+        assert_eq!(Instance::list(root)?.len(),2);
+        Ok(())
+    }
     #[test] fn roundtrip()->Result<()>{
         let dir=tempfile::tempdir()?;let root=dir.path();
         let i=Instance::create(root,"Mon monde","26.1","Fabric","0.20.1")?;

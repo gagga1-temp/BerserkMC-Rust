@@ -18,7 +18,6 @@ Rectangle {
 
     // ===== Bridge-backed settings =====
     property string javaPath: ""
-    function tr(s) { return s }
     property real   maxRam:   1024
     property bool   animations: true
     property bool   closeOnLaunch: false
@@ -100,10 +99,10 @@ Rectangle {
         }
     }
     readonly property var javaMatrix: [
-        { v: 8,  label: page.tr("Java 8"),  hint: page.tr("Minecraft 1.5 – 1.16") },
-        { v: 17, label: page.tr("Java 17"), hint: page.tr("Minecraft 1.17 – 1.20.4") },
-        { v: 21, label: page.tr("Java 21"), hint: page.tr("Minecraft 1.20.5 – 1.21.x") },
-        { v: 25, label: page.tr("Java 25"), hint: page.tr("Minecraft 26.x") }
+        { v: 8,  label: qsTr("Java 8"),  hint: qsTr("Minecraft 1.5 – 1.16") },
+        { v: 17, label: qsTr("Java 17"), hint: qsTr("Minecraft 1.17 – 1.20.4") },
+        { v: 21, label: qsTr("Java 21"), hint: qsTr("Minecraft 1.20.5 – 1.21.x") },
+        { v: 25, label: qsTr("Java 25"), hint: qsTr("Minecraft 26.x") }
     ]
 
     ColumnLayout {
@@ -113,8 +112,8 @@ Rectangle {
         PageHeader {
             Layout.fillWidth: true
             iconName: "gear"
-            title: page.tr("Réglages")
-            subtitle: page.tr("Java, apparence, comportement")
+            title: qsTr("Réglages")
+            subtitle: qsTr("Java, apparence, comportement")
             onBack: page.back()
         }
 
@@ -130,6 +129,21 @@ Rectangle {
                 spacing: 28
 
                 Item { implicitHeight: 4 }
+
+                RowLayout {
+                    Layout.leftMargin: 36
+                    Layout.rightMargin: 36
+                    Layout.fillWidth: true
+                    Text { Layout.fillWidth: true; text: qsTr("Langue"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 11 }
+                    ComboBox {
+                        Layout.preferredWidth: 180
+                        readonly property var codes: ["fr", "en", "ru", "ar"]
+                        model: ["Français", "English", "Русский", "العربية"]
+                        currentIndex: codes.indexOf(App.language)
+                        Accessible.name: qsTr("Langue")
+                        onActivated: App.language = codes[index]
+                    }
+                }
 
                 // ----- JAVA -----
                 ColumnLayout {
@@ -147,7 +161,7 @@ Rectangle {
                             Rectangle { width: 8; height: 8; radius: 4; color: Theme.accentStrong; anchors.verticalCenter: parent.verticalCenter }
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
-                                text: page.tr("JAVA")
+                                text: qsTr("JAVA")
                                 color: Theme.textPrimary
                                 font.family: Theme.fontBody
                                 font.pointSize: 12
@@ -156,7 +170,7 @@ Rectangle {
                             }
                         }
                         Text {
-                            text: page.tr("Configure le runtime utilisé pour lancer Minecraft.")
+                            text: qsTr("Configure le runtime utilisé pour lancer Minecraft.")
                             color: Theme.textDim
                             font.family: Theme.fontBody
                             font.pointSize: 10
@@ -170,8 +184,8 @@ Rectangle {
                         Column {
                             Layout.fillWidth: true
                             spacing: 2
-                            Text { text: page.tr("Chemin du JDK"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 11; font.weight: Font.DemiBold }
-                            Text { text: page.tr("Vide = sélection et installation automatiques."); color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
+                            Text { text: qsTr("Chemin du JDK"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 11; font.weight: Font.DemiBold }
+                            Text { text: qsTr("Vide = sélection et installation automatiques."); color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
                         }
                         Row {
                             spacing: 6
@@ -214,8 +228,8 @@ Rectangle {
                         Column {
                             Layout.fillWidth: true
                             spacing: 2
-                            Text { text: page.tr("RAM maximale"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 11; font.weight: Font.DemiBold }
-                            Text { text: page.tr("Mémoire allouée à Minecraft"); color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
+                            Text { text: qsTr("RAM maximale"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 11; font.weight: Font.DemiBold }
+                            Text { text: qsTr("Mémoire allouée à Minecraft"); color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
                         }
                         Row {
                             spacing: 12
@@ -252,7 +266,7 @@ Rectangle {
                             }
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
-                                text: page.maxRam + " Mo"
+                                text: page.maxRam + " " + qsTr("Mo")
                                 color: Theme.textMuted
                                 font.family: Theme.fontMono
                                 font.pointSize: 10
@@ -266,8 +280,8 @@ Rectangle {
                     Column {
                         Layout.fillWidth: true
                         spacing: 4
-                        Text { text: page.tr("Installation automatique"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 11; font.weight: Font.DemiBold }
-                        Text { text: page.tr("Installe Adoptium Temurin dans le dossier Java géré par le lanceur.")
+                        Text { text: qsTr("Installation automatique"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 11; font.weight: Font.DemiBold }
+                        Text { text: qsTr("Installe Adoptium Temurin dans le dossier Java géré par le lanceur.")
                               color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
                     }
                     Column {
@@ -301,7 +315,7 @@ Rectangle {
                                         Text { text: modelData.label; color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 11; font.weight: Font.DemiBold }
                                         Text {
                                             text: page.isJavaInstalled(modelData.v)
-                                                ? page.tr("Installé · ") + (App.javaPathFor(modelData.v) || "")
+                                                ? qsTr("Installé · ") + (App.javaPathFor(modelData.v) || "")
                                                 : modelData.hint
                                             color: Theme.textDim
                                             font.family: Theme.fontBody
@@ -314,8 +328,8 @@ Rectangle {
                                         variant: page.isJavaInstalled(modelData.v) ? "filled" : "primary"
                                         iconName: "plus"
                                         text: page.isJavaInstalled(modelData.v)
-                                            ? page.tr("Réinstaller")
-                                            : page.tr("Installer")
+                                            ? qsTr("Réinstaller")
+                                            : qsTr("Installer")
                                         onClicked: if (typeof App !== "undefined") App.installJava(modelData.v)
                                     }
                                 }
@@ -339,9 +353,9 @@ Rectangle {
                         Row {
                             spacing: 10
                             Rectangle { width: 8; height: 8; radius: 4; color: Theme.accentStrong; anchors.verticalCenter: parent.verticalCenter }
-                            Text { anchors.verticalCenter: parent.verticalCenter; text: page.tr("APPARENCE"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 12; font.letterSpacing: 1.2; font.weight: Font.Bold }
+                            Text { anchors.verticalCenter: parent.verticalCenter; text: qsTr("APPARENCE"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 12; font.letterSpacing: 1.2; font.weight: Font.Bold }
                         }
-                        Text { text: page.tr("Thème global et accent."); color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
+                        Text { text: qsTr("Thème global et accent."); color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
                     }
 
                     // Accent swatches
@@ -351,8 +365,8 @@ Rectangle {
                         Column {
                             Layout.fillWidth: true
                             spacing: 2
-                            Text { text: page.tr("Couleur d'accent"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 11; font.weight: Font.DemiBold }
-                            Text { text: page.tr("Boutons, focus, sélections"); color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
+                            Text { text: qsTr("Couleur d'accent"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 11; font.weight: Font.DemiBold }
+                            Text { text: qsTr("Boutons, focus, sélections"); color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
                         }
                         Row {
                             spacing: 8
@@ -372,7 +386,7 @@ Rectangle {
                                         hoverEnabled: true
                                         cursorShape: Qt.PointingHandCursor
                                         onClicked: page.accentIndex = index
-                                        ToolTip.text: modelData.name
+                                        ToolTip.text: qsTr(modelData.name)
                                         ToolTip.visible: containsMouse
                                         ToolTip.delay: 400
                                     }
@@ -388,8 +402,8 @@ Rectangle {
                         Column {
                             Layout.fillWidth: true
                             spacing: 2
-                            Text { text: page.tr("Animations"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 11; font.weight: Font.DemiBold }
-                            Text { text: page.tr("Désactiver pour des machines plus lentes"); color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
+                            Text { text: qsTr("Animations"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 11; font.weight: Font.DemiBold }
+                            Text { text: qsTr("Désactiver pour des machines plus lentes"); color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
                         }
                         Rectangle {
                             implicitWidth: 40; implicitHeight: 22
@@ -424,9 +438,9 @@ Rectangle {
                         Row {
                             spacing: 10
                             Rectangle { width: 8; height: 8; radius: 4; color: Theme.accentStrong; anchors.verticalCenter: parent.verticalCenter }
-                            Text { anchors.verticalCenter: parent.verticalCenter; text: page.tr("COMPORTEMENT"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 12; font.letterSpacing: 1.2; font.weight: Font.Bold }
+                            Text { anchors.verticalCenter: parent.verticalCenter; text: qsTr("COMPORTEMENT"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 12; font.letterSpacing: 1.2; font.weight: Font.Bold }
                         }
-                        Text { text: page.tr("Lancement et fenêtre du jeu."); color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
+                        Text { text: qsTr("Lancement et fenêtre du jeu."); color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
                     }
 
                     RowLayout {
@@ -435,8 +449,8 @@ Rectangle {
                         Column {
                             Layout.fillWidth: true
                             spacing: 2
-                            Text { text: page.tr("Fermer le launcher au lancement de Minecraft"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 11; font.weight: Font.DemiBold }
-                            Text { text: page.tr("Économise la RAM pendant que tu joues"); color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
+                            Text { text: qsTr("Fermer le launcher au lancement de Minecraft"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 11; font.weight: Font.DemiBold }
+                            Text { text: qsTr("Économise la RAM pendant que tu joues"); color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
                         }
                         Rectangle {
                             implicitWidth: 40; implicitHeight: 22
@@ -461,8 +475,8 @@ Rectangle {
                         Column {
                             Layout.fillWidth: true
                             spacing: 2
-                            Text { text: page.tr("Afficher la console au démarrage"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 11; font.weight: Font.DemiBold }
-                            Text { text: page.tr("Pour debug les crashes"); color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
+                            Text { text: qsTr("Afficher la console au démarrage"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 11; font.weight: Font.DemiBold }
+                            Text { text: qsTr("Pour debug les crashes"); color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
                         }
                         Rectangle {
                             implicitWidth: 40; implicitHeight: 22
@@ -488,17 +502,17 @@ Rectangle {
                         Column {
                             Layout.fillWidth: true
                             spacing: 2
-                            Text { text: page.tr("Taille de la fenêtre Minecraft"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 11; font.weight: Font.DemiBold }
-                            Text { text: page.tr("Définit la résolution de départ du jeu"); color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
+                            Text { text: qsTr("Taille de la fenêtre Minecraft"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 11; font.weight: Font.DemiBold }
+                            Text { text: qsTr("Définit la résolution de départ du jeu"); color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
                         }
                         ComboBox {
                             id: sizeCombo
                             implicitWidth: 180
                             model: [
-                                page.tr("854 × 480"),
-                                page.tr("1280 × 720"),
-                                page.tr("1920 × 1080"),
-                                page.tr("Plein écran")
+                                qsTr("854 × 480"),
+                                qsTr("1280 × 720"),
+                                qsTr("1920 × 1080"),
+                                qsTr("Plein écran")
                             ]
                             property var presets: [
                                 { w: 854,  h: 480,  max: false },
@@ -559,9 +573,9 @@ Rectangle {
                         Row {
                             spacing: 10
                             Rectangle { width: 8; height: 8; radius: 4; color: Theme.accentStrong; anchors.verticalCenter: parent.verticalCenter }
-                            Text { anchors.verticalCenter: parent.verticalCenter; text: page.tr("DEBUG"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 12; font.letterSpacing: 1.2; font.weight: Font.Bold }
+                            Text { anchors.verticalCenter: parent.verticalCenter; text: qsTr("DEBUG"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 12; font.letterSpacing: 1.2; font.weight: Font.Bold }
                         }
-                        Text { text: page.tr("Options de test — à laisser désactivées en usage normal."); color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
+                        Text { text: qsTr("Options de test — à laisser désactivées en usage normal."); color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
                     }
 
                     // Show the offline player-name dialog at launch?
@@ -571,12 +585,12 @@ Rectangle {
                         Column {
                             Layout.fillWidth: true
                             spacing: 2
-                            Text { text: page.tr("Afficher la fenêtre du nom de joueur hors ligne"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 11; font.weight: Font.DemiBold }
+                            Text { text: qsTr("Afficher la fenêtre du nom de joueur hors ligne"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 11; font.weight: Font.DemiBold }
                             Text {
                                 Layout.fillWidth: true
                                 width: parent.width
                                 wrapMode: Text.WordWrap
-                                text: page.tr("Si décoché, le lancement hors ligne utilise directement le dernier nom mémorisé.")
+                                text: qsTr("Si décoché, le lancement hors ligne utilise directement le dernier nom mémorisé.")
                                 color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10
                             }
                         }
@@ -604,12 +618,12 @@ Rectangle {
                         Column {
                             Layout.fillWidth: true
                             spacing: 2
-                            Text { text: page.tr("Tester la fenêtre maintenant"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 11; font.weight: Font.DemiBold }
-                            Text { text: page.tr("Ouvre immédiatement la fenêtre de saisie du nom hors ligne"); color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
+                            Text { text: qsTr("Tester la fenêtre maintenant"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 11; font.weight: Font.DemiBold }
+                            Text { text: qsTr("Ouvre immédiatement la fenêtre de saisie du nom hors ligne"); color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
                         }
                         IconButton {
                             variant: "filled"
-                            text: page.tr("Ouvrir")
+                            text: qsTr("Ouvrir")
                             onClicked: if (typeof App !== "undefined") App.showOfflineNameDialog()
                         }
                     }
@@ -630,9 +644,9 @@ Rectangle {
                         Row {
                             spacing: 10
                             Rectangle { width: 8; height: 8; radius: 4; color: Theme.accentStrong; anchors.verticalCenter: parent.verticalCenter }
-                            Text { anchors.verticalCenter: parent.verticalCenter; text: page.tr("À PROPOS"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 12; font.letterSpacing: 1.2; font.weight: Font.Bold }
+                            Text { anchors.verticalCenter: parent.verticalCenter; text: qsTr("À PROPOS"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 12; font.letterSpacing: 1.2; font.weight: Font.Bold }
                         }
-                        Text { text: page.tr("Infos build."); color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
+                        Text { width: parent.width; wrapMode: Text.WordWrap; text: qsTr("Produit Minecraft non officiel. Ni approuvé par Mojang ou Microsoft, ni associé à ces sociétés. Éditeur indépendant : gagga1-temp · berserkmc@outlook.fr Mode hors ligne sans vérification d’achat, réservé aux détenteurs du jeu."); color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
                     }
 
                     RowLayout {
@@ -641,12 +655,13 @@ Rectangle {
                         Column {
                             Layout.fillWidth: true
                             spacing: 2
-                            Text { text: page.tr("Version"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 11; font.weight: Font.DemiBold }
-                            Text { text: page.tr("BerserkMC %1").arg(App.launcherVersion()); color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
+                            Text { text: qsTr("Version"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 11; font.weight: Font.DemiBold }
+                            Text { text: qsTr("BerserkMC %1").arg(App.launcherVersion()); color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
                         }
+                        IconButton { variant: "filled"; text: qsTr("Licences"); onClicked: App.openLicenses() }
                         IconButton {
                             variant: "filled"
-                            text: page.tr("Voir le changelog")
+                            text: qsTr("Voir le changelog")
                             onClicked: if (typeof App !== "undefined") App.openChangelog()
                         }
                     }
@@ -657,12 +672,12 @@ Rectangle {
                         Column {
                             Layout.fillWidth: true
                             spacing: 2
-                            Text { text: page.tr("Mises à jour"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 11; font.weight: Font.DemiBold }
-                            Text { text: page.tr("Télécharge et installe la dernière version depuis GitHub"); color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
+                            Text { text: qsTr("Mises à jour"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 11; font.weight: Font.DemiBold }
+                            Text { text: qsTr("Télécharge et installe la dernière version depuis GitHub"); color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
                         }
                         IconButton {
                             variant: "filled"
-                            text: page.tr("Vérifier les mises à jour")
+                            text: qsTr("Vérifier les mises à jour")
                             onClicked: if (typeof App !== "undefined") App.checkForUpdates()
                         }
                     }
@@ -673,13 +688,13 @@ Rectangle {
                         Column {
                             Layout.fillWidth: true
                             spacing: 2
-                            Text { text: page.tr("Dossier de données"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 11; font.weight: Font.DemiBold }
+                            Text { text: qsTr("Dossier de données"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 11; font.weight: Font.DemiBold }
                             Text { text: page.launcherRoot || "—"; color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
                         }
                         IconButton {
                             variant: "filled"
                             iconName: "folder"
-                            text: page.tr("Ouvrir")
+                            text: qsTr("Ouvrir")
                             onClicked: if (typeof App !== "undefined") App.openFolder("launcher")
                         }
                     }

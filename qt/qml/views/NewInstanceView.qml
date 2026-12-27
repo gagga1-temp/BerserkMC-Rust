@@ -258,7 +258,7 @@ Rectangle {
                                 }
                                 Text {
                                     anchors.verticalCenter: parent.verticalCenter
-                                    text: model.label
+                                    text: qsTr(model.label)
                                     color: index === page.tabIndex ? Theme.accentStrong : Theme.textPrimary
                                     font.family: Theme.fontBody
                                     font.pointSize: 11
@@ -307,7 +307,7 @@ Rectangle {
                         spacing: 4
 
                         Text {
-                            text: tabs.get(page.tabIndex).label
+                            text: qsTr(tabs.get(page.tabIndex).label)
                             color: Theme.textPrimary
                             font.family: Theme.fontBody
                             font.pointSize: 18

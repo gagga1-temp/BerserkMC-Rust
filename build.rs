@@ -3,6 +3,7 @@ use std::{env,path::PathBuf,process::Command};
 fn main() {
     if env::var_os("CARGO_FEATURE_GUI").is_none(){return}
     println!("cargo:rerun-if-env-changed=QMAKE");
+    println!("cargo:rerun-if-changed=COPYING.md");
     println!("cargo:rerun-if-changed=qt");
     println!("cargo:rerun-if-changed=assets");
     println!("cargo:rerun-if-env-changed=BERSERK_RES");

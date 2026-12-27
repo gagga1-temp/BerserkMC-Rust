@@ -8,6 +8,8 @@ import "../components" as C
 
 ApplicationWindow {
     id: win
+    LayoutMirroring.enabled: App.language === "ar"
+    LayoutMirroring.childrenInherit: true
     objectName: "instanceEditor"
     width: 1020; height: 674
     minimumWidth: 860; minimumHeight: 610

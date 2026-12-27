@@ -1,0 +1,2732 @@
+{
+  "Calcul du temps restant…": [
+    "Estimating time…",
+    "Оценка времени…",
+    "جارٍ تقدير الوقت…"
+  ],
+  "Reste ≈ ": [
+    "Remaining ≈ ",
+    "Осталось ≈ ",
+    "المتبقي ≈ "
+  ],
+  " · %1 en attente": [
+    " · %1 queued",
+    " · В очереди: %1",
+    " · في الانتظار: %1"
+  ],
+  "Annuler": [
+    "Cancel",
+    "Отмена",
+    "إلغاء"
+  ],
+  "Arrêter": [
+    "Stop",
+    "Остановить",
+    "إيقاف"
+  ],
+  "Jouer": [
+    "Play",
+    "Играть",
+    "العب"
+  ],
+  "JOUÉ": [
+    "PLAY TIME",
+    "В ИГРЕ",
+    "وقت اللعب"
+  ],
+  "MODS": [
+    "MODS",
+    "МОДЫ",
+    "التعديلات"
+  ],
+  "Mods": [
+    "Mods",
+    "Моды",
+    "التعديلات"
+  ],
+  "Mondes": [
+    "Worlds",
+    "Миры",
+    "العوالم"
+  ],
+  "Éditer": [
+    "Edit",
+    "Изменить",
+    "تعديل"
+  ],
+  "Dossier": [
+    "Folder",
+    "Папка",
+    "المجلد"
+  ],
+  "Replier": [
+    "Collapse",
+    "Свернуть",
+    "طي"
+  ],
+  "Plus d'actions": [
+    "More actions",
+    "Ещё",
+    "إجراءات أخرى"
+  ],
+  "Screenshots": [
+    "Screenshots",
+    "Снимки",
+    "لقطات الشاشة"
+  ],
+  "Notes": [
+    "Notes",
+    "Заметки",
+    "ملاحظات"
+  ],
+  "Dupliquer": [
+    "Duplicate",
+    "Создать копию",
+    "نسخ"
+  ],
+  "Exporter": [
+    "Export",
+    "Экспорт",
+    "تصدير"
+  ],
+  "Renommer": [
+    "Rename",
+    "Переименовать",
+    "إعادة التسمية"
+  ],
+  "Supprimer": [
+    "Delete",
+    "Удалить",
+    "حذف"
+  ],
+  "Aucun profil": [
+    "No profile",
+    "Нет профиля",
+    "لا يوجد ملف شخصي"
+  ],
+  "Entrez un pseudo": [
+    "Enter a username",
+    "Введите ник",
+    "أدخل اسم اللاعب"
+  ],
+  "Ce pseudo existe déjà": [
+    "Username already taken",
+    "Ник уже занят",
+    "الاسم مستخدم"
+  ],
+  "Vos profils": [
+    "Your profiles",
+    "Ваши профили",
+    "ملفاتك الشخصية"
+  ],
+  "Créer un profil hors-ligne": [
+    "Create offline profile",
+    "Создать локальный профиль",
+    "إنشاء ملف محلي"
+  ],
+  "Pseudo": [
+    "Username",
+    "Ник",
+    "اسم اللاعب"
+  ],
+  "Créer": [
+    "Create",
+    "Создать",
+    "إنشاء"
+  ],
+  "SKIN": [
+    "SKIN",
+    "СКИН",
+    "المظهر"
+  ],
+  "Classique": [
+    "Classic",
+    "Классический",
+    "كلاسيكي"
+  ],
+  "Slim": [
+    "Slim",
+    "Тонкие руки",
+    "نحيف"
+  ],
+  "Aucun": [
+    "None",
+    "Нет",
+    "بدون"
+  ],
+  "Nouvelle instance": [
+    "New instance",
+    "Новая сборка",
+    "نسخة جديدة"
+  ],
+  "Skins": [
+    "Skins",
+    "Скины",
+    "المظاهر"
+  ],
+  "Dossiers": [
+    "Folders",
+    "Папки",
+    "المجلدات"
+  ],
+  "Réglages": [
+    "Settings",
+    "Настройки",
+    "الإعدادات"
+  ],
+  "Connexion à Microsoft…": [
+    "Connecting to Microsoft…",
+    "Вход в Microsoft…",
+    "جارٍ الاتصال بـ Microsoft…"
+  ],
+  "Renommer le compte": [
+    "Rename account",
+    "Переименовать аккаунт",
+    "تغيير اسم الحساب"
+  ],
+  "Ajouter un compte hors-ligne": [
+    "Add offline account",
+    "Добавить локальный аккаунт",
+    "إضافة حساب محلي"
+  ],
+  "Choisis un pseudo. Pas besoin de compte Microsoft.": [
+    "Choose a username. No Microsoft account needed.",
+    "Выберите ник. Аккаунт Microsoft не нужен.",
+    "اختر اسمًا. لا يلزم حساب Microsoft."
+  ],
+  "PSEUDO EN JEU": [
+    "PLAYER NAME",
+    "НИК В ИГРЕ",
+    "اسم اللاعب"
+  ],
+  "3 à 16 caractères — lettres, chiffres, underscore": [
+    "3–16 letters, digits or underscores",
+    "3–16 букв, цифр или знаков подчёркивания",
+    "من 3 إلى 16 حرفًا أو رقمًا أو شرطة سفلية"
+  ],
+  "Encore %1 caractère(s)…": [
+    "%1 more character(s)…",
+    "Осталось символов: %1…",
+    "الأحرف المتبقية: %1…"
+  ],
+  "✓ Nom valide": [
+    "✓ Valid name",
+    "✓ Ник подходит",
+    "✓ الاسم صالح"
+  ],
+  "Ajouter un compte Microsoft": [
+    "Add Microsoft account",
+    "Добавить аккаунт Microsoft",
+    "إضافة حساب Microsoft"
+  ],
+  "Scanne le QR code avec ton téléphone (ou ouvre le lien), puis valide le code affiché sur l'écran.": [
+    "Scan the QR code or open the link, then confirm the code on screen.",
+    "Отсканируйте QR-код или откройте ссылку и подтвердите код на экране.",
+    "امسح رمز QR أو افتح الرابط ثم أكّد الرمز المعروض."
+  ],
+  "CODE À ENTRER": [
+    "ENTER CODE",
+    "ВВЕДИТЕ КОД",
+    "أدخل الرمز"
+  ],
+  "Expire dans %1 s": [
+    "Expires in %1 s",
+    "Истекает через %1 с",
+    "ينتهي خلال %1 ث"
+  ],
+  "Code expiré — demande-en un nouveau": [
+    "Code expired. Request a new one.",
+    "Срок кода истёк. Запросите новый.",
+    "انتهت صلاحية الرمز. اطلب رمزًا جديدًا."
+  ],
+  "Ouvrir le lien": [
+    "Open link",
+    "Открыть ссылку",
+    "فتح الرابط"
+  ],
+  "Copier": [
+    "Copy",
+    "Копировать",
+    "نسخ"
+  ],
+  "En attente de validation sur ton appareil…": [
+    "Waiting for confirmation on your device…",
+    "Ожидание подтверждения на устройстве…",
+    "بانتظار التأكيد على جهازك…"
+  ],
+  "Réessayer": [
+    "Retry",
+    "Повторить",
+    "إعادة المحاولة"
+  ],
+  "Arrive prochainement !\n(Si Microsoft m'accepte)": [
+    "Coming soon!\n(If Microsoft approves me)",
+    "Скоро!\n(Если Microsoft одобрит заявку)",
+    "قريبًا!\n(إذا وافقت Microsoft)"
+  ],
+  "Comptes": [
+    "Accounts",
+    "Аккаунты",
+    "الحسابات"
+  ],
+  "%1 compte(s) — gère tes profils en jeu": [
+    "%1 account(s) — manage player profiles",
+    "Аккаунтов: %1 — управление профилями",
+    "الحسابات: %1 — إدارة ملفات اللاعبين"
+  ],
+  "Ajoute ton premier compte": [
+    "Add your first account",
+    "Добавьте первый аккаунт",
+    "أضف حسابك الأول"
+  ],
+  "TES COMPTES · %1": [
+    "YOUR ACCOUNTS · %1",
+    "ВАШИ АККАУНТЫ · %1",
+    "حساباتك · %1"
+  ],
+  "Aucun compte": [
+    "No accounts",
+    "Нет аккаунтов",
+    "لا توجد حسابات"
+  ],
+  "Ajoute-en un avec les boutons ci-dessous.": [
+    "Use the buttons below to add one.",
+    "Добавьте аккаунт кнопками ниже.",
+    "استخدم الأزرار أدناه لإضافة حساب."
+  ],
+  "Ajouter compte hors-ligne": [
+    "Add offline account",
+    "Добавить локальный аккаунт",
+    "إضافة حساب محلي"
+  ],
+  "Connecter un compte en ligne": [
+    "Connect an online account",
+    "Войти в сетевой аккаунт",
+    "ربط حساب عبر الإنترنت"
+  ],
+  "COMPTE %1": [
+    "ACCOUNT %1",
+    "АККАУНТ %1",
+    "الحساب %1"
+  ],
+  "· Aucun token Mojang requis": [
+    "· No Mojang token needed",
+    "· Токен Mojang не нужен",
+    "· لا يلزم رمز Mojang"
+  ],
+  "· Sessions Mojang valides": [
+    "· Valid Mojang sessions",
+    "· Сессии Mojang действительны",
+    "· جلسات Mojang صالحة"
+  ],
+  "IDENTIFIANTS EN JEU": [
+    "PLAYER ID",
+    "ДАННЫЕ ИГРОКА",
+    "معرّفات اللاعب"
+  ],
+  "À SAVOIR": [
+    "GOOD TO KNOW",
+    "ВАЖНО",
+    "معلومات مهمة"
+  ],
+  "Ce compte ne fonctionne pas sur les serveurs publics (online-mode=true) comme Hypixel. Il marche en solo, en LAN, et sur les serveurs avec l'authentification désactivée.": [
+    "Works in single player, on LAN and on servers without authentication. Online-mode servers such as Hypixel require authentication.",
+    "Доступны одиночная игра, локальная сеть и серверы без авторизации. На серверах с проверкой аккаунта, например Hypixel, этот профиль не работает.",
+    "يعمل في اللعب الفردي والشبكة المحلية والخوادم دون مصادقة. لا يعمل على خوادم تتطلب تسجيل الدخول مثل Hypixel."
+  ],
+  "ACTIONS": [
+    "ACTIONS",
+    "ДЕЙСТВИЯ",
+    "الإجراءات"
+  ],
+  "Rafraîchir": [
+    "Refresh",
+    "Обновить",
+    "تحديث"
+  ],
+  "Éditer · ": [
+    "Edit · ",
+    "Изменить · ",
+    "تعديل · "
+  ],
+  "Version": [
+    "Version",
+    "Версия",
+    "الإصدار"
+  ],
+  "Mods principaux": [
+    "Core mods",
+    "Основные моды",
+    "التعديلات الأساسية"
+  ],
+  "Textures": [
+    "Textures",
+    "Текстуры",
+    "الأنسجة"
+  ],
+  "Ressources": [
+    "Resources",
+    "Ресурсы",
+    "الموارد"
+  ],
+  "Shaders": [
+    "Shaders",
+    "Шейдеры",
+    "المظللات"
+  ],
+  "Serveurs": [
+    "Servers",
+    "Серверы",
+    "الخوادم"
+  ],
+  "Captures": [
+    "Screenshots",
+    "Снимки",
+    "لقطات الشاشة"
+  ],
+  "Journal du jeu": [
+    "Game log",
+    "Журнал игры",
+    "سجل اللعبة"
+  ],
+  "Autres journaux": [
+    "Other logs",
+    "Другие журналы",
+    "سجلات أخرى"
+  ],
+  "Fermer l’aperçu": [
+    "Close preview",
+    "Закрыть просмотр",
+    "إغلاق المعاينة"
+  ],
+  "Retire d’abord le chargeur pour changer de version Minecraft.": [
+    "Remove the loader before changing Minecraft versions.",
+    "Перед сменой версии Minecraft удалите загрузчик.",
+    "أزل محمّل التعديلات قبل تغيير إصدار Minecraft."
+  ],
+  "Chargement…": [
+    "Loading…",
+    "Загрузка…",
+    "جارٍ التحميل…"
+  ],
+  "%1 versions disponibles": [
+    "%1 versions available",
+    "Доступно версий: %1",
+    "الإصدارات المتاحة: %1"
+  ],
+  "Aucune version compatible": [
+    "No compatible versions",
+    "Нет совместимых версий",
+    "لا توجد إصدارات متوافقة"
+  ],
+  "ÉDITER L’INSTANCE": [
+    "EDIT INSTANCE",
+    "НАСТРОЙКА СБОРКИ",
+    "تعديل النسخة"
+  ],
+  "Retour": [
+    "Back",
+    "Назад",
+    "رجوع"
+  ],
+  "En cours": [
+    "Running",
+    "Запущено",
+    "قيد التشغيل"
+  ],
+  "Rechercher…": [
+    "Search…",
+    "Поиск…",
+    "بحث…"
+  ],
+  "Ajouter": [
+    "Add",
+    "Добавить",
+    "إضافة"
+  ],
+  "Actualiser": [
+    "Refresh",
+    "Обновить",
+    "تحديث"
+  ],
+  "COMPOSANTS": [
+    "COMPONENTS",
+    "КОМПОНЕНТЫ",
+    "المكونات"
+  ],
+  "NOM": [
+    "NAME",
+    "НАЗВАНИЕ",
+    "الاسم"
+  ],
+  "VERSION": [
+    "VERSION",
+    "ВЕРСИЯ",
+    "الإصدار"
+  ],
+  "ADRESSE": [
+    "ADDRESS",
+    "АДРЕС",
+    "العنوان"
+  ],
+  "MODIFIÉ LE": [
+    "MODIFIED",
+    "ИЗМЕНЕНО",
+    "آخر تعديل"
+  ],
+  "Aucun élément": [
+    "No items",
+    "Нет элементов",
+    "لا توجد عناصر"
+  ],
+  "Changer la version": [
+    "Change version",
+    "Сменить версию",
+    "تغيير الإصدار"
+  ],
+  "Monter": [
+    "Move up",
+    "Вверх",
+    "لأعلى"
+  ],
+  "Descendre": [
+    "Move down",
+    "Вниз",
+    "لأسفل"
+  ],
+  "Retirer": [
+    "Remove",
+    "Убрать",
+    "إزالة"
+  ],
+  "CHARGEURS": [
+    "LOADERS",
+    "ЗАГРУЗЧИКИ",
+    "المحمّلات"
+  ],
+  "Installer des mods": [
+    "Install mods",
+    "Установить моды",
+    "تثبيت التعديلات"
+  ],
+  "Bibliothèques": [
+    "Libraries",
+    "Библиотеки",
+    "المكتبات"
+  ],
+  "Tout télécharger": [
+    "Download all",
+    "Скачать всё",
+    "تنزيل الكل"
+  ],
+  "Enregistrer": [
+    "Save",
+    "Сохранить",
+    "حفظ"
+  ],
+  "Notes enregistrées.": [
+    "Notes saved.",
+    "Заметки сохранены.",
+    "تم حفظ الملاحظات."
+  ],
+  "NOM DE L’INSTANCE": [
+    "INSTANCE NAME",
+    "НАЗВАНИЕ СБОРКИ",
+    "اسم النسخة"
+  ],
+  "JAVA DE L’INSTANCE": [
+    "INSTANCE JAVA",
+    "JAVA ДЛЯ СБОРКИ",
+    "جافا للنسخة"
+  ],
+  "Automatique": [
+    "Automatic",
+    "Автоматически",
+    "تلقائي"
+  ],
+  "Parcourir…": [
+    "Browse…",
+    "Обзор…",
+    "تصفح…"
+  ],
+  "Le chemin Java des réglages généraux reste prioritaire s’il est renseigné.": [
+    "The global Java path takes priority if set.",
+    "Общий путь к Java имеет приоритет, если он задан.",
+    "لمسار جافا العام الأولوية إن حُدّد."
+  ],
+  "MÉMOIRE MAXIMALE (MO)": [
+    "MAX MEMORY (MB)",
+    "ЛИМИТ ПАМЯТИ (МБ)",
+    "أقصى ذاكرة (ميغابايت)"
+  ],
+  "Utiliser les réglages généraux": [
+    "Use global settings",
+    "Общие настройки",
+    "استخدام الإعدادات العامة"
+  ],
+  "Réglages enregistrés.": [
+    "Settings saved.",
+    "Настройки сохранены.",
+    "تم حفظ الإعدادات."
+  ],
+  "Ouvrir instance.cfg": [
+    "Open instance.cfg",
+    "Открыть instance.cfg",
+    "فتح instance.cfg"
+  ],
+  "Version de ": [
+    "Version of ",
+    "Версия ",
+    "إصدار "
+  ],
+  "Filtrer les versions…": [
+    "Filter versions…",
+    "Фильтр версий…",
+    "تصفية الإصدارات…"
+  ],
+  "Appliquer": [
+    "Apply",
+    "Применить",
+    "تطبيق"
+  ],
+  "Retirer %1 de cette instance ?": [
+    "Remove %1 from this instance?",
+    "Убрать %1 из сборки?",
+    "إزالة %1 من النسخة؟"
+  ],
+  "Renommer l’instance": [
+    "Rename instance",
+    "Переименовать сборку",
+    "إعادة تسمية النسخة"
+  ],
+  "à l'instant": [
+    "just now",
+    "только что",
+    "الآن"
+  ],
+  "il y a %1 min": [
+    "%1 min ago",
+    "%1 мин назад",
+    "منذ %1 د"
+  ],
+  "il y a %1 h": [
+    "%1 h ago",
+    "%1 ч назад",
+    "منذ %1 س"
+  ],
+  "il y a %1 j": [
+    "%1 d ago",
+    "%1 дн. назад",
+    "منذ %1 يوم"
+  ],
+  "il y a %1 mois": [
+    "%1 mo ago",
+    "%1 мес. назад",
+    "منذ %1 شهر"
+  ],
+  "il y a %1 ans": [
+    "%1 y ago",
+    "%1 г. назад",
+    "منذ %1 سنة"
+  ],
+  "BIBLIOTHÈQUE · %1 INSTANCES": [
+    "LIBRARY · %1 INSTANCES",
+    "БИБЛИОТЕКА · СБОРОК: %1",
+    "المكتبة · عدد النسخ: %1"
+  ],
+  "Aucun résultat pour « %1 »": [
+    "No results for “%1”",
+    "По запросу «%1» ничего не найдено",
+    "لا نتائج لـ «%1»"
+  ],
+  "Aucune instance pour l'instant": [
+    "No instances yet",
+    "Сборок пока нет",
+    "لا توجد نسخ بعد"
+  ],
+  "Crée ta première instance pour commencer à jouer.": [
+    "Create your first instance to start playing.",
+    "Создайте первую сборку для игры.",
+    "أنشئ نسختك الأولى لبدء اللعب."
+  ],
+  "Créer une instance": [
+    "Create instance",
+    "Создать сборку",
+    "إنشاء نسخة"
+  ],
+  "Aucune sélection": [
+    "Nothing selected",
+    "Ничего не выбрано",
+    "لم يتم تحديد شيء"
+  ],
+  "Aucune version disponible (métadonnées Minecraft non chargées).": [
+    "No versions available. Minecraft metadata not loaded.",
+    "Нет версий. Данные Minecraft не загружены.",
+    "لا إصدارات متاحة. لم تُحمّل بيانات Minecraft."
+  ],
+  "Parcourir les modpacks et les mods": [
+    "Browse modpacks and mods",
+    "Поиск сборок и модов",
+    "تصفح الحزم والتعديلات"
+  ],
+  "Chargement du manifest…": [
+    "Loading manifest…",
+    "Загрузка списка…",
+    "تحميل قائمة الإصدارات…"
+  ],
+  "%1 versions compatibles avec %2": [
+    "%1 versions compatible with %2",
+    "Совместимых версий для %2: %1",
+    "الإصدارات المتوافقة مع %2: %1"
+  ],
+  "Bientôt disponible dans BerserkMC": [
+    "Coming soon to BerserkMC",
+    "Скоро в BerserkMC",
+    "قريبًا في BerserkMC"
+  ],
+  "Crée une instance vanilla ou avec un mod loader (Fabric / Forge / Quilt / NeoForge).": [
+    "Create a vanilla instance or use Fabric, Forge, Quilt or NeoForge.",
+    "Создайте чистую сборку или выберите Fabric, Forge, Quilt или NeoForge.",
+    "أنشئ نسخة أصلية أو استخدم Fabric أو Forge أو Quilt أو NeoForge."
+  ],
+  "Cette source n'est pas encore disponible dans BerserkMC.": [
+    "This source is not available yet.",
+    "Этот источник пока недоступен.",
+    "هذا المصدر غير متاح بعد."
+  ],
+  "NOM DE L'INSTANCE": [
+    "INSTANCE NAME",
+    "НАЗВАНИЕ СБОРКИ",
+    "اسم النسخة"
+  ],
+  "Ex. Ma survie": [
+    "e.g. Survival",
+    "Например, Выживание",
+    "مثال: عالم البقاء"
+  ],
+  "MOD LOADER": [
+    "MOD LOADER",
+    "ЗАГРУЗЧИК МОДОВ",
+    "محمّل التعديلات"
+  ],
+  "VERSION MINECRAFT": [
+    "MINECRAFT VERSION",
+    "ВЕРСИЯ MINECRAFT",
+    "إصدار Minecraft"
+  ],
+  "· chargement…": [
+    "· loading…",
+    "· загрузка…",
+    "· جارٍ التحميل…"
+  ],
+  "· %1 résultats": [
+    "· %1 results",
+    "· найдено: %1",
+    "· النتائج: %1"
+  ],
+  "Releases": [
+    "Releases",
+    "Релизы",
+    "مستقرة"
+  ],
+  "Snapshots": [
+    "Snapshots",
+    "Снимки",
+    "تجريبية"
+  ],
+  "Old": [
+    "Legacy",
+    "Старые",
+    "قديمة"
+  ],
+  "Tout": [
+    "All",
+    "Все",
+    "الكل"
+  ],
+  "Récupération de toutes les versions Minecraft…": [
+    "Fetching Minecraft versions…",
+    "Получение версий Minecraft…",
+    "جلب إصدارات Minecraft…"
+  ],
+  "(manifest officiel Mojang)": [
+    "(official Mojang manifest)",
+    "(официальный список Mojang)",
+    "(قائمة Mojang الرسمية)"
+  ],
+  "Créer l'instance": [
+    "Create instance",
+    "Создать сборку",
+    "إنشاء النسخة"
+  ],
+  "Importer un modpack (URL ou fichier .zip/.mrpack)": [
+    "Import modpack (URL or .zip/.mrpack file)",
+    "Импорт сборки (ссылка или файл .zip/.mrpack)",
+    "استيراد حزمة (رابط أو ملف ‎.zip/.mrpack)"
+  ],
+  "Colle un lien Modrinth/CurseForge ou choisis un fichier local.": [
+    "Paste a Modrinth/CurseForge link or select a local file.",
+    "Вставьте ссылку Modrinth/CurseForge или выберите файл.",
+    "ألصق رابط Modrinth أو CurseForge أو اختر ملفًا محليًا."
+  ],
+  "https://modrinth.com/modpack/... ou chemin local": [
+    "Modrinth URL or local path",
+    "Ссылка Modrinth или путь к файлу",
+    "رابط Modrinth أو مسار محلي"
+  ],
+  "Parcourir": [
+    "Browse",
+    "Обзор",
+    "تصفح"
+  ],
+  "Importer": [
+    "Import",
+    "Импорт",
+    "استيراد"
+  ],
+  "Impossible de démarrer la recherche.": [
+    "Could not start search.",
+    "Не удалось начать поиск.",
+    "تعذّر بدء البحث."
+  ],
+  "Modpacks": [
+    "Modpacks",
+    "Сборки",
+    "حزم التعديلات"
+  ],
+  "Téléchargements": [
+    "Downloads",
+    "Загрузки",
+    "التنزيلات"
+  ],
+  "Mis à jour": [
+    "Updated",
+    "Обновлено",
+    "آخر تحديث"
+  ],
+  "Nom (A–Z)": [
+    "Name (A–Z)",
+    "Название (А–Я)",
+    "الاسم (أ–ي)"
+  ],
+  "Pertinence": [
+    "Relevance",
+    "Релевантность",
+    "الصلة"
+  ],
+  "Installer": [
+    "Install",
+    "Установить",
+    "تثبيت"
+  ],
+  "Par %1": [
+    "By %1",
+    "Автор: %1",
+    "بواسطة %1"
+  ],
+  "%1 téléchargements   ·   Mis à jour le %2   ·   Minecraft %3": [
+    "%1 downloads · Updated %2 · Minecraft %3",
+    "Загрузок: %1 · Обновлено %2 · Minecraft %3",
+    "التنزيلات: %1 · آخر تحديث %2 · Minecraft %3"
+  ],
+  "Recherche en cours…": [
+    "Searching…",
+    "Поиск…",
+    "جارٍ البحث…"
+  ],
+  "Aucun projet trouvé.": [
+    "No projects found.",
+    "Проекты не найдены.",
+    "لم يتم العثور على مشاريع."
+  ],
+  "Données de Modpack Index": [
+    "Data from Modpack Index",
+    "Данные Modpack Index",
+    "البيانات من Modpack Index"
+  ],
+  "Précédent": [
+    "Previous",
+    "Назад",
+    "السابق"
+  ],
+  "Suivant": [
+    "Next",
+    "Далее",
+    "التالي"
+  ],
+  "Créer une nouvelle instance avec ce modpack et ses fichiers requis ?": [
+    "Create an instance with this modpack and its required files?",
+    "Создать сборку с этим пакетом и нужными файлами?",
+    "إنشاء نسخة بهذه الحزمة وملفاتها المطلوبة؟"
+  ],
+  "Choisis l’instance qui recevra le mod et ses dépendances requises.": [
+    "Choose an instance for the mod and its dependencies.",
+    "Выберите сборку для мода и его зависимостей.",
+    "اختر نسخة لتثبيت التعديل ومتطلباته."
+  ],
+  "Crée d’abord une instance Fabric, Forge, NeoForge ou Quilt dans Vanilla.": [
+    "First create a Fabric, Forge, NeoForge or Quilt instance under Vanilla.",
+    "Сначала создайте сборку Fabric, Forge, NeoForge или Quilt в разделе Vanilla.",
+    "أنشئ أولًا نسخة Fabric أو Forge أو NeoForge أو Quilt ضمن Vanilla."
+  ],
+  "Java, apparence, comportement": [
+    "Java, appearance, behavior",
+    "Java, оформление, поведение",
+    "جافا والمظهر والسلوك"
+  ],
+  "Configure le runtime utilisé pour lancer Minecraft.": [
+    "Configure Java for Minecraft.",
+    "Настройте Java для Minecraft.",
+    "إعداد جافا لتشغيل Minecraft."
+  ],
+  "Chemin du JDK": [
+    "JDK path",
+    "Путь к JDK",
+    "مسار JDK"
+  ],
+  "Vide = sélection et installation automatiques.": [
+    "Leave blank for automatic selection and installation.",
+    "Оставьте пустым для автоматического выбора и установки.",
+    "اتركه فارغًا للاختيار والتثبيت تلقائيًا."
+  ],
+  "RAM maximale": [
+    "Maximum RAM",
+    "Лимит ОЗУ",
+    "أقصى ذاكرة"
+  ],
+  "Mémoire allouée à Minecraft": [
+    "Memory allocated to Minecraft",
+    "Память для Minecraft",
+    "الذاكرة المخصصة لـ Minecraft"
+  ],
+  "Installation automatique": [
+    "Automatic installation",
+    "Автоустановка",
+    "التثبيت التلقائي"
+  ],
+  "Installe Adoptium Temurin dans le dossier Java géré par le lanceur.": [
+    "Install Adoptium Temurin in the launcher’s Java folder.",
+    "Установка Adoptium Temurin в папку Java лаунчера.",
+    "تثبيت Adoptium Temurin في مجلد جافا الخاص بالمشغّل."
+  ],
+  "Installé · ": [
+    "Installed · ",
+    "Установлено · ",
+    "مثبّت · "
+  ],
+  "Réinstaller": [
+    "Reinstall",
+    "Переустановить",
+    "إعادة التثبيت"
+  ],
+  "APPARENCE": [
+    "APPEARANCE",
+    "ОФОРМЛЕНИЕ",
+    "المظهر"
+  ],
+  "Thème global et accent.": [
+    "Theme and accent color.",
+    "Тема и цвет акцента.",
+    "السمة واللون المميز."
+  ],
+  "Couleur d'accent": [
+    "Accent color",
+    "Цвет акцента",
+    "اللون المميز"
+  ],
+  "Boutons, focus, sélections": [
+    "Buttons, focus and selections",
+    "Кнопки, фокус и выделение",
+    "الأزرار والتركيز والتحديد"
+  ],
+  "Animations": [
+    "Animations",
+    "Анимации",
+    "الحركات"
+  ],
+  "Désactiver pour des machines plus lentes": [
+    "Disable on slower computers",
+    "Отключите на слабых ПК",
+    "عطّلها للأجهزة البطيئة"
+  ],
+  "COMPORTEMENT": [
+    "BEHAVIOR",
+    "ПОВЕДЕНИЕ",
+    "السلوك"
+  ],
+  "Lancement et fenêtre du jeu.": [
+    "Launch and game window.",
+    "Запуск и окно игры.",
+    "التشغيل ونافذة اللعبة."
+  ],
+  "Fermer le launcher au lancement de Minecraft": [
+    "Close launcher when Minecraft starts",
+    "Закрыть лаунчер при запуске игры",
+    "إغلاق المشغّل عند بدء اللعبة"
+  ],
+  "Économise la RAM pendant que tu joues": [
+    "Save memory while playing",
+    "Экономия памяти во время игры",
+    "توفير الذاكرة أثناء اللعب"
+  ],
+  "Afficher la console au démarrage": [
+    "Show console on startup",
+    "Показывать консоль при запуске",
+    "عرض وحدة التحكم عند التشغيل"
+  ],
+  "Pour debug les crashes": [
+    "For troubleshooting crashes",
+    "Для диагностики сбоев",
+    "لتشخيص الأعطال"
+  ],
+  "Taille de la fenêtre Minecraft": [
+    "Minecraft window size",
+    "Размер окна Minecraft",
+    "حجم نافذة Minecraft"
+  ],
+  "Définit la résolution de départ du jeu": [
+    "Initial game resolution",
+    "Начальное разрешение игры",
+    "دقة اللعبة عند التشغيل"
+  ],
+  "Plein écran": [
+    "Full screen",
+    "Во весь экран",
+    "ملء الشاشة"
+  ],
+  "DEBUG": [
+    "DEBUG",
+    "ОТЛАДКА",
+    "تصحيح الأخطاء"
+  ],
+  "Options de test — à laisser désactivées en usage normal.": [
+    "Leave test options off for normal use.",
+    "Оставьте выключенными при обычной работе.",
+    "اترك خيارات الاختبار معطلة للاستخدام العادي."
+  ],
+  "Afficher la fenêtre du nom de joueur hors ligne": [
+    "Prompt for offline player name",
+    "Запрашивать ник для автономной игры",
+    "طلب اسم اللاعب المحلي"
+  ],
+  "Si décoché, le lancement hors ligne utilise directement le dernier nom mémorisé.": [
+    "Otherwise the last saved username is used.",
+    "Иначе используется последний сохранённый ник.",
+    "وإلا سيُستخدم آخر اسم محفوظ."
+  ],
+  "Tester la fenêtre maintenant": [
+    "Test dialog now",
+    "Проверить окно",
+    "اختبار النافذة الآن"
+  ],
+  "Ouvre immédiatement la fenêtre de saisie du nom hors ligne": [
+    "Open the offline username prompt",
+    "Открыть окно ввода ника",
+    "فتح نافذة إدخال اسم اللاعب المحلي"
+  ],
+  "Ouvrir": [
+    "Open",
+    "Открыть",
+    "فتح"
+  ],
+  "À PROPOS": [
+    "ABOUT",
+    "О ПРОГРАММЕ",
+    "حول"
+  ],
+  "Voir le changelog": [
+    "View changelog",
+    "История версий",
+    "سجل التغييرات"
+  ],
+  "Mises à jour": [
+    "Updates",
+    "Обновления",
+    "التحديثات"
+  ],
+  "Télécharge et installe la dernière version depuis GitHub": [
+    "Download and install the latest release from GitHub",
+    "Загрузка и установка последней версии с GitHub",
+    "تنزيل أحدث إصدار من GitHub وتثبيته"
+  ],
+  "Vérifier les mises à jour": [
+    "Check for updates",
+    "Проверить обновления",
+    "التحقق من التحديثات"
+  ],
+  "Dossier de données": [
+    "Data folder",
+    "Папка данных",
+    "مجلد البيانات"
+  ],
+  "%1 skin(s) — personnalise l'apparence de tes comptes": [
+    "%1 skin(s) — customize your accounts",
+    "Скинов: %1 — настройте внешний вид",
+    "المظاهر: %1 — خصص مظهر حساباتك"
+  ],
+  "Importer un skin": [
+    "Import skin",
+    "Импорт скина",
+    "استيراد مظهر"
+  ],
+  "Ouvrir le dossier": [
+    "Open folder",
+    "Открыть папку",
+    "فتح المجلد"
+  ],
+  "PNG 64×64 ou 64×32": [
+    "PNG 64×64 or 64×32",
+    "PNG 64×64 или 64×32",
+    "PNG 64×64 أو 64×32"
+  ],
+  "SYSTÈME": [
+    "SYSTEM",
+    "СИСТЕМНЫЙ",
+    "النظام"
+  ],
+  "Aucun skin sélectionné": [
+    "No skin selected",
+    "Скин не выбран",
+    "لم يتم اختيار مظهر"
+  ],
+  "MODÈLE": [
+    "MODEL",
+    "МОДЕЛЬ",
+    "النموذج"
+  ],
+  "APPLIQUER À UN COMPTE": [
+    "APPLY TO ACCOUNT",
+    "ПРИМЕНИТЬ К АККАУНТУ",
+    "تطبيق على حساب"
+  ],
+  "Aucun compte. Crée un profil hors-ligne dans « Comptes ».": [
+    "No account. Create an offline profile in Accounts.",
+    "Создайте локальный профиль в разделе «Аккаунты».",
+    "أنشئ ملفًا محليًا ضمن الحسابات."
+  ],
+  "Hors ligne, relance le jeu la première fois puis utilise F3 + T. Le skin reste local et les bras dépendent du profil. Sur Microsoft, le profil officiel sera modifié.": [
+    "Offline: restart the game once, then press F3 + T. The skin is local and arm width depends on the profile. Microsoft accounts update the official profile.",
+    "Локально: перезапустите игру один раз и нажмите F3 + T. Скин локальный, руки зависят от профиля. Для Microsoft изменится официальный профиль.",
+    "محليًا، أعد تشغيل اللعبة مرة ثم اضغط F3 + T. المظهر محلي وعرض الذراعين حسب الملف. لحساب Microsoft سيُحدّث الملف الرسمي."
+  ],
+  "Supprimer ce skin": [
+    "Delete skin",
+    "Удалить скин",
+    "حذف المظهر"
+  ],
+  "Les skins système ne peuvent pas être supprimés.": [
+    "System skins cannot be deleted.",
+    "Системные скины нельзя удалить.",
+    "لا يمكن حذف مظاهر النظام."
+  ],
+  "Configuration rapide": [
+    "Quick setup",
+    "Быстрая настройка",
+    "الإعداد السريع"
+  ],
+  "Étape 1/2 — Pseudo et apparence": [
+    "Step 1/2 — Name and appearance",
+    "Шаг 1/2 — Ник и внешний вид",
+    "الخطوة 1/2 — الاسم والمظهر"
+  ],
+  "Étape 2/2 — Mémoire vive": [
+    "Step 2/2 — Memory",
+    "Шаг 2/2 — Память",
+    "الخطوة 2/2 — الذاكرة"
+  ],
+  "3 à 16 caractères": [
+    "3–16 characters",
+    "3–16 символов",
+    "من 3 إلى 16 حرفًا"
+  ],
+  "Encore %1…": [
+    "%1 more…",
+    "Ещё %1…",
+    "تبقى %1…"
+  ],
+  "✓ OK": [
+    "✓ OK",
+    "✓ Готово",
+    "✓ صحيح"
+  ],
+  "ALLOCATION RAM": [
+    "RAM ALLOCATION",
+    "ВЫДЕЛЕНИЕ ОЗУ",
+    "تخصيص الذاكرة"
+  ],
+  "Recommandé : 4096 Mo": [
+    "Recommended: 4096 MB",
+    "Рекомендуется: 4096 МБ",
+    "الموصى به: 4096 ميغابايت"
+  ],
+  "Pour la majorité des instances, 4–6 Go suffisent. Plus n'est pas forcément mieux.": [
+    "4–6 GB is enough for most instances. More is not always better.",
+    "Большинству сборок хватает 4–6 ГБ. Больше не всегда лучше.",
+    "تكفي 4–6 غيغابايت لمعظم النسخ. المزيد ليس أفضل دائمًا."
+  ],
+  "Terminer": [
+    "Finish",
+    "Готово",
+    "إنهاء"
+  ],
+  "Langue": [
+    "Language",
+    "Язык",
+    "اللغة"
+  ],
+  "Licences": [
+    "Licenses",
+    "Лицензии",
+    "التراخيص"
+  ],
+  "Toutes catégories": [
+    "All categories",
+    "Все категории",
+    "كل الفئات"
+  ],
+  "BIBLIOTHÈQUE": [
+    "LIBRARY",
+    "БИБЛИОТЕКА",
+    "المكتبة"
+  ],
+  "RÉGLAGES": [
+    "SETTINGS",
+    "НАСТРОЙКИ",
+    "الإعدادات"
+  ],
+  "NOUVELLE INSTANCE": [
+    "NEW INSTANCE",
+    "НОВАЯ СБОРКА",
+    "نسخة جديدة"
+  ],
+  "COMPTES": [
+    "ACCOUNTS",
+    "АККАУНТЫ",
+    "الحسابات"
+  ],
+  "SKINS": [
+    "SKINS",
+    "СКИНЫ",
+    "المظاهر"
+  ],
+  "BIENVENUE": [
+    "WELCOME",
+    "ДОБРО ПОЖАЛОВАТЬ",
+    "مرحبًا"
+  ],
+  "Produit Minecraft non officiel. Ni approuvé par Mojang ou Microsoft, ni associé à ces sociétés. Éditeur indépendant : gagga1-temp · berserkmc@outlook.fr Mode hors ligne sans vérification d’achat, réservé aux détenteurs du jeu.": [
+    "Unofficial Minecraft product. Not approved by or associated with Mojang or Microsoft. Independent publisher: gagga1-temp · berserkmc@outlook.fr · Offline mode does not verify ownership and is for game owners only.",
+    "Неофициальный продукт Minecraft. Не одобрен Mojang или Microsoft и не связан с ними. Издатель: gagga1-temp · berserkmc@outlook.fr · Автономный режим доступен только владельцам игры, покупка не проверяется.",
+    "منتج Minecraft غير رسمي، لا تعتمده Mojang أو Microsoft ولا يرتبط بهما. الناشر المستقل: gagga1-temp · berserkmc@outlook.fr · الوضع المحلي مخصص لمالكي اللعبة دون التحقق من الشراء."
+  ],
+  "Aventure et RPG": [
+    "Adventure & RPG",
+    "Приключения и RPG",
+    "المغامرات وتقمص الأدوار"
+  ],
+  "Combat": [
+    "Combat",
+    "Бой",
+    "القتال"
+  ],
+  "Exploration": [
+    "Exploration",
+    "Исследование",
+    "الاستكشاف"
+  ],
+  "Expert": [
+    "Expert",
+    "Эксперт",
+    "خبير"
+  ],
+  "Hardcore": [
+    "Hardcore",
+    "Хардкор",
+    "صعب جدًا"
+  ],
+  "Léger": [
+    "Lightweight",
+    "Лёгкие",
+    "خفيفة"
+  ],
+  "Magie": [
+    "Magic",
+    "Магия",
+    "السحر"
+  ],
+  "Multijoueur": [
+    "Multiplayer",
+    "Сетевая игра",
+    "اللعب الجماعي"
+  ],
+  "Quêtes": [
+    "Quests",
+    "Задания",
+    "المهام"
+  ],
+  "Skyblock": [
+    "Skyblock",
+    "Скайблок",
+    "سكاي بلوك"
+  ],
+  "Technologie": [
+    "Technology",
+    "Технологии",
+    "التكنولوجيا"
+  ],
+  "Carte et infos": [
+    "Maps and info",
+    "Карты и информация",
+    "الخرائط والمعلومات"
+  ],
+  "Créatures": [
+    "Creatures",
+    "Существа",
+    "المخلوقات"
+  ],
+  "Décoration": [
+    "Decoration",
+    "Декор",
+    "الزينة"
+  ],
+  "Génération": [
+    "World generation",
+    "Генерация мира",
+    "توليد العالم"
+  ],
+  "Nourriture": [
+    "Food",
+    "Еда",
+    "الطعام"
+  ],
+  "Optimisation": [
+    "Optimization",
+    "Оптимизация",
+    "تحسين الأداء"
+  ],
+  "Stockage": [
+    "Storage",
+    "Хранение",
+    "التخزين"
+  ],
+  "Utilitaires": [
+    "Utilities",
+    "Утилиты",
+    "الأدوات"
+  ],
+  "Aventure": [
+    "Adventure",
+    "Приключения",
+    "المغامرات"
+  ],
+  "Défi": [
+    "Challenge",
+    "Испытания",
+    "التحديات"
+  ],
+  "Généraliste": [
+    "General",
+    "Универсальные",
+    "عامة"
+  ],
+  "Équipement": [
+    "Equipment",
+    "Снаряжение",
+    "المعدات"
+  ],
+  "Vert Berserk": [
+    "Berserk green",
+    "Зелёный Berserk",
+    "أخضر Berserk"
+  ],
+  "Bleu": [
+    "Blue",
+    "Синий",
+    "أزرق"
+  ],
+  "Violet": [
+    "Purple",
+    "Фиолетовый",
+    "بنفسجي"
+  ],
+  "Rouge": [
+    "Red",
+    "Красный",
+    "أحمر"
+  ],
+  "Orange": [
+    "Orange",
+    "Оранжевый",
+    "برتقالي"
+  ],
+  "Préparation…": [
+    "Preparing…",
+    "Подготовка…",
+    "جارٍ التحضير…"
+  ],
+  "Jeu en cours.": [
+    "Game running.",
+    "Игра запущена.",
+    "اللعبة قيد التشغيل."
+  ],
+  "Choisis l’exécutable Java": [
+    "Select Java executable",
+    "Выберите исполняемый файл Java",
+    "اختر ملف تشغيل جافا"
+  ],
+  "Compte « %1 » créé.": [
+    "Account “%1” created.",
+    "Аккаунт «%1» создан.",
+    "تم إنشاء الحساب «%1»."
+  ],
+  "Profil hors ligne": [
+    "Offline profile",
+    "Локальный профиль",
+    "ملف محلي"
+  ],
+  "Dossier des skins inaccessible.": [
+    "Cannot access skins folder.",
+    "Папка скинов недоступна.",
+    "تعذّر فتح مجلد المظاهر."
+  ],
+  "Skin PNG invalide : %1": [
+    "Invalid PNG skin: %1",
+    "Некорректный скин PNG: %1",
+    "ملف مظهر غير صالح: %1"
+  ],
+  "Impossible de copier le skin %1.": [
+    "Cannot copy skin %1.",
+    "Не удалось скопировать скин %1.",
+    "تعذّر نسخ المظهر %1."
+  ],
+  "Retire d’abord ce skin du profil Microsoft.": [
+    "Remove this skin from the Microsoft profile first.",
+    "Сначала уберите скин из профиля Microsoft.",
+    "أزل المظهر من ملف Microsoft أولًا."
+  ],
+  "Dossier inaccessible : %1": [
+    "Cannot access folder: %1",
+    "Папка недоступна: %1",
+    "المجلد غير متاح: %1"
+  ],
+  "Impossible de vérifier les mises à jour.": [
+    "Cannot check for updates.",
+    "Не удалось проверить обновления.",
+    "تعذّر التحقق من التحديثات."
+  ],
+  "Impossible de vérifier ou télécharger la mise à jour.": [
+    "Cannot check for or download the update.",
+    "Не удалось проверить или скачать обновление.",
+    "تعذّر التحقق من التحديث أو تنزيله."
+  ],
+  "BerserkMC %1 sera installé au prochain démarrage.": [
+    "BerserkMC %1 will install on next launch.",
+    "BerserkMC %1 будет установлен при следующем запуске.",
+    "سيُثبّت BerserkMC %1 عند التشغيل التالي."
+  ],
+  "BerserkMC est à jour.": [
+    "BerserkMC is up to date.",
+    "Установлена последняя версия BerserkMC.",
+    "لديك أحدث إصدار من BerserkMC."
+  ],
+  "Instance « %1 » créée.": [
+    "Instance “%1” created.",
+    "Сборка «%1» создана.",
+    "تم إنشاء النسخة «%1»."
+  ],
+  "Préparation de %1…": [
+    "Preparing %1…",
+    "Подготовка %1…",
+    "تحضير %1…"
+  ],
+  "Retirer l’instance": [
+    "Remove instance",
+    "Удалить сборку",
+    "إزالة النسخة"
+  ],
+  "Déplacer « %1 » dans le dossier archives ?": [
+    "Move “%1” to archives?",
+    "Переместить «%1» в архив?",
+    "نقل «%1» إلى الأرشيف؟"
+  ],
+  "Exporter l’instance": [
+    "Export instance",
+    "Экспорт сборки",
+    "تصدير النسخة"
+  ],
+  "Importer une instance": [
+    "Import instance",
+    "Импорт сборки",
+    "استيراد النسخة"
+  ],
+  "Installation déjà prévue.": [
+    "Installation already scheduled.",
+    "Установка уже запланирована.",
+    "التثبيت مجدول بالفعل."
+  ],
+  "Choisis un pseudo de 3 à 16 lettres, chiffres ou traits de soulignement.": [
+    "Use 3–16 letters, digits or underscores",
+    "Допустимо 3–16 букв, цифр или знаков подчёркивания",
+    "استخدم من 3 إلى 16 حرفًا أو رقمًا أو شرطة سفلية"
+  ],
+  "Réponse de connexion incomplète (%1)": [
+    "Incomplete login response (%1)",
+    "Неполный ответ авторизации (%1)",
+    "استجابة تسجيل الدخول ناقصة (%1)"
+  ],
+  "Lien Microsoft incorrect": [
+    "Invalid Microsoft link",
+    "Неверная ссылка Microsoft",
+    "رابط Microsoft غير صالح"
+  ],
+  "Code de connexion expiré": [
+    "Login code expired",
+    "Код входа истёк",
+    "انتهت صلاحية رمز الدخول"
+  ],
+  "Connexion Microsoft refusée ou expirée.": [
+    "Microsoft sign-in denied or expired",
+    "Вход Microsoft отклонён или истёк",
+    "رُفض تسجيل الدخول أو انتهت صلاحيته"
+  ],
+  "Vérification du compte Xbox…": [
+    "Checking Xbox account…",
+    "Проверка Xbox…",
+    "التحقق من حساب Xbox…"
+  ],
+  "Compte Xbox incohérent": [
+    "Xbox account mismatch",
+    "Несоответствие аккаунта Xbox",
+    "عدم تطابق حساب Xbox"
+  ],
+  "Chargement du profil Minecraft…": [
+    "Loading Minecraft profile…",
+    "Загрузка профиля Minecraft…",
+    "تحميل ملف Minecraft…"
+  ],
+  "Aucun profil Minecraft Java accessible pour ce compte": [
+    "No accessible Minecraft Java profile",
+    "Нет доступного профиля Minecraft Java",
+    "لا يوجد ملف Minecraft Java متاح"
+  ],
+  "Version Minecraft inconnue": [
+    "Unknown Minecraft version",
+    "Неизвестная версия Minecraft",
+    "إصدار Minecraft غير معروف"
+  ],
+  "Chargeur inconnu": [
+    "Unknown loader",
+    "Неизвестный загрузчик",
+    "محمّل غير معروف"
+  ],
+  "Version de chargeur absente": [
+    "Missing loader version",
+    "Нет версии загрузчика",
+    "إصدار المحمّل مفقود"
+  ],
+  "Profil %1 incompatible": [
+    "Incompatible profile: %1",
+    "Несовместимый профиль: %1",
+    "ملف غير متوافق: %1"
+  ],
+  "Index de chargeur incorrect": [
+    "Invalid loader index",
+    "Неверный индекс загрузчика",
+    "فهرس المحمّل غير صالح"
+  ],
+  "Empreinte du chargeur absente": [
+    "Missing loader checksum",
+    "Нет контрольной суммы загрузчика",
+    "بصمة المحمّل مفقودة"
+  ],
+  "Index invalide": [
+    "Invalid index",
+    "Неверный индекс",
+    "فهرس غير صالح"
+  ],
+  "Ce composant dépend de la version de Minecraft.": [
+    "This component depends on the Minecraft version.",
+    "Компонент зависит от версии Minecraft.",
+    "يعتمد المكون على إصدار Minecraft."
+  ],
+  "Composants absents": [
+    "Missing components",
+    "Нет компонентов",
+    "المكونات مفقودة"
+  ],
+  "Composant inconnu": [
+    "Unknown component",
+    "Неизвестный компонент",
+    "مكوّن غير معروف"
+  ],
+  "Retire d’abord le chargeur avant de changer de version Minecraft.": [
+    "Remove the loader before changing Minecraft versions.",
+    "Сначала удалите загрузчик.",
+    "أزل المحمّل قبل تغيير إصدار اللعبة."
+  ],
+  "Retire d’abord le chargeur actuel.": [
+    "Remove the current loader first.",
+    "Сначала удалите текущий загрузчик.",
+    "أزل المحمّل الحالي أولًا."
+  ],
+  "Composant invalide": [
+    "Invalid component",
+    "Неверный компонент",
+    "مكوّن غير صالح"
+  ],
+  "Composant absent": [
+    "Missing component",
+    "Нет компонента",
+    "المكوّن مفقود"
+  ],
+  "Désactive le chargeur actuel avant d’en activer un autre.": [
+    "Disable the current loader first.",
+    "Сначала отключите текущий загрузчик.",
+    "عطّل المحمّل الحالي أولًا."
+  ],
+  "Ce chargeur demande une autre version de Minecraft.": [
+    "This loader needs another Minecraft version.",
+    "Нужна другая версия Minecraft.",
+    "يتطلب المحمّل إصدارًا آخر من Minecraft."
+  ],
+  "Action indisponible pour ce composant.": [
+    "Action unavailable for this component",
+    "Действие недоступно для компонента",
+    "الإجراء غير متاح لهذا المكوّن"
+  ],
+  "Chemin Java invalide": [
+    "Invalid Java path",
+    "Неверный путь Java",
+    "مسار جافا غير صالح"
+  ],
+  "Mémoire invalide": [
+    "Invalid memory size",
+    "Неверный объём памяти",
+    "حجم ذاكرة غير صالح"
+  ],
+  "Choisis entre 512 et 65536 Mo.": [
+    "Choose 512–65536 MB.",
+    "Укажите 512–65536 МБ.",
+    "اختر بين 512 و65536 ميغابايت."
+  ],
+  "Coordonnées Maven incorrectes : %1": [
+    "Invalid Maven coordinates: %1",
+    "Неверные координаты Maven: %1",
+    "إحداثيات Maven غير صالحة: %1"
+  ],
+  "Bibliothèque sans URL sécurisée : %1": [
+    "No secure library URL: %1",
+    "Нет защищённой ссылки на библиотеку: %1",
+    "لا يوجد رابط آمن للمكتبة: %1"
+  ],
+  "Bibliothèque sans nom": [
+    "Unnamed library",
+    "Библиотека без имени",
+    "مكتبة بلا اسم"
+  ],
+  "Bibliothèque incorrecte : %1": [
+    "Invalid library: %1",
+    "Неверная библиотека: %1",
+    "مكتبة غير صالحة: %1"
+  ],
+  "Bibliothèque native absente : %1": [
+    "Missing native library: %1",
+    "Нет системной библиотеки: %1",
+    "المكتبة الأصلية مفقودة: %1"
+  ],
+  "Cette version ne publie pas les bibliothèques LWJGL ARM64 nécessaires pour %1.": [
+    "LWJGL ARM64 unavailable for %1 in this version.",
+    "В этой версии нет LWJGL ARM64 для %1.",
+    "مكتبات LWJGL ARM64 غير متاحة لـ %1 بهذا الإصدار."
+  ],
+  "Nom de module Forge absent": [
+    "Missing Forge module name",
+    "Нет имени модуля Forge",
+    "اسم وحدة Forge مفقود"
+  ],
+  "Jeu et bibliothèques": [
+    "Game and libraries",
+    "Игра и библиотеки",
+    "اللعبة والمكتبات"
+  ],
+  "Archive Forge absente du profil": [
+    "Profile lacks Forge archive",
+    "В профиле нет архива Forge",
+    "أرشيف Forge مفقود من الملف"
+  ],
+  "Liste des ressources absente": [
+    "Missing resource list",
+    "Нет списка ресурсов",
+    "قائمة الموارد مفقودة"
+  ],
+  "Empreinte absente": [
+    "Missing checksum",
+    "Нет контрольной суммы",
+    "البصمة مفقودة"
+  ],
+  "Empreinte de ressource invalide": [
+    "Invalid resource checksum",
+    "Неверная сумма ресурса",
+    "بصمة المورد غير صالحة"
+  ],
+  "Entrée de JAR invalide": [
+    "Invalid JAR entry",
+    "Неверная запись JAR",
+    "عنصر JAR غير صالح"
+  ],
+  "Version de Java introuvable": [
+    "Java version not found",
+    "Версия Java не найдена",
+    "إصدار جافا غير موجود"
+  ],
+  "Exécutable absent : %1": [
+    "Executable missing: %1",
+    "Нет программы: %1",
+    "ملف التشغيل مفقود: %1"
+  ],
+  "Ce Java est destiné à Windows": [
+    "This Java is for Windows",
+    "Эта Java для Windows",
+    "هذه النسخة من جافا لنظام Windows"
+  ],
+  "Fichier Java non exécutable": [
+    "Java file is not executable",
+    "Файл Java не исполняемый",
+    "ملف جافا غير قابل للتنفيذ"
+  ],
+  "Java ne démarre pas (%1)": [
+    "Java failed to start (%1)",
+    "Ошибка запуска Java (%1)",
+    "فشل تشغيل جافا (%1)"
+  ],
+  "Chemin Java incorrect : %1. Corrige-le ou vide le champ pour passer en mode automatique.": [
+    "Invalid Java path: %1. Fix it or clear for automatic setup.",
+    "Неверный путь Java: %1. Исправьте или очистите для автонастройки.",
+    "مسار جافا غير صالح: %1. صحّحه أو امسحه للإعداد التلقائي."
+  ],
+  "Java %1 est configuré. Cette version de Minecraft nécessite Java %2. Corrige le chemin ou vide le champ pour le mode automatique.": [
+    "Java %1 selected, Java %2 required. Change or clear the path.",
+    "Выбрана Java %1, нужна Java %2. Измените или очистите путь.",
+    "تم اختيار جافا %1 والمطلوب %2. غيّر المسار أو امسحه."
+  ],
+  "Recherche de Java %1…": [
+    "Looking for Java %1…",
+    "Поиск Java %1…",
+    "البحث عن جافا %1…"
+  ],
+  "Système non reconnu": [
+    "Unknown operating system",
+    "Неизвестная ОС",
+    "نظام غير معروف"
+  ],
+  "Téléchargement de Temurin %1 · %2 %3": [
+    "Downloading Temurin %1 · %2 %3",
+    "Загрузка Temurin %1 · %2 %3",
+    "تنزيل Temurin %1 · %2 %3"
+  ],
+  "Aucune archive Temurin disponible pour cette plateforme": [
+    "Temurin unavailable on this platform",
+    "Temurin недоступен для этой платформы",
+    "Temurin غير متاح لهذه المنصة"
+  ],
+  "Empreinte Temurin absente": [
+    "Missing Temurin checksum",
+    "Нет контрольной суммы Temurin",
+    "بصمة Temurin مفقودة"
+  ],
+  "Archive Temurin non reconnue": [
+    "Unknown Temurin archive",
+    "Неизвестный архив Temurin",
+    "أرشيف Temurin غير معروف"
+  ],
+  "Installation de Java %1…": [
+    "Installing Java %1…",
+    "Установка Java %1…",
+    "تثبيت جافا %1…"
+  ],
+  "Java absent de l’archive": [
+    "Java missing from archive",
+    "В архиве нет Java",
+    "جافا غير موجودة في الأرشيف"
+  ],
+  "Le Java fourni ne correspond pas à la version requise": [
+    "Java version mismatch",
+    "Версия Java не подходит",
+    "إصدار جافا غير مطابق"
+  ],
+  "Ferme les instances qui utilisent cette installation Java": [
+    "Close instances using this Java",
+    "Закройте сборки с этой Java",
+    "أغلق النسخ التي تستخدم جافا هذه"
+  ],
+  "Impossible de restaurer Java, sauvegarde conservée dans %1": [
+    "Java restore failed. Backup: %1",
+    "Не удалось восстановить Java. Копия: %1",
+    "فشلت استعادة جافا. النسخة الاحتياطية: %1"
+  ],
+  "Argument de lancement incorrect": [
+    "Invalid launch argument",
+    "Неверный аргумент запуска",
+    "وسيط تشغيل غير صالح"
+  ],
+  "Argument inconnu : %1": [
+    "Unknown argument: %1",
+    "Неизвестный аргумент: %1",
+    "وسيط غير معروف: %1"
+  ],
+  "Préparation de Minecraft %1…": [
+    "Preparing Minecraft %1…",
+    "Подготовка Minecraft %1…",
+    "تحضير Minecraft %1…"
+  ],
+  "Java sélectionné · %1": [
+    "Selected Java · %1",
+    "Выбрана Java · %1",
+    "جافا المحددة · %1"
+  ],
+  "Séparateur de classpath présent dans un chemin": [
+    "Path contains classpath separator",
+    "В пути есть разделитель classpath",
+    "المسار يتضمن فاصل classpath"
+  ],
+  "Chemin illisible": [
+    "Unreadable path",
+    "Путь не читается",
+    "مسار غير مقروء"
+  ],
+  "Classe de démarrage absente": [
+    "Missing main class",
+    "Нет главного класса",
+    "الفئة الرئيسية مفقودة"
+  ],
+  "Le contrôle JVM nécessite Java 9 ou ultérieur": [
+    "JVM check requires Java 9+",
+    "Для проверки JVM нужна Java 9+",
+    "فحص JVM يتطلب جافا 9 أو أحدث"
+  ],
+  "Paramètre de lancement invalide": [
+    "Invalid launch parameter",
+    "Неверный параметр запуска",
+    "معامل تشغيل غير صالح"
+  ],
+  "%1 est prête · %2": [
+    "%1 ready · %2",
+    "%1 готова · %2",
+    "%1 جاهزة · %2"
+  ],
+  "Session expirée. Reconnecte ton compte Microsoft.": [
+    "Session expired. Sign in to Microsoft again.",
+    "Сессия истекла. Войдите в Microsoft снова.",
+    "انتهت الجلسة. سجّل الدخول مجددًا."
+  ],
+  "Contrôle de la JVM…": [
+    "Checking JVM…",
+    "Проверка JVM…",
+    "فحص JVM…"
+  ],
+  "Jeu en cours": [
+    "Game running",
+    "Игра запущена",
+    "اللعبة تعمل"
+  ],
+  "Minecraft s’est arrêté (%1). Journal : %2": [
+    "Minecraft exited (%1). Log: %2",
+    "Minecraft завершён (%1). Журнал: %2",
+    "توقفت Minecraft (%1). السجل: %2"
+  ],
+  "JVM vérifiée · %1 · %2": [
+    "JVM verified · %1 · %2",
+    "JVM проверена · %1 · %2",
+    "تم فحص JVM · %1 · %2"
+  ],
+  "Partie terminée": [
+    "Game finished",
+    "Игра завершена",
+    "انتهت اللعبة"
+  ],
+  "Démarrage de Java impossible": [
+    "Cannot start Java",
+    "Не удалось запустить Java",
+    "تعذر تشغيل جافا"
+  ],
+  "Jeu arrêté": [
+    "Game stopped",
+    "Игра остановлена",
+    "توقفت اللعبة"
+  ],
+  "Précise un dossier après --dir": [
+    "Specify a folder after --dir",
+    "Укажите папку после --dir",
+    "حدّد مجلدًا بعد --dir"
+  ],
+  "Mise à jour différée : %1": [
+    "Update deferred: %1",
+    "Обновление отложено: %1",
+    "تأجل التحديث: %1"
+  ],
+  "Argument manquant. Aide : --help": [
+    "Missing argument. See --help",
+    "Нет аргумента. См. --help",
+    "وسيط مفقود. راجع --help"
+  ],
+  "Instance inconnue. Utilise --list.": [
+    "Unknown instance. Use --list",
+    "Неизвестная сборка. См. --list",
+    "نسخة غير معروفة. استخدم --list"
+  ],
+  "Option inconnue. Aide : --help": [
+    "Unknown option. See --help",
+    "Неизвестная опция. См. --help",
+    "خيار غير معروف. راجع --help"
+  ],
+  "Dossier manquant": [
+    "Missing folder",
+    "Нет папки",
+    "المجلد مفقود"
+  ],
+  "Écriture de %1": [
+    "Writing %1",
+    "Запись %1",
+    "كتابة %1"
+  ],
+  "Ouverture de %1": [
+    "Opening %1",
+    "Открытие %1",
+    "فتح %1"
+  ],
+  "JSON invalide dans %1": [
+    "Invalid JSON in %1",
+    "Неверный JSON в %1",
+    "JSON غير صالح في %1"
+  ],
+  "Identifiant incorrect : %1": [
+    "Invalid ID: %1",
+    "Неверный ID: %1",
+    "معرّف غير صالح: %1"
+  ],
+  "Chemin non autorisé : %1": [
+    "Forbidden path: %1",
+    "Запрещённый путь: %1",
+    "مسار غير مسموح: %1"
+  ],
+  "Empreinte invalide": [
+    "Invalid checksum",
+    "Неверная контрольная сумма",
+    "بصمة غير صالحة"
+  ],
+  "Opération annulée": [
+    "Operation cancelled",
+    "Операция отменена",
+    "أُلغيت العملية"
+  ],
+  "Catalogue local utilisé": [
+    "Using local catalog",
+    "Локальный каталог",
+    "استخدام الفهرس المحلي"
+  ],
+  "Chemin de téléchargement invalide": [
+    "Invalid download path",
+    "Неверный путь загрузки",
+    "مسار التنزيل غير صالح"
+  ],
+  "Taille inattendue": [
+    "Unexpected size",
+    "Неожиданный размер",
+    "حجم غير متوقع"
+  ],
+  "Taille ou empreinte incorrecte": [
+    "Size or checksum mismatch",
+    "Размер или сумма не совпадают",
+    "الحجم أو البصمة غير مطابقين"
+  ],
+  "Téléchargement de %1": [
+    "Downloading %1",
+    "Загрузка %1",
+    "تنزيل %1"
+  ],
+  "Téléchargement interrompu": [
+    "Download interrupted",
+    "Загрузка прервана",
+    "توقف التنزيل"
+  ],
+  "Trop de requêtes. Réessaie dans quelques instants.": [
+    "Too many requests. Retry shortly.",
+    "Слишком много запросов. Повторите позже.",
+    "طلبات كثيرة. أعد المحاولة لاحقًا."
+  ],
+  "Catalogue indisponible (HTTP %1).": [
+    "Catalog unavailable (HTTP %1).",
+    "Каталог недоступен (HTTP %1).",
+    "الفهرس غير متاح (HTTP %1)."
+  ],
+  "Icône externe": [
+    "External icon",
+    "Внешний значок",
+    "أيقونة خارجية"
+  ],
+  "Source inconnue": [
+    "Unknown source",
+    "Неизвестный источник",
+    "مصدر غير معروف"
+  ],
+  "Réponse de catalogue invalide": [
+    "Invalid catalog response",
+    "Неверный ответ каталога",
+    "استجابة الفهرس غير صالحة"
+  ],
+  "Lien de fichier absent": [
+    "Missing file link",
+    "Нет ссылки на файл",
+    "رابط الملف مفقود"
+  ],
+  "Fichier externe au CDN Modrinth, installation interrompue.": [
+    "File outside Modrinth CDN. Installation stopped.",
+    "Файл вне CDN Modrinth. Установка остановлена.",
+    "الملف خارج شبكة Modrinth. توقف التثبيت."
+  ],
+  "Empreinte de fichier absente": [
+    "Missing file checksum",
+    "Нет контрольной суммы файла",
+    "بصمة الملف مفقودة"
+  ],
+  "Taille de fichier non prise en charge": [
+    "Unsupported file size",
+    "Размер файла не поддерживается",
+    "حجم ملف غير مدعوم"
+  ],
+  "Fichiers absents": [
+    "Missing files",
+    "Нет файлов",
+    "الملفات مفقودة"
+  ],
+  "Fichier compatible introuvable": [
+    "No compatible file",
+    "Нет совместимого файла",
+    "لا يوجد ملف متوافق"
+  ],
+  "Logos des mods · %1 / %2": [
+    "Mod icons · %1 / %2",
+    "Значки модов · %1 / %2",
+    "أيقونات التعديلات · %1 / %2"
+  ],
+  "Archive trop grande": [
+    "Archive too large",
+    "Архив слишком большой",
+    "الأرشيف كبير جدًا"
+  ],
+  "Format de modpack incompatible": [
+    "Incompatible modpack format",
+    "Несовместимый формат сборки",
+    "تنسيق الحزمة غير متوافق"
+  ],
+  "Chargeurs multiples dans le modpack": [
+    "Multiple loaders in modpack",
+    "В сборке несколько загрузчиков",
+    "محملات متعددة بالحزمة"
+  ],
+  "Liste des fichiers absente": [
+    "Missing file list",
+    "Нет списка файлов",
+    "قائمة الملفات مفقودة"
+  ],
+  "Recherche des fichiers": [
+    "Finding files",
+    "Поиск файлов",
+    "البحث عن الملفات"
+  ],
+  "Chemin en double : %1": [
+    "Duplicate path: %1",
+    "Повтор пути: %1",
+    "مسار مكرر: %1"
+  ],
+  "Modpack trop volumineux": [
+    "Modpack too large",
+    "Сборка слишком большая",
+    "الحزمة كبيرة جدًا"
+  ],
+  "Téléchargement": [
+    "Download",
+    "Загрузка",
+    "تنزيل"
+  ],
+  "Vérification": [
+    "Verification",
+    "Проверка",
+    "التحقق"
+  ],
+  "Contenu du modpack refusé": [
+    "Modpack contents rejected",
+    "Содержимое сборки отклонено",
+    "رُفض محتوى الحزمة"
+  ],
+  "Dossier absent": [
+    "Missing folder",
+    "Нет папки",
+    "المجلد مفقود"
+  ],
+  "Fichier incomplet": [
+    "Incomplete file",
+    "Неполный файл",
+    "ملف غير مكتمل"
+  ],
+  "Choisis une instance avec un chargeur de mods.": [
+    "Choose an instance with a mod loader.",
+    "Выберите сборку с загрузчиком модов.",
+    "اختر نسخة بمحمّل تعديلات."
+  ],
+  "Dossier lié non pris en charge": [
+    "Linked folders unsupported",
+    "Ссылки на папки не поддерживаются",
+    "المجلدات المرتبطة غير مدعومة"
+  ],
+  "Téléchargement du mod": [
+    "Downloading mod",
+    "Загрузка мода",
+    "تنزيل التعديل"
+  ],
+  "Fichier indisponible sur Curse Maven": [
+    "File unavailable on Curse Maven",
+    "Файл недоступен на Curse Maven",
+    "الملف غير متاح على Curse Maven"
+  ],
+  "Un autre fichier porte le même nom.": [
+    "File name already in use",
+    "Имя файла уже занято",
+    "اسم الملف مستخدم"
+  ],
+  "Recherche des dépendances": [
+    "Finding dependencies",
+    "Поиск зависимостей",
+    "البحث عن المتطلبات"
+  ],
+  "Résolution des dépendances · %1": [
+    "Resolving dependencies · %1",
+    "Подбор зависимостей · %1",
+    "تحديد المتطلبات · %1"
+  ],
+  "Versions requises incompatibles pour %1": [
+    "Conflicting versions for %1",
+    "Конфликт версий %1",
+    "إصدارات متعارضة لـ %1"
+  ],
+  "Trop de dépendances": [
+    "Too many dependencies",
+    "Слишком много зависимостей",
+    "متطلبات كثيرة جدًا"
+  ],
+  "Versions invalides": [
+    "Invalid versions",
+    "Неверные версии",
+    "إصدارات غير صالحة"
+  ],
+  "Pas de version compatible avec %1 %2 pour %3.": [
+    "No compatible version for %1 %2 (%3).",
+    "Нет совместимой версии для %1 %2 (%3).",
+    "لا إصدار متوافق مع %1 %2 (%3)."
+  ],
+  "Version incompatible pour %1": [
+    "Incompatible version for %1",
+    "Несовместимая версия %1",
+    "إصدار غير متوافق لـ %1"
+  ],
+  "Nom de mod invalide": [
+    "Invalid mod name",
+    "Неверное имя мода",
+    "اسم التعديل غير صالح"
+  ],
+  "Un autre fichier existe déjà : %1": [
+    "File already exists: %1",
+    "Файл уже существует: %1",
+    "الملف موجود: %1"
+  ],
+  "Nom de mod en double": [
+    "Duplicate mod name",
+    "Повтор имени мода",
+    "اسم تعديل مكرر"
+  ],
+  "Téléchargement des mods": [
+    "Downloading mods",
+    "Загрузка модов",
+    "تنزيل التعديلات"
+  ],
+  "Impossible d’ajouter les mods sans remplacer un fichier existant": [
+    "Cannot install mods without overwriting files",
+    "Установка требует замены файлов",
+    "يتطلب التثبيت استبدال ملفات موجودة"
+  ],
+  "Mod installé. Dépendances à vérifier : %1": [
+    "Mod installed. Check dependencies: %1",
+    "Мод установлен. Проверьте зависимости: %1",
+    "تم التثبيت. تحقق من المتطلبات: %1"
+  ],
+  "Mod installé dans « %1 » avec ses dépendances requises.": [
+    "Mod and dependencies installed in “%1”.",
+    "Мод и зависимости установлены в «%1».",
+    "ثُبّت التعديل ومتطلباته في «%1»."
+  ],
+  "Source non prise en charge": [
+    "Unsupported source",
+    "Источник не поддерживается",
+    "مصدر غير مدعوم"
+  ],
+  "Projet incohérent": [
+    "Project mismatch",
+    "Несоответствие проекта",
+    "المشروع غير مطابق"
+  ],
+  "Skin trop volumineux": [
+    "Skin too large",
+    "Скин слишком большой",
+    "المظهر كبير جدًا"
+  ],
+  "PNG de skin invalide": [
+    "Invalid skin PNG",
+    "Неверный PNG скина",
+    "ملف PNG غير صالح"
+  ],
+  "Reconnecte ton compte Microsoft.": [
+    "Sign in to Microsoft again.",
+    "Войдите в Microsoft снова.",
+    "سجّل الدخول إلى Microsoft مجددًا."
+  ],
+  "Minecraft a refusé le changement de skin (%1)": [
+    "Minecraft rejected skin change (%1)",
+    "Minecraft отклонил смену скина (%1)",
+    "رفضت Minecraft تغيير المظهر (%1)"
+  ],
+  "Liste des packs de ressources invalide": [
+    "Invalid resource pack list",
+    "Неверный список ресурсов",
+    "قائمة حزم موارد غير صالحة"
+  ],
+  "Cette version ne prend pas en charge les skins locaux par pack.": [
+    "Local skin packs unsupported in this version.",
+    "Эта версия не поддерживает локальные скины через пакеты.",
+    "هذا الإصدار لا يدعم حزم المظاهر المحلية."
+  ],
+  "BerserkMC · Skin local": [
+    "BerserkMC · Local skin",
+    "BerserkMC · Локальный скин",
+    "BerserkMC · مظهر محلي"
+  ],
+  "Nom de skin invalide": [
+    "Invalid skin name",
+    "Неверное имя скина",
+    "اسم المظهر غير صالح"
+  ],
+  "Pseudo de 3 à 16 lettres, chiffres ou traits de soulignement.": [
+    "Use 3–16 letters, digits or underscores.",
+    "Ник: 3–16 букв, цифр или знаков подчёркивания.",
+    "استخدم 3–16 حرفًا أو رقمًا أو شرطة سفلية."
+  ],
+  "Composants de l’instance absents": [
+    "Missing instance components",
+    "Нет компонентов сборки",
+    "مكونات النسخة مفقودة"
+  ],
+  "Plusieurs chargeurs dans cette instance": [
+    "Multiple loaders in instance",
+    "В сборке несколько загрузчиков",
+    "محملات متعددة بالنسخة"
+  ],
+  "Composant non pris en charge : %1": [
+    "Unsupported component: %1",
+    "Неподдерживаемый компонент: %1",
+    "مكوّن غير مدعوم: %1"
+  ],
+  "Version de Minecraft manquante": [
+    "Missing Minecraft version",
+    "Нет версии Minecraft",
+    "إصدار Minecraft مفقود"
+  ],
+  "Choisis un dossier hors de l’instance.": [
+    "Choose a folder outside the instance.",
+    "Выберите папку вне сборки.",
+    "اختر مجلدًا خارج النسخة."
+  ],
+  "Nom de fichier illisible": [
+    "Unreadable file name",
+    "Имя файла не читается",
+    "اسم ملف غير مقروء"
+  ],
+  "Archive trop volumineuse": [
+    "Archive too large",
+    "Слишком большой архив",
+    "أرشيف كبير جدًا"
+  ],
+  "Lien symbolique refusé dans le ZIP": [
+    "Symbolic link rejected in ZIP",
+    "Символическая ссылка в ZIP запрещена",
+    "رُفض رابط رمزي في ZIP"
+  ],
+  "Archive décompressée supérieure à 16 Gio": [
+    "Unpacked archive exceeds 16 GiB",
+    "После распаковки больше 16 ГиБ",
+    "الحجم بعد الفك يتجاوز 16 GiB"
+  ],
+  "Chemin invalide": [
+    "Invalid path",
+    "Неверный путь",
+    "مسار غير صالح"
+  ],
+  "Plusieurs instances dans le même ZIP": [
+    "Multiple instances in ZIP",
+    "Несколько сборок в ZIP",
+    "نسخ متعددة في ZIP"
+  ],
+  "Contenu ZIP incorrect": [
+    "Invalid ZIP contents",
+    "Неверное содержимое ZIP",
+    "محتوى ZIP غير صالح"
+  ],
+  "Archive MultiMC attendue (mmc-pack.json manquant)": [
+    "Expected MultiMC archive (missing mmc-pack.json)",
+    "Нужен архив MultiMC (нет mmc-pack.json)",
+    "مطلوب أرشيف MultiMC (يفتقد mmc-pack.json)"
+  ],
+  "Nom d’instance incorrect": [
+    "Invalid instance name",
+    "Неверное имя сборки",
+    "اسم نسخة غير صالح"
+  ],
+  "Dossier utilisateur introuvable. Utilise --dir.": [
+    "Home folder not found. Use --dir.",
+    "Нет домашней папки. Укажите --dir.",
+    "مجلد المستخدم غير موجود. استخدم --dir."
+  ],
+  "Dossier du lanceur inconnu": [
+    "Unknown launcher folder",
+    "Неизвестная папка лаунчера",
+    "مجلد المشغّل غير معروف"
+  ],
+  "Migration de %1 vers %2": [
+    "Migrating %1 to %2",
+    "Перенос %1 в %2",
+    "نقل %1 إلى %2"
+  ],
+  "Dossier de destination inconnu": [
+    "Unknown destination folder",
+    "Неизвестная папка назначения",
+    "مجلد الوجهة غير معروف"
+  ],
+  "Le chargement de l’interface Qt a échoué (%1)": [
+    "Qt interface failed to load (%1)",
+    "Ошибка загрузки Qt (%1)",
+    "فشل تحميل واجهة Qt (%1)"
+  ],
+  "Opération interrompue": [
+    "Operation interrupted",
+    "Операция прервана",
+    "توقفت العملية"
+  ],
+  "Cette opération est déjà en cours.": [
+    "Operation already running.",
+    "Операция уже выполняется.",
+    "العملية قيد التنفيذ بالفعل."
+  ],
+  "Téléchargement de Temurin": [
+    "Downloading Temurin",
+    "Загрузка Temurin",
+    "تنزيل Temurin"
+  ],
+  "Profil introuvable": [
+    "Profile not found",
+    "Профиль не найден",
+    "الملف الشخصي غير موجود"
+  ],
+  "Action absente": [
+    "Missing action",
+    "Нет действия",
+    "الإجراء مفقود"
+  ],
+  "Ferme cette instance avant l’installation.": [
+    "Close this instance before installing.",
+    "Закройте сборку перед установкой.",
+    "أغلق النسخة قبل التثبيت."
+  ],
+  "Instance inconnue": [
+    "Unknown instance",
+    "Неизвестная сборка",
+    "نسخة غير معروفة"
+  ],
+  "Ce profil existe déjà.": [
+    "Profile already exists.",
+    "Профиль уже существует.",
+    "الملف الشخصي موجود بالفعل."
+  ],
+  "Cette action est réservée aux profils locaux.": [
+    "Local profiles only.",
+    "Только для локальных профилей.",
+    "للملفات المحلية فقط."
+  ],
+  "Pseudo invalide": [
+    "Invalid username",
+    "Неверный ник",
+    "اسم غير صالح"
+  ],
+  "Pseudo déjà utilisé": [
+    "Username taken",
+    "Ник занят",
+    "الاسم مستخدم"
+  ],
+  "Version Java manquante": [
+    "Missing Java version",
+    "Нет версии Java",
+    "إصدار جافا مفقود"
+  ],
+  "Java %1 installé.": [
+    "Java %1 installed.",
+    "Java %1 установлена.",
+    "تم تثبيت جافا %1."
+  ],
+  "« %1 » importée.": [
+    "Imported “%1”.",
+    "Импортировано: «%1».",
+    "تم استيراد «%1»."
+  ],
+  "L’instance est en cours d’utilisation.": [
+    "Instance in use.",
+    "Сборка используется.",
+    "النسخة قيد الاستخدام."
+  ],
+  "Attends la fin du changement de skin.": [
+    "Wait for the skin change to finish.",
+    "Дождитесь смены скина.",
+    "انتظر اكتمال تغيير المظهر."
+  ],
+  "Connexion requise": [
+    "Login required",
+    "Требуется вход",
+    "يلزم تسجيل الدخول"
+  ],
+  "Choisis un profil.": [
+    "Choose a profile.",
+    "Выберите профиль.",
+    "اختر ملفًا شخصيًا."
+  ],
+  "Composant manquant": [
+    "Missing component",
+    "Нет компонента",
+    "المكوّن مفقود"
+  ],
+  "Export terminé.": [
+    "Export complete.",
+    "Экспорт завершён.",
+    "اكتمل التصدير."
+  ],
+  "Instance dupliquée.": [
+    "Instance duplicated.",
+    "Сборка скопирована.",
+    "تم تكرار النسخة."
+  ],
+  "Action inconnue : %1": [
+    "Unknown action: %1",
+    "Неизвестное действие: %1",
+    "إجراء غير معروف: %1"
+  ],
+  "Version incomplète": [
+    "Incomplete version",
+    "Неполная версия",
+    "إصدار غير مكتمل"
+  ],
+  "Version incorrecte": [
+    "Incorrect version",
+    "Неверная версия",
+    "إصدار غير صحيح"
+  ],
+  "Plateforme non prise en charge": [
+    "Unsupported platform",
+    "Платформа не поддерживается",
+    "منصة غير مدعومة"
+  ],
+  "Dossier utilisateur absent": [
+    "Missing home folder",
+    "Нет домашней папки",
+    "مجلد المستخدم مفقود"
+  ],
+  "Chemin de cache invalide": [
+    "Invalid cache path",
+    "Неверный путь кэша",
+    "مسار ذاكرة التخزين غير صالح"
+  ],
+  "Paquet absent": [
+    "Missing package",
+    "Нет пакета",
+    "الحزمة مفقودة"
+  ],
+  "Mise à jour incomplète": [
+    "Incomplete update",
+    "Неполное обновление",
+    "تحديث غير مكتمل"
+  ],
+  "Paquet manquant": [
+    "Missing package",
+    "Нет пакета",
+    "الحزمة مفقودة"
+  ],
+  "Taille incorrecte": [
+    "Incorrect size",
+    "Неверный размер",
+    "حجم غير صحيح"
+  ],
+  "Paquet non conforme": [
+    "Invalid package",
+    "Неверный пакет",
+    "حزمة غير صالحة"
+  ],
+  "Paquet système inattendu": [
+    "Unexpected system package",
+    "Неожиданный системный пакет",
+    "حزمة نظام غير متوقعة"
+  ],
+  "Impossible de lancer pkexec": [
+    "Cannot start pkexec",
+    "Ошибка запуска pkexec",
+    "تعذّر تشغيل pkexec"
+  ],
+  "Installation annulée ou refusée": [
+    "Installation cancelled or denied",
+    "Установка отменена или запрещена",
+    "أُلغي التثبيت أو رُفض"
+  ],
+  "Sauvegarde déjà présente": [
+    "Backup already exists",
+    "Копия уже существует",
+    "النسخة الاحتياطية موجودة"
+  ],
+  "Exécutable absent": [
+    "Missing executable",
+    "Нет исполняемого файла",
+    "ملف التشغيل مفقود"
+  ],
+  "Runtime modifié, réinstaller l’archive complète": [
+    "Runtime changed. Reinstall the full archive.",
+    "Среда изменена. Установите полный архив заново.",
+    "تغيّرت بيئة التشغيل. أعد تثبيت الأرشيف الكامل."
+  ],
+  "Dossier d’installation introuvable": [
+    "Installation folder not found",
+    "Папка установки не найдена",
+    "مجلد التثبيت غير موجود"
+  ],
+  "Exécutable invalide": [
+    "Invalid executable",
+    "Неверный исполняемый файл",
+    "ملف تشغيل غير صالح"
+  ],
+  "Application incomplète": [
+    "Incomplete application",
+    "Приложение неполное",
+    "التطبيق غير مكتمل"
+  ],
+  "Projet CurseForge incorrect": [
+    "Invalid CurseForge project",
+    "Неверный проект CurseForge",
+    "مشروع CurseForge غير صالح"
+  ],
+  "Fichier CurseForge invalide": [
+    "Invalid CurseForge file",
+    "Неверный файл CurseForge",
+    "ملف CurseForge غير صالح"
+  ],
+  "Nom de fichier CurseForge invalide": [
+    "Invalid CurseForge filename",
+    "Неверное имя файла CurseForge",
+    "اسم ملف CurseForge غير صالح"
+  ],
+  "Archive CurseForge incorrecte": [
+    "Invalid CurseForge archive",
+    "Неверный архив CurseForge",
+    "أرشيف CurseForge غير صالح"
+  ],
+  "Fichier décompressé trop grand": [
+    "Unpacked file too large",
+    "Распакованный файл слишком большой",
+    "الملف كبير جدًا بعد الفك"
+  ],
+  "Fichier tronqué": [
+    "Truncated file",
+    "Файл обрезан",
+    "ملف مبتور"
+  ],
+  "Type de projet CurseForge incorrect": [
+    "Wrong CurseForge project type",
+    "Неверный тип проекта CurseForge",
+    "نوع مشروع CurseForge خاطئ"
+  ],
+  "Aucun fichier CurseForge disponible pour cette version et ce chargeur.": [
+    "No CurseForge file for this version and loader.",
+    "Нет файла CurseForge для этой версии и загрузчика.",
+    "لا ملف CurseForge لهذا الإصدار والمحمّل."
+  ],
+  "Ce modpack n’est pas disponible sur Curse Maven.": [
+    "Modpack unavailable on Curse Maven.",
+    "Сборка недоступна на Curse Maven.",
+    "الحزمة غير متاحة على Curse Maven."
+  ],
+  "Archive de modpack CurseForge attendue": [
+    "Expected CurseForge modpack archive",
+    "Нужен архив сборки CurseForge",
+    "مطلوب أرشيف حزمة CurseForge"
+  ],
+  "Chargeurs du modpack absents": [
+    "Missing modpack loaders",
+    "Нет загрузчиков сборки",
+    "محمّلات الحزمة مفقودة"
+  ],
+  "Chargeur incorrect": [
+    "Invalid loader",
+    "Неверный загрузчик",
+    "محمّل غير صالح"
+  ],
+  "Chargeur non pris en charge : %1": [
+    "Unsupported loader: %1",
+    "Неподдерживаемый загрузчик: %1",
+    "محمّل غير مدعوم: %1"
+  ],
+  "Projet requis absent": [
+    "Missing required project",
+    "Нет нужного проекта",
+    "المشروع المطلوب مفقود"
+  ],
+  "Identifiant de fichier absent": [
+    "Missing file ID",
+    "Нет ID файла",
+    "معرّف الملف مفقود"
+  ],
+  "Projet CurseForge %1 indisponible": [
+    "CurseForge project %1 unavailable",
+    "Проект CurseForge %1 недоступен",
+    "مشروع CurseForge %1 غير متاح"
+  ],
+  "Projet reçu incorrect": [
+    "Wrong project received",
+    "Получен другой проект",
+    "تم استلام مشروع خاطئ"
+  ],
+  "Fichier CurseForge requis indisponible : %1/%2": [
+    "Required CurseForge file unavailable: %1/%2",
+    "Нет нужного файла CurseForge: %1/%2",
+    "ملف CurseForge المطلوب غير متاح: %1/%2"
+  ],
+  "Type de fichier non pris en charge pour %1 (%2)": [
+    "Unsupported file type for %1 (%2)",
+    "Неподдерживаемый тип файла %1 (%2)",
+    "نوع ملف غير مدعوم لـ %1 (%2)"
+  ],
+  "Trop de fichiers dans le modpack": [
+    "Too many files in modpack",
+    "Слишком много файлов в сборке",
+    "ملفات كثيرة جدًا في الحزمة"
+  ],
+  "Lecture interrompue": [
+    "Read interrupted",
+    "Чтение прервано",
+    "توقفت القراءة"
+  ],
+  "Fichiers requis · %1 / %2": [
+    "Required files · %1 / %2",
+    "Нужные файлы · %1 / %2",
+    "الملفات المطلوبة · %1 / %2"
+  ],
+  "Fichier non reconnu": [
+    "Unknown file",
+    "Неизвестный файл",
+    "ملف غير معروف"
+  ],
+  "métadonnées illisibles": [
+    "Unreadable metadata",
+    "Данные не читаются",
+    "البيانات الوصفية غير مقروءة"
+  ],
+  "Duplication": [
+    "Duplicating",
+    "Копирование",
+    "تكرار النسخة"
+  ],
+  "Copie des fichiers": [
+    "Copying files",
+    "Копирование файлов",
+    "نسخ الملفات"
+  ],
+  "Modpack « %1 » installé.": [
+    "Modpack “%1” installed.",
+    "Сборка «%1» установлена.",
+    "تم تثبيت الحزمة «%1»."
+  ],
+  "Extraction": [
+    "Extracting",
+    "Распаковка",
+    "فك الضغط"
+  ],
+  "Archive": [
+    "Archive",
+    "Архив",
+    "الأرشيف"
+  ],
+  "Inconnue": [
+    "Unknown",
+    "Неизвестно",
+    "غير معروف"
+  ],
+  "Mo": [
+    "MB",
+    "МБ",
+    "م.ب"
+  ],
+  "copie": [
+    "copy",
+    "копия",
+    "نسخة"
+  ],
+  "%1 indisponible pour %2": [
+    "%1 unavailable for %2",
+    "%1 недоступен для %2",
+    "%1 غير متاح لـ %2"
+  ],
+  "%1 %2 indisponible pour Minecraft %3": [
+    "%1 %2 unavailable for Minecraft %3",
+    "%1 %2 недоступен для Minecraft %3",
+    "%1 %2 غير متاح لـ Minecraft %3"
+  ],
+  "Profil incohérent": [
+    "Profile mismatch",
+    "Несоответствие профиля",
+    "ملف شخصي غير مطابق"
+  ],
+  "Processeur non pris en charge": [
+    "Unsupported CPU",
+    "Процессор не поддерживается",
+    "معالج غير مدعوم"
+  ],
+  "Nouveautés": [
+    "Changelog",
+    "История версий",
+    "سجل التغييرات"
+  ],
+  "&Yes": [
+    "&Yes",
+    "&Да",
+    "&نعم"
+  ],
+  "&No": [
+    "&No",
+    "&Нет",
+    "&لا"
+  ],
+  "Cancel": [
+    "Cancel",
+    "Отмена",
+    "إلغاء"
+  ],
+  "EN LIGNE": [
+    "ONLINE",
+    "В СЕТИ",
+    "متصل"
+  ],
+  "HORS LIGNE": [
+    "OFFLINE",
+    "ЛОКАЛЬНЫЙ",
+    "محلي"
+  ]
+}

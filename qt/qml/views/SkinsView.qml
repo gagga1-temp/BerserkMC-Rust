@@ -118,7 +118,7 @@ Rectangle {
 
         PageHeader {
             Layout.fillWidth: true
-            iconName: "cube"
+            iconName: "qrc:/icons/steve.png"
             title: qsTr("Skins")
             subtitle: qsTr("%1 skin(s) — personnalise l'apparence de tes comptes").arg(skinsModel.count)
             onBack: page.back()
