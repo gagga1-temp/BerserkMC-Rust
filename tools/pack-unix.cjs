@@ -31,7 +31,7 @@ Description: Lanceur Minecraft BerserkMC avec interface Qt Quick
 const files=[['./usr/bin/berserkmc',linux,true],['./usr/share/doc/berserkmc/copyright',lic],['./usr/share/pixmaps/berserkmc.png',read('BerserkMC-Rust/assets/logo.png')],['./usr/share/applications/berserkmc.desktop',`[Desktop Entry]
 Type=Application
 Name=BerserkMC
-Exec=berserkmc
+Exec=/usr/bin/berserkmc
 Icon=berserkmc
 Terminal=false
 Categories=Game;

@@ -652,7 +652,6 @@ Rectangle {
                     }
 
                     RowLayout {
-                        visible: Qt.platform.os === "windows"
                         Layout.fillWidth: true
                         spacing: 16
                         Column {

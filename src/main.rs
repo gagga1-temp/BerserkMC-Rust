@@ -29,6 +29,10 @@ fn start()->Result<()>{
     }else{None};
     let args:Vec<_>=args.map(|v|v.to_string_lossy().into_owned()).collect();
     let action=args.first().map(String::as_str).unwrap_or("");
+    if action == "--version" {
+        println!("BerserkMC Rust {}", env!("CARGO_PKG_VERSION"));
+        return Ok(());
+    }
     if action=="--update" {return update::run()}
     #[cfg(feature="gui")]
     if action.is_empty() {
@@ -39,7 +43,7 @@ fn start()->Result<()>{
         }
     }
     if action=="--help" {
-        println!("BerserkMC [--dir DOSSIER] [--list | --versions | --create NOM VERSION [Vanilla|Fabric|Quilt|Forge|NeoForge] [VERSION_CHARGEUR] | --prepare ID | --verify ID | --launch ID [PSEUDO] | --java VERSION]");
+        println!("BerserkMC [--dir DOSSIER] [--version | --list | --versions | --create NOM VERSION [Vanilla|Fabric|Quilt|Forge|NeoForge] [VERSION_CHARGEUR] | --prepare ID | --verify ID | --launch ID [PSEUDO] | --java VERSION]");
         return Ok(())
     }
     let root=if let Some(dir)=dir{std::path::absolute(dir)?}else{storage::default_root()?};
