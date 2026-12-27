@@ -2,6 +2,7 @@
 // Adaptateur Qt du moteur Rust. Les vues sont celles de BerserkMC.
 #include <QApplication>
 #include <QClipboard>
+#include <QCache>
 #include <QDateTime>
 #include <QDesktopServices>
 #include <QDir>
@@ -409,7 +410,9 @@ public:
         auto item=instance(id);
         if(!item.isEmpty())emit editorRequested(item,page);
     }
-    Q_INVOKABLE QVariantMap editorPreview(QString id,QString page,QString name);
+    QCache<QString,QVariantMap> modPreviews{80 * 1024 * 1024};
+    Q_INVOKABLE void clearModPreviews(){modPreviews.clear();}
+    Q_INVOKABLE QVariantMap editorPreview(QString id,QString page,QString name,QString cacheKey);
     Q_INVOKABLE QVariantList editorRows(QString id,QString page);
     Q_INVOKABLE QString editorText(QString id,bool notes);
     Q_INVOKABLE bool editorAction(QString id,QString op,QString arg,QString value);

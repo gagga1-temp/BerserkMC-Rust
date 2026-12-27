@@ -9,6 +9,7 @@ use std::{
     time::Duration,
 };
 
+const RELEASES: &str = "https://github.com/gagga1-temp/BerserkMC-Rust/releases";
 const API: &str = "https://api.github.com/repos/gagga1-temp/BerserkMC-Rust/releases";
 #[derive(Deserialize, serde::Serialize)]
 struct Release {
@@ -18,7 +19,6 @@ struct Release {
 #[derive(Deserialize, serde::Serialize)]
 struct Asset {
     name: String,
-    id: u64,
     size: u64,
     digest: Option<String>,
 }
@@ -131,12 +131,17 @@ pub fn run() -> Result<()> {
         .user_agent("BerserkMC-Rust")
         .connect_timeout(Duration::from_secs(8))
         .build()?;
-    let resp = client
-        .get(format!("{API}/latest"))
-        .timeout(Duration::from_secs(15))
-        .send()?
-        .error_for_status()?;
-    let release: Release = resp.json()?;
+    // Le manifeste public évite le quota de l’API partagé entre les machines du réseau.
+    let fetch = |url: &str| -> Result<Release> {
+        let response = client
+            .get(url)
+            .timeout(Duration::from_secs(15))
+            .send()?
+            .error_for_status()?;
+        Ok(response.json()?)
+    };
+    let release = fetch(&format!("{RELEASES}/latest/download/update.json"))
+        .or_else(|_| fetch(&format!("{API}/latest")))?;
     let tag = &release.tag_name;
     if version(tag)? <= version(env!("CARGO_PKG_VERSION"))? {
         return Ok(());
@@ -156,8 +161,7 @@ pub fn run() -> Result<()> {
     let path = dir.join(&name);
     if !valid(&path, asset)? {
         let mut response = client
-            .get(format!("{API}/assets/{}", asset.id))
-            .header("Accept", "application/octet-stream")
+            .get(format!("{RELEASES}/download/{tag}/{name}"))
             .timeout(Duration::from_secs(300))
             .send()?
             .error_for_status()?;
@@ -383,7 +387,6 @@ fn only_complete_newer_packages_are_pending() -> Result<()> {
         let path = dir.join(&name);
         let asset = Asset {
             name,
-            id: 1,
             size: 3,
             digest: Some(format!("sha256:{:x}", Sha256::digest(b"abc"))),
         };

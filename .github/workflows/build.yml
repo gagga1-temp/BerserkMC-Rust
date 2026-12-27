@@ -135,6 +135,16 @@ jobs:
           tar --zstd -xOf "berserkmc-$version-1-x86_64.pkg.tar.zst" usr/bin/berserkmc | cmp - ../raw/ubuntu-22.04/berserkmc
           tar -xzOf BerserkMC-Linux-x86_64.tar.gz berserkmc | cmp - ../raw/ubuntu-22.04/berserkmc
           tar -tzf BerserkMC-macOS-Universal.tar.gz | grep -Fx BerserkMC.app/Contents/MacOS/BerserkMC
+          node - "$version" <<'NODE'
+          const fs = require("node:fs");
+          const {createHash} = require("node:crypto");
+          const assets = fs.readdirSync(".").sort().map(name => {
+            const data = fs.readFileSync(name);
+            const hash = createHash("sha256").update(data).digest("hex");
+            return {name, size: data.length, digest: "sha256:" + hash};
+          });
+          fs.writeFileSync("update.json", JSON.stringify({tag_name: "v" + process.argv[2], assets}));
+          NODE
       - uses: actions/upload-artifact@v4
         with:
           name: distributions

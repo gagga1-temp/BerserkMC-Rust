@@ -11,10 +11,18 @@ static QString embeddedPreview(QByteArray png){
     return "data:image/png;base64,"+QString::fromLatin1(png.toBase64());
 }
 
-QVariantMap Bridge::editorPreview(QString id,QString page,QString name){
+QVariantMap Bridge::editorPreview(QString id,QString page,QString name,QString cacheKey){
+    if(!cacheKey.isEmpty()){
+        if(auto cached=modPreviews.object(cacheKey))return *cached;
+    }
     auto info=call({"packIcon",id,page,name}).toMap();
     auto encoded=info.value("icon").toByteArray();
     info["icon"]=encoded.isEmpty()?QString():embeddedPreview(QByteArray::fromBase64(encoded));
+    if(!cacheKey.isEmpty() && !info.isEmpty()){
+        int cost=512+2*(cacheKey.size()+info["icon"].toString().size()+
+                        info["title"].toString().size()+info["version"].toString().size());
+        modPreviews.insert(cacheKey,new QVariantMap(info),cost);
+    }
     return info;
 }
 
@@ -95,14 +103,19 @@ QVariantList Bridge::editorRows(QString id,QString page){
         auto dir=editorFolder(item,page);
         if(dir.isEmpty())return list;
         bool mods=page=="mods"||page=="coremods";
+        static const QRegularExpression modFile(R"(\.(jar|zip|litemod)(\.disabled)?$)",QRegularExpression::CaseInsensitiveOption);
         for(auto f:QDir(dir).entryInfoList(QDir::AllEntries|QDir::NoDotAndDotDot,QDir::Name)){
             auto name=f.fileName();
-            if(mods&&!name.contains(QRegularExpression("\\.(jar|zip|litemod)(\\.disabled)?$",QRegularExpression::CaseInsensitiveOption)))continue;
+            if(mods&&!name.contains(modFile))continue;
             bool off=mods&&name.endsWith(".disabled");
             QVariantMap row{{"name",off?name.left(name.size()-9):name},{"file",name},{"active",!off},
                 {"detail",f.lastModified().toString("dd/MM/yyyy  HH:mm")}};
             QString preview;
-            if(mods)row["archive"]=true;
+            if(mods){
+                row["archive"]=true;
+                row["cacheKey"]=f.absoluteFilePath()+"|"+QString::number(f.size())+"|"+
+                                QString::number(f.lastModified().toMSecsSinceEpoch());
+            }
             else if(page=="texturepacks"||page=="resourcepacks"){
                 if(f.isDir())preview=QDir(f.filePath()).filePath("pack.png");
                 else if(name.endsWith(".zip",Qt::CaseInsensitive))row["archive"]=true;

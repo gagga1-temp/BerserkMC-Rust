@@ -37,7 +37,7 @@ fn read_icon(inst: &Instance, page: &str, name: &str, result:&mut Preview) -> Op
         return None;
     }
     let path = inst.game().join(page).join(name);
-    let mut archive = zip::ZipArchive::new(File::open(path).ok()?).ok()?;
+    let mut archive = zip::ZipArchive::new(std::io::BufReader::new(File::open(path).ok()?)).ok()?;
     let logo = if mods { mod_logo(&mut archive,result) } else { Some("pack.png".into()) };
     if page=="mods" {
         let base=name.strip_suffix(".disabled").unwrap_or(name);
@@ -56,7 +56,7 @@ fn read_icon(inst: &Instance, page: &str, name: &str, result:&mut Preview) -> Op
     (bytes.len() as u64 <= LIMIT).then(|| STANDARD.encode(bytes))
 }
 
-fn mod_logo(zip: &mut zip::ZipArchive<std::fs::File>, result:&mut Preview) -> Option<String> {
+fn mod_logo(zip: &mut zip::ZipArchive<std::io::BufReader<std::fs::File>>, result:&mut Preview) -> Option<String> {
     use std::io::Read;
     for file in ["META-INF/neoforge.mods.toml", "META-INF/mods.toml", "fabric.mod.json", "quilt.mod.json", "mcmod.info", "litemod.json"] {
         let mut text = String::new();

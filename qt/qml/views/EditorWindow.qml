@@ -264,7 +264,7 @@ ApplicationWindow {
                     Btn { visible: win.mods; text: qsTr("Ajouter"); symbol: "plus"; enabled: !win.busy; onClicked: win.files("add") }
                     Btn { visible: win.listPage&&!win.versionPage; text: qsTr("Dossier"); symbol: "folder"
                         onClicked: win.page==="servers"?App.openFolder("game:"+win.instanceId):win.files("open") }
-                    Btn { visible: win.listPage; text: qsTr("Actualiser"); onClicked: win.refresh() }
+                    Btn { visible: win.listPage; text: qsTr("Actualiser"); onClicked: { if (win.mods) App.clearModPreviews(); win.refresh() } }
                 }
                 RowLayout {
                     visible: win.listPage
@@ -287,7 +287,7 @@ ApplicationWindow {
                                     id: entry
                                     required property var modelData
                                     required property int index
-                                    readonly property var preview: modelData.archive ? App.editorPreview(win.instanceId, win.page, modelData.file) : ({})
+                                    readonly property var preview: modelData.archive ? App.editorPreview(win.instanceId, win.page, modelData.file, modelData.cacheKey || "") : ({})
                                     readonly property string title: preview.title || modelData.name
                                     readonly property string secondary: !win.mods ? "" : [preview.version, preview.title ? modelData.name : ""].filter(Boolean).join("  ·  ")
                                     property bool selected: win.versionPage&&win.selected===index
