@@ -1,0 +1,62 @@
+name: Check R2 upgrades
+on:
+  push:
+    branches: [test-r2-017]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { system: Debian, runner: ubuntu-22.04, image: 'debian:bookworm-slim' }
+          - { system: Arch, runner: ubuntu-22.04, image: 'archlinux:base' }
+          - { system: Intel, runner: macos-15-intel }
+          - { system: Apple, runner: macos-15 }
+    runs-on: ${{ matrix.runner }}
+    name: ${{ matrix.system }}
+    timeout-minutes: 18
+    env:
+      PLATFORM: ${{ matrix.system }}
+      IMAGE: ${{ matrix.image }}
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      HOMEBREW_NO_INSTALL_CLEANUP: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build the v0.1.17 updater with v0.1.16 as starting version
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object src/update.rs)" = "87bf645a21b50e74f02be574400fee9e35060c0a" || exit 1
+          perl -pi -e 's/^version = "0\.1\.17"$/version = "0.1.16"/' Cargo.toml Cargo.lock
+          cargo build --locked --no-default-features --bin probe
+          cargo test --locked --no-default-features --bin probe update::
+          mkdir -p "$RUNNER_TEMP/r2"
+          cp target/debug/probe test-*.sh "$RUNNER_TEMP/r2/"
+      - name: Run on Linux with the distribution package manager
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -eo pipefail
+          docker run --rm -v "$RUNNER_TEMP/r2:/r2:ro" -w /tmp -e PLATFORM "$IMAGE" bash /r2/test-linux.sh 2>&1 | tee "$RUNNER_TEMP/r2.log"
+      - name: Install Qt 5 for the released macOS app
+        if: runner.os == 'macOS'
+        run: |
+          set -eo pipefail
+          brew install qt@5 2>&1 | tee "$RUNNER_TEMP/r2.log"
+      - name: Verify the native macOS app and preserved data
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -eo pipefail
+          cd "$RUNNER_TEMP/r2"
+          bash test-mac.sh 2>&1 | tee "$RUNNER_TEMP/r2.log"
+      - name: Report last test messages
+        if: failure()
+        run: |
+          if test -f "$RUNNER_TEMP/r2.log"; then
+            tail -8 "$RUNNER_TEMP/r2.log" | cut -c1-220 | while IFS= read -r line; do printf '::error::%s\n' "$line"; done
+          fi
