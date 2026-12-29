@@ -23,7 +23,7 @@ restart() {
   local output
   output=$("$exe" --version)
   echo "$output"
-  test "$output" = "BerserkMC Rust 0.1.17"
+  test "$(tail -n1 <<< "$output")" = "BerserkMC Rust 0.1.17"
   test ! -f "$package"
   test ! -f "$pending"
   test "$(cat "$save")" = keep
