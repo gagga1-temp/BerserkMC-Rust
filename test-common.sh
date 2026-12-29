@@ -1,4 +1,5 @@
-set -euo pipefail
+set -Eeu -o pipefail
+trap 'echo "Failed at ${BASH_SOURCE[0]}:$LINENO: $BASH_COMMAND"' ERR
 mirror=https://updates.berserkmc.workers.dev
 export HOME="$PWD/r2-home"
 mkdir -p "$HOME/Documents/BerserkMC/instances/Demo/.minecraft/saves"

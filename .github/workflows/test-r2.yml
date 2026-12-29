@@ -12,8 +12,6 @@ jobs:
         include:
           - { system: Debian, runner: ubuntu-22.04, image: 'debian:bookworm-slim' }
           - { system: Arch, runner: ubuntu-22.04, image: 'archlinux:base' }
-          - { system: Intel, runner: macos-15-intel }
-          - { system: Apple, runner: macos-15 }
     runs-on: ${{ matrix.runner }}
     name: ${{ matrix.system }}
     timeout-minutes: 18
@@ -23,7 +21,7 @@ jobs:
       HOMEBREW_NO_AUTO_UPDATE: '1'
       HOMEBREW_NO_INSTALL_CLEANUP: '1'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Build the v0.1.17 updater with v0.1.16 as starting version

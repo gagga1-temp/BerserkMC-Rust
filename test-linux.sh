@@ -9,12 +9,13 @@ if [[ "$PLATFORM" == Debian ]]; then
   old=BerserkMC-Linux-amd64.deb
   curl -fsS --retry 3 "$mirror/v0.1.16/$old" -o "$old"
   test "$(digest "$old")" = 74adfc123e75edeca8a1ff76140fe209481f8759483b8e4d5ee5d22e87ea1ff8
+  mkdir -p /usr/share/doc/berserkmc /usr/share/pixmaps /usr/share/applications
   apt-get -yqq install --no-install-recommends "./$old"
   name="$old"
   expected=dd766a8a69eedabee88124ac623e7d133dc205ee6e7afe1d44cf64ae1dabaedd
 else
   test -f /etc/arch-release
-  pacman -Syu --noconfirm --needed dbus polkit curl ca-certificates
+  pacman -Syu --noconfirm --needed dbus polkit diffutils curl ca-certificates
   old=berserkmc-0.1.16-1-x86_64.pkg.tar.zst
   curl -fsS --retry 3 "$mirror/v0.1.16/$old" -o "$old"
   test "$(digest "$old")" = 0bde6902e622c1f7f9ab58abdc5c3f59e4c36a6c2bab007b6a7a1c7d6f9ed7c9
