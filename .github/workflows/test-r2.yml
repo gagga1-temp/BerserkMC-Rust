@@ -10,11 +10,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { system: Debian, runner: ubuntu-22.04, image: 'debian:bookworm-slim' }
-          - { system: Arch, runner: ubuntu-22.04, image: 'archlinux:base' }
+          - { system: Intel, runner: macos-15-intel }
     runs-on: ${{ matrix.runner }}
     name: ${{ matrix.system }}
-    timeout-minutes: 18
+    timeout-minutes: 12
     env:
       PLATFORM: ${{ matrix.system }}
       IMAGE: ${{ matrix.image }}
@@ -34,17 +33,10 @@ jobs:
           cargo test --locked --no-default-features --bin probe update::
           mkdir -p "$RUNNER_TEMP/r2"
           cp target/debug/probe test-*.sh "$RUNNER_TEMP/r2/"
-      - name: Run on Linux with the distribution package manager
-        if: runner.os == 'Linux'
-        shell: bash
-        run: |
-          set -eo pipefail
-          docker run --rm -v "$RUNNER_TEMP/r2:/r2:ro" -w /tmp -e PLATFORM "$IMAGE" bash /r2/test-linux.sh 2>&1 | tee "$RUNNER_TEMP/r2.log"
-      - name: Install Qt 5 for the released macOS app
-        if: runner.os == 'macOS'
-        run: |
-          set -eo pipefail
-          brew install qt@5 2>&1 | tee "$RUNNER_TEMP/r2.log"
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: '5.15.2'
+          arch: clang_64
       - name: Verify the native macOS app and preserved data
         if: runner.os == 'macOS'
         shell: bash

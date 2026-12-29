@@ -1,7 +1,8 @@
 set -euo pipefail
 uname -m
 if [[ "$PLATFORM" == Apple ]]; then test "$(uname -m)" = arm64; else test "$(uname -m)" = x86_64; fi
-export PATH="$(brew --prefix qt@5)/bin:$PATH"
+export DYLD_FRAMEWORK_PATH="$QT_ROOT_DIR/lib"
+test -d "$DYLD_FRAMEWORK_PATH/QtCore.framework"
 source ./test-common.sh
 digest() { shasum -a 256 "$1" | cut -d' ' -f1; }
 probe="$PWD/probe"
