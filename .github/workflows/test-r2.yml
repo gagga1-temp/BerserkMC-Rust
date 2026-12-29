@@ -10,11 +10,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { system: Intel, runner: macos-15-intel }
-          - { system: Apple, runner: macos-26 }
+          - { system: Debian, runner: ubuntu-22.04, image: 'debian:bookworm-slim' }
+          - { system: Arch, runner: ubuntu-22.04, image: 'archlinux:base' }
     runs-on: ${{ matrix.runner }}
     name: ${{ matrix.system }}
-    timeout-minutes: 12
+    timeout-minutes: 18
     env:
       PLATFORM: ${{ matrix.system }}
       IMAGE: ${{ matrix.image }}
@@ -44,7 +44,7 @@ jobs:
         if: runner.os == 'macOS'
         run: |
           set -eo pipefail
-          brew install --force-bottle qt@5 2>&1 | tee "$RUNNER_TEMP/r2.log"
+          brew install qt@5 2>&1 | tee "$RUNNER_TEMP/r2.log"
       - name: Verify the native macOS app and preserved data
         if: runner.os == 'macOS'
         shell: bash

@@ -31,35 +31,7 @@ mkdir -p /run/dbus
 dbus-uuidgen --ensure
 dbus-daemon --system --fork
 if [[ "$PLATFORM" == Arch ]]; then
-  daemon=$(pacman -Qlq polkit | grep '/polkitd
-echo "Check refusal without an interactive authorization agent"
-guest=$(mktemp -d)
-chown nobody "$guest"
-as_guest() { runuser -u nobody -- env HOME="$guest" "$exe" "$1"; }
-test "$(as_guest --update)" = v0.1.17
-if timeout 25 runuser -u nobody -- env HOME="$guest" "$exe" --version >refused.log 2>&1; then exit 1; fi
-cat refused.log
-grep -Fq 'Installation annulée ou refusée' refused.log
-if grep -q 'Error getting authority' refused.log; then exit 1; fi
-test -n "$(find "$guest" -name pending.json -type f)"
-cmp "$exe" "$probe"
-echo "Check authorized package installation as container root"
-restart
-grep -Fx 'Exec=/usr/bin/berserkmc' /usr/share/applications/berserkmc.desktop
-if [[ "$PLATFORM" == Debian ]]; then
-  test "$(dpkg-query -W -f='${Version}' berserkmc)" = 0.1.17
-else
-  test "$(pacman -Q berserkmc)" = "berserkmc 0.1.17-1"
-fi
-echo "Portable Linux"
-exe="$HOME/portable/berserkmc"
-mkdir -p "$HOME/portable"
-install -m755 "$probe" "$exe"
-name=BerserkMC-Linux-x86_64.tar.gz
-expected=8059443b7a9f7748e87174366364c770f4cdca9e04b06efaff6fc929c2c752ec
-download
-restart
-cmp "$exe" /usr/bin/berserkmc)
+  daemon=$(pacman -Qlq polkit | grep '/polkitd$')
   "$daemon" > /tmp/polkit.log 2>&1 &
   pid=$!
   sleep 2
@@ -73,6 +45,7 @@ test "$(as_guest --update)" = v0.1.17
 if timeout 25 runuser -u nobody -- env HOME="$guest" "$exe" --version >refused.log 2>&1; then exit 1; fi
 cat refused.log
 grep -Fq 'Installation annulée ou refusée' refused.log
+if grep -q 'Error getting authority' refused.log; then exit 1; fi
 test -n "$(find "$guest" -name pending.json -type f)"
 cmp "$exe" "$probe"
 echo "Check authorized package installation as container root"
