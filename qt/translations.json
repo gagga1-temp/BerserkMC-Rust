@@ -1044,10 +1044,10 @@
     "Обновления",
     "التحديثات"
   ],
-  "Télécharge et installe la dernière version depuis GitHub": [
-    "Download and install the latest release from GitHub",
-    "Загрузка и установка последней версии с GitHub",
-    "تنزيل أحدث إصدار من GitHub وتثبيته"
+  "Télécharge depuis R2 et installe au prochain démarrage": [
+    "Download from R2 and install on next launch",
+    "Загрузка с R2 и установка при следующем запуске",
+    "التنزيل من R2 والتثبيت عند التشغيل التالي"
   ],
   "Vérifier les mises à jour": [
     "Check for updates",

@@ -1,0 +1,11 @@
+{
+  "name": "updates",
+  "main": "worker.mjs",
+  "compatibility_date": "2025-12-01",
+  "ratelimits": [
+    { "name": "SYNC_LIMIT", "namespace_id": "1717", "simple": { "limit": 6, "period": 60 } }
+  ],
+  "r2_buckets": [
+    { "binding": "PACKAGES", "bucket_name": "berserkmc-updates" }
+  ]
+}

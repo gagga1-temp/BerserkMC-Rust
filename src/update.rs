@@ -9,8 +9,8 @@ use std::{
     time::Duration,
 };
 
-const RELEASES: &str = "https://github.com/gagga1-temp/BerserkMC-Rust/releases";
-const API: &str = "https://api.github.com/repos/gagga1-temp/BerserkMC-Rust/releases";
+const UPDATES: &str = "https://updates.berserkmc.workers.dev";
+
 #[derive(Deserialize, serde::Serialize)]
 struct Release {
     tag_name: String,
@@ -129,19 +129,15 @@ pub fn run() -> Result<()> {
     clean_previous(&env::current_exe()?);
     let client = Client::builder()
         .user_agent("BerserkMC-Rust")
+        .redirect(reqwest::redirect::Policy::none())
         .connect_timeout(Duration::from_secs(8))
         .build()?;
-    // Le manifeste public évite le quota de l’API partagé entre les machines du réseau.
-    let fetch = |url: &str| -> Result<Release> {
-        let response = client
-            .get(url)
-            .timeout(Duration::from_secs(15))
-            .send()?
-            .error_for_status()?;
-        Ok(response.json()?)
-    };
-    let release = fetch(&format!("{RELEASES}/latest/download/update.json"))
-        .or_else(|_| fetch(&format!("{API}/latest")))?;
+    let release: Release = client
+        .get(format!("{UPDATES}/latest/update.json"))
+        .timeout(Duration::from_secs(15))
+        .send()?
+        .error_for_status()?
+        .json()?;
     let tag = &release.tag_name;
     if version(tag)? <= version(env!("CARGO_PKG_VERSION"))? {
         return Ok(());
@@ -161,7 +157,7 @@ pub fn run() -> Result<()> {
     let path = dir.join(&name);
     if !valid(&path, asset)? {
         let mut response = client
-            .get(format!("{RELEASES}/download/{tag}/{name}"))
+            .get(format!("{UPDATES}/{tag}/{name}"))
             .timeout(Duration::from_secs(300))
             .send()?
             .error_for_status()?;

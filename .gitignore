@@ -1,3 +1,4 @@
 /target
 /data
 *.log
+/tools/r2/.wrangler/

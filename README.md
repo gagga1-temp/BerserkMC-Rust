@@ -16,13 +16,13 @@ Lanceur Minecraft en français pour Windows, Linux et macOS. Gère tes instances
 | --- | --- | --- |
 | [Windows x64](https://github.com/gagga1-temp/BerserkMC-Rust/releases/latest/download/BerserkMC-Windows-x64.zip) | ZIP | Extrais toute l’archive et lance `BerserkMC.exe`. Garde les DLL, les plugins et les modules QML à côté du lanceur. |
 | [Debian 12+ amd64](https://github.com/gagga1-temp/BerserkMC-Rust/releases/latest/download/BerserkMC-Linux-amd64.deb) | DEB | Lance `sudo apt install ./BerserkMC-Linux-amd64.deb` dans le dossier du téléchargement. |
-| [Arch Linux x86_64](https://github.com/gagga1-temp/BerserkMC-Rust/releases/latest) | PKG.TAR.ZST | Lance `sudo pacman -U ./berserkmc-0.1.7-1-x86_64.pkg.tar.zst` en adaptant la version au fichier téléchargé. |
+| [Arch Linux x86_64](https://github.com/gagga1-temp/BerserkMC-Rust/releases/latest) | PKG.TAR.ZST | Lance `sudo pacman -U ./berserkmc-0.1.17-1-x86_64.pkg.tar.zst` en adaptant la version au fichier téléchargé. |
 | [Linux portable x86_64](https://github.com/gagga1-temp/BerserkMC-Rust/releases/latest/download/BerserkMC-Linux-x86_64.tar.gz) | TAR.GZ | Extrais l’archive dans un dossier accessible en écriture et lance `./berserkmc`. Les bibliothèques Qt 5.15 et modules QML restent nécessaires. |
 | [macOS Intel et Apple Silicon](https://github.com/gagga1-temp/BerserkMC-Rust/releases/latest/download/BerserkMC-macOS-Universal.tar.gz) | TAR.GZ | Installe Qt 5 avec `brew install qt@5`, extrais l’archive et ouvre `BerserkMC.app`. L’application n’est pas notariée. |
 
 ## Mises à jour automatiques
 
-Depuis la 0.1.2, BerserkMC vérifie les versions publiques sur GitHub en arrière-plan à chaque ouverture. Si une version plus récente existe, il la télécharge et affiche une notification. Ferme puis rouvre le lanceur pour l’installer. Le bouton des réglages permet de relancer la vérification.
+Depuis la 0.1.17, BerserkMC consulte le manifeste de Cloudflare R2 à chaque ouverture et télécharge les paquets depuis R2. Pour passer de la 0.1.16 à la 0.1.17, le lanceur utilise encore GitHub. Si une version plus récente existe, il la télécharge et affiche une notification. Ferme puis rouvre le lanceur pour l’installer. Le bouton des réglages permet de relancer la vérification.
 
 Le lanceur vérifie la taille et l’empreinte SHA-256 du paquet avant l’installation. Sous Windows, la 0.1.4 reconnaît et retire la sauvegarde officielle `BerserkMC.backup-0.1.3` créée pendant la transition. Les sauvegardes des mondes et des instances restent intactes.
 
@@ -77,6 +77,6 @@ cargo build --release --locked --target-dir ..\release-build
 
 Chaque envoi de code sur `main` et chaque compilation Windows dans [Distributions](https://github.com/gagga1-temp/BerserkMC-Rust/actions/workflows/build.yml) produisent ensemble le ZIP Windows, les paquets Debian et Arch, l’archive Linux portable et l’application macOS universelle. Télécharge les cinq fichiers dans l’artefact `distributions`. Une compilation Cargo locale reste limitée à sa cible.
 
-Pour publier, synchronise la version dans `Cargo.toml` et `Cargo.lock`, puis envoie le commit et son tag `vX.Y.Z` sur GitHub. Le workflow vérifie la correspondance du tag et les paquets avant de créer la version publique. Un lancement manuel ou un envoi sur `main` seul ne publie rien.
+Pour publier, synchronise la version dans `Cargo.toml` et `Cargo.lock`, puis envoie le commit et son tag `vX.Y.Z` sur GitHub. Le workflow vérifie la correspondance du tag et les paquets avant de créer la version publique. Le service de mise à jour copie les cinq paquets depuis la version stable de GitHub et vérifie leur taille et leur SHA-256 avant de mettre à jour le manifeste R2. Le workflow compare ensuite les fichiers servis par R2 aux originaux. Un lancement manuel ou un envoi sur `main` seul ne publie rien.
 
 Consulte [les vérifications restantes](TODO.md) et [la licence](COPYING.md).

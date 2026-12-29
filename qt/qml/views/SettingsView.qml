@@ -673,7 +673,7 @@ Rectangle {
                             Layout.fillWidth: true
                             spacing: 2
                             Text { text: qsTr("Mises à jour"); color: Theme.textPrimary; font.family: Theme.fontBody; font.pointSize: 11; font.weight: Font.DemiBold }
-                            Text { text: qsTr("Télécharge et installe la dernière version depuis GitHub"); color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
+                            Text { text: qsTr("Télécharge depuis R2 et installe au prochain démarrage"); color: Theme.textDim; font.family: Theme.fontBody; font.pointSize: 10 }
                         }
                         IconButton {
                             variant: "filled"

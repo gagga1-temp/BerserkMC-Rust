@@ -1,5 +1,11 @@
 # À faire
 
+## Publications
+
+Attendre au moins cinq changements fonctionnels distincts avant chaque publication. Compter une fonctionnalité ou une correction une seule fois, même si elle touche plusieurs fichiers.
+
+- [x] Vérification et téléchargement des mises à jour via R2 à partir de la 0.1.17.
+
 ## Nouvelle instance — catalogues Modrinth et CurseForge
 
 - [x] Reprendre la même présentation pour les deux catalogues, dans le thème de BerserkMC. Chaque source affiche uniquement ses propres projets.
