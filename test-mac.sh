@@ -19,7 +19,7 @@ install -m755 "$probe" "$exe"
 expected=c4cfb46457c65119f12bd2b2e72ae6bff4e6091c476d302fcd557c6fb6345b54
 download
 restart
-lipo -verify_arch x86_64 arm64 "$exe"
+lipo "$exe" -verify_arch x86_64 arm64
 test "$(cat "$app/Data/check")" = retained
 test ! -e "$app/Contents.berserk-update.tmp"
 test "$(plutil -extract CFBundleVersion raw -o - "$app/Contents/Info.plist")" = 0.1.17
