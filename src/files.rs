@@ -65,6 +65,19 @@ fn artifact(lib:&Value,name:&str)->Result<Remote>{
     Ok(remote)
 }
 
+fn game_artifact(lib:&Value,name:&str,version:&str,offline:bool)->Result<Remote>{
+    // Authlib 2.1.28 grise le multijoueur des profils locaux en 1.16.5.
+    if offline && version=="1.16.5" && name=="com.mojang:authlib:2.1.28" {
+        let path=maven("com.mojang:authlib:2.2.30")?;
+        return Ok(Remote{
+            url:format!("https://libraries.minecraft.net/{path}"),path,
+            sha1:"636b02c6b39287da628f577ea93542980cb2d93db7797c00db3afdff682191e4".into(),
+            size:87497,
+        })
+    }
+    artifact(lib,name)
+}
+
 pub struct Libraries{
     pub classpath:Vec<PathBuf>,
     pub client:PathBuf,
@@ -72,7 +85,7 @@ pub struct Libraries{
     pub natives:tempfile::TempDir,
 }
 
-pub fn libraries(job:&Job,meta:&Value,loader:&Value,dir:&Path,game:&Path)->Result<Libraries>{
+pub fn libraries(job:&Job,meta:&Value,loader:&Value,dir:&Path,game:&Path,offline:bool)->Result<Libraries>{
     let base=job.root.join("libraries");
     let id=key(meta["id"].as_str().context("Version absente")?)?;
     let client=base.join(format!("com/mojang/minecraft/{id}/minecraft-{id}-client.jar"));
@@ -92,7 +105,7 @@ pub fn libraries(job:&Job,meta:&Value,loader:&Value,dir:&Path,game:&Path)->Resul
             if overrides {shadowed.insert(module);}
             else if cp && shadowed.contains(&module){continue}
             if !lib["downloads"].is_object() || lib["downloads"]["artifact"].is_object(){
-                let file=artifact(lib,name)?;
+                let file=game_artifact(lib,name,id,offline && cp)?;
                 let dest=base.join(relative(&file.path)?);
                 if name.ends_with(":installer"){installer=Some(dest.clone())}
                 if cp && !classpath.contains(&dest){classpath.push(dest.clone())}
@@ -181,6 +194,18 @@ pub fn assets(job:&Job,meta:&Value,game:&Path)->Result<PathBuf>{
 mod tests{
     use super::*;
     use serde_json::json;
+    #[test] fn offline_authlib_165()->Result<()>{
+        let original="com.mojang:authlib:2.1.28";
+        let lib=json!({"downloads":{"artifact":{"path":"original.jar","url":"https://libraries.minecraft.net/original.jar"}}});
+        let fixed=game_artifact(&lib,original,"1.16.5",true)?;
+        assert_eq!(fixed.path,"com/mojang/authlib/2.2.30/authlib-2.2.30.jar");
+        assert_eq!(fixed.url,format!("https://libraries.minecraft.net/{}",fixed.path));
+        assert_eq!(fixed.sha1.len(),64);
+        assert_eq!(game_artifact(&lib,original,"1.16.5",false)?.path,"original.jar");
+        assert_eq!(game_artifact(&lib,original,"1.16.4",true)?.path,"original.jar");
+        assert_eq!(game_artifact(&lib,"com.mojang:authlib:3.0.0","1.16.5",true)?.path,"original.jar");
+        Ok(())
+    }
     #[test] fn native_platforms(){
         let linux=Platform{os:"linux",arch:"x86_64"};
         let mac=Platform{os:"osx",arch:"aarch64"};

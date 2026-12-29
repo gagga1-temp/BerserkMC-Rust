@@ -42,7 +42,7 @@ pub fn run(job:&Job,inst:&Instance,cfg:&Settings,session:&Session,action:Action)
     let game=inst.game();
     fs::create_dir_all(&game)?;
     let loader=catalog::loader(job,inst)?;
-    let mut libs=files::libraries(job,&meta,&loader,&inst.dir,&game)?;
+    let mut libs=files::libraries(job,&meta,&loader,&inst.dir,&game,session.expires.is_none())?;
     let legacy=loader["+traits"].as_array().is_some_and(|v|v.iter().any(|t|t=="legacyFML"));
     if legacy{
         let helper=libs.natives.path().join("NewLaunch.jar");
